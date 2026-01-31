@@ -2,124 +2,133 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Icon } from '../components/Icon';
-import { MOCK_RESOURCES } from '../constants';
+import { WallOfWins } from '../components/WallOfWins';
+import { TECH_NEWS, FORUM_TOPICS, MOCK_SOCIAL_POSTS } from '../constants';
 
 export const HomePage: React.FC = () => {
   return (
     <div className="hero-grid">
-      <section className="relative pt-20 pb-28 overflow-hidden">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[600px] bg-brand-600/10 blur-[120px] rounded-full -z-10 pointer-events-none"></div>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-500/10 border border-brand-500/20 text-brand-400 text-xs font-bold uppercase tracking-widest mb-8">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-brand-500"></span>
-            </span>
-            New resources weekly
-          </div>
-          <h1 className="text-white text-5xl sm:text-7xl font-extrabold leading-[1.1] tracking-tight mb-8 font-display">
-            O seu portal de<br/>
-            <span className="bg-clip-text text-transparent bg-gradient-to-r from-brand-400 to-purple-400">conteúdo dev</span>
-          </h1>
-          <p className="text-slate-400 text-lg sm:text-xl font-medium leading-relaxed mb-12 max-w-2xl mx-auto">
-            Discover curated tools, deep-dive tutorials, and the latest frameworks to accelerate your development workflow.
-          </p>
-          <div className="w-full max-w-3xl mx-auto">
-            <div className="relative group">
-              <div className="absolute -inset-1 bg-gradient-to-r from-brand-600 to-purple-600 rounded-2xl blur opacity-25 group-focus-within:opacity-40 transition duration-500"></div>
-              <div className="relative flex items-center bg-surface-card rounded-2xl border border-surface-border overflow-hidden p-2">
-                <Icon name="search" className="text-slate-500 ml-4" />
-                <input 
-                  className="w-full bg-transparent border-none focus:ring-0 text-white placeholder:text-slate-500 py-4 px-4 text-base font-medium" 
-                  placeholder="Search for React, Node, DevOps, Architecture..." 
-                  type="text"
-                />
-                <button className="bg-brand-600 hover:bg-brand-500 text-white font-bold py-3 px-10 rounded-xl transition-all shadow-md">
-                  Search
-                </button>
+      <WallOfWins />
+      
+      {/* Hero Section */}
+      <section className="relative pt-16 pb-20 overflow-hidden">
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[600px] bg-brand-600/10 blur-[120px] rounded-full -z-10"></div>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col lg:flex-row gap-12 items-center">
+            <div className="flex-1 space-y-8 text-center lg:text-left">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-500/10 border border-brand-500/20 text-brand-400 text-xs font-bold uppercase tracking-widest mx-auto lg:mx-0">
+                <Icon name="bolt" className="text-sm" fill={true} />
+                Portal do Aluno Ativo
               </div>
+              <h1 className="text-white text-5xl sm:text-7xl font-black leading-tight font-display tracking-tighter italic">
+                A Elite do <br/>
+                <span className="text-brand-500 not-italic">Desenvolvimento</span>
+              </h1>
+              <p className="text-slate-400 text-lg leading-relaxed max-w-xl mx-auto lg:mx-0">
+                Conecte-se com os melhores, compartilhe seus projetos e acelere sua carreira com recursos de nível internacional.
+              </p>
+              <div className="flex flex-wrap justify-center lg:justify-start gap-4">
+                <Link to="/devlife" className="bg-brand-600 hover:bg-brand-500 text-white font-bold py-4 px-8 rounded-2xl transition-all shadow-xl shadow-brand-600/30 flex items-center gap-2 group">
+                  <Icon name="photo_camera" className="group-hover:rotate-12 transition-transform" />
+                  Ver DevLife
+                </Link>
+                <Link to="/forum" className="bg-surface-card border border-surface-border text-white font-bold py-4 px-8 rounded-2xl hover:bg-surface-hover transition-all flex items-center gap-2">
+                  <Icon name="forum" />
+                  Comunidade
+                </Link>
+              </div>
+            </div>
+            
+            <div className="w-full lg:w-[450px] space-y-6">
+              <h3 className="text-white font-bold flex items-center gap-2 uppercase text-xs tracking-[0.2em] mb-4">
+                <Icon name="chat_bubble" className="text-brand-500 text-base" fill={true} />
+                Últimas no Fórum
+              </h3>
+              {FORUM_TOPICS.slice(0, 3).map(topic => (
+                <div key={topic.id} className="bg-surface-card/50 backdrop-blur-sm border border-surface-border p-4 rounded-xl flex items-center gap-4 group cursor-pointer hover:border-brand-500/30 transition-all">
+                  <img src={topic.authorAvatar} className="size-10 rounded-full border border-surface-border" alt="" />
+                  <div className="flex-1 min-w-0">
+                    <h4 className="text-white text-sm font-bold truncate group-hover:text-brand-500 transition-colors">{topic.title}</h4>
+                    <p className="text-slate-500 text-[10px] uppercase font-bold mt-1">{topic.lastActivity} • {topic.category}</p>
+                  </div>
+                  <div className="flex items-center gap-1 text-slate-500 text-xs">
+                    <Icon name="comment" className="text-sm" />
+                    {topic.replies}
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
         </div>
       </section>
 
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-24">
-        <div className="flex items-end justify-between mb-10">
-          <div>
-            <h2 className="text-white text-3xl font-bold tracking-tight mb-2 font-display">Resource Categories</h2>
-            <p className="text-slate-500">Explore our vast collection of developer resources.</p>
+      {/* Mini Feed Visual na Home */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-32">
+        <div className="flex items-center justify-between mb-12">
+          <div className="flex items-center gap-4">
+            <div className="size-12 rounded-2xl bg-brand-600 flex items-center justify-center text-white shadow-lg shadow-brand-600/20">
+              <Icon name="auto_awesome" fill={true} />
+            </div>
+            <div>
+              <h2 className="text-white text-3xl font-black font-display tracking-tight">O que está bombando</h2>
+              <p className="text-slate-500 text-sm uppercase font-bold tracking-widest">Feed exclusivo dos alunos</p>
+            </div>
           </div>
-          <Link to="/resources" className="group text-brand-400 text-sm font-bold flex items-center gap-2 hover:text-brand-300 transition-colors">
-            View All Categories 
-            <Icon name="arrow_forward" className="text-base group-hover:translate-x-1 transition-transform" />
+          <Link to="/devlife" className="text-brand-500 font-bold hover:underline flex items-center gap-2">
+            Entrar no DevLife <Icon name="arrow_forward" />
           </Link>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {[
-            { id: 'fe', name: 'Frontend', icon: 'web', desc: 'Master UI libraries: React, Vue, Svelte.', tags: ['REACT', 'NEXT.JS'] },
-            { id: 'be', name: 'Backend', icon: 'database', desc: 'Scalable architectures with Node.js, Go, Python.', tags: ['GO', 'API'] },
-            { id: 'do', name: 'Cloud & DevOps', icon: 'cloud', desc: 'Kubernetes, Terraform, AWS, and CI/CD.', tags: ['AWS', 'K8S'] },
-            { id: 'sc', name: 'Security', icon: 'shield', desc: 'Protecting your stack: Auth, JWT, Encryption.', tags: ['OAUTH', 'SSL'] }
-          ].map((cat) => (
-            <div key={cat.id} className="card-glow group bg-surface-card border border-surface-border p-8 rounded-2xl hover:bg-surface-hover transition-all cursor-pointer">
-              <div className="size-14 rounded-2xl bg-brand-500/10 flex items-center justify-center text-brand-500 mb-6 group-hover:scale-110 transition-transform duration-300">
-                <Icon name={cat.icon} className="text-3xl" />
+          {MOCK_SOCIAL_POSTS.map(post => (
+            <div key={post.id} className="bg-surface-card border border-surface-border rounded-3xl overflow-hidden group hover:border-brand-500/40 transition-all shadow-xl">
+              <div className="relative aspect-square overflow-hidden bg-surface-dark">
+                <img src={post.image} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" alt="" />
+                <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-6">
+                  <div className="flex flex-col items-center text-white gap-1">
+                    <Icon name="favorite" className="text-2xl text-brand-500" fill={true} />
+                    <span className="text-xs font-black">{post.likes}</span>
+                  </div>
+                </div>
               </div>
-              <h3 className="text-white text-xl font-bold mb-3 font-display">{cat.name}</h3>
-              <p className="text-slate-400 text-sm leading-relaxed mb-4">{cat.desc}</p>
-              <div className="flex flex-wrap gap-2 opacity-60 group-hover:opacity-100 transition-opacity">
-                {cat.tags.map(tag => (
-                  <span key={tag} className="text-[10px] font-bold text-slate-500 bg-surface-dark px-2 py-1 rounded">{tag}</span>
-                ))}
+              <div className="p-4">
+                 <div className="flex items-center gap-2 mb-2">
+                    <img src={post.avatar} className="size-5 rounded-full" alt="" />
+                    <span className="text-[10px] text-white font-bold">{post.author}</span>
+                 </div>
+                 <p className="text-slate-400 text-[11px] line-clamp-1">{post.caption}</p>
               </div>
             </div>
           ))}
         </div>
       </section>
 
+      {/* Notícias Tech */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-32">
-        <div className="flex items-center gap-3 mb-10">
-          <h2 className="text-white text-3xl font-bold tracking-tight font-display">Trending This Week</h2>
-          <div className="h-px flex-1 bg-surface-border"></div>
+        <div className="flex items-center justify-between mb-12">
+          <div>
+            <h2 className="text-white text-3xl font-bold font-display tracking-tight mb-2">Feed de Notícias & Tech</h2>
+            <p className="text-slate-500">O que está acontecendo no ecossistema agora.</p>
+          </div>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
-          {MOCK_RESOURCES.filter(r => r.type === 'Article' || r.type === 'Course').slice(0, 3).map((resource, idx) => (
-            <article key={resource.id} className="group">
-              <Link to={`/resource/${resource.id}`}>
-                <div className="relative overflow-hidden rounded-2xl aspect-[16/10] mb-6 shadow-2xl">
-                  <img 
-                    src={resource.thumbnail} 
-                    alt={resource.title} 
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" 
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-surface-dark/80 via-transparent to-transparent"></div>
-                  <div className="absolute bottom-4 left-4">
-                    <span className={`px-3 py-1 text-white text-[10px] font-bold uppercase tracking-widest rounded-lg ${
-                      idx === 0 ? 'bg-brand-600' : idx === 1 ? 'bg-accent-green' : 'bg-accent-purple'
-                    }`}>
-                      {resource.category}
-                    </span>
-                  </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {TECH_NEWS.map(news => (
+            <div key={news.id} className="group cursor-pointer">
+              <div className="relative overflow-hidden rounded-3xl aspect-video mb-6 border border-surface-border shadow-2xl">
+                <img src={news.image} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="" />
+                <div className="absolute top-4 left-4">
+                  <span className="px-3 py-1 bg-brand-600/80 backdrop-blur-md text-white text-[10px] font-bold rounded-lg uppercase tracking-wider">
+                    {news.category}
+                  </span>
                 </div>
-                <div className="space-y-4">
-                  <div className="flex items-center gap-3 text-xs text-slate-500 font-bold uppercase tracking-wider">
-                    <span>MAY 12, 2024</span>
-                    <span className="size-1 rounded-full bg-brand-500"></span>
-                    <span>{resource.duration}</span>
-                  </div>
-                  <h3 className="text-white text-2xl font-bold group-hover:text-brand-400 transition-colors leading-snug font-display">
-                    {resource.title}
-                  </h3>
-                  <p className="text-slate-400 text-sm leading-relaxed line-clamp-2">
-                    {resource.description}
-                  </p>
-                  <div className="inline-flex items-center gap-2 text-brand-400 text-sm font-bold hover:gap-3 transition-all">
-                    Read Story <Icon name="trending_flat" className="text-lg" />
-                  </div>
-                </div>
-              </Link>
-            </article>
+              </div>
+              <div className="space-y-3 px-2">
+                <div className="text-brand-500 text-[10px] font-bold uppercase tracking-widest">{news.date}</div>
+                <h3 className="text-white text-xl font-bold group-hover:text-brand-400 transition-colors leading-tight font-display">{news.title}</h3>
+                <p className="text-slate-400 text-sm leading-relaxed line-clamp-2">{news.summary}</p>
+              </div>
+            </div>
           ))}
         </div>
       </section>

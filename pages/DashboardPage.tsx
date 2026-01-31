@@ -12,11 +12,11 @@ export const DashboardPage: React.FC = () => {
         <div className="flex flex-col gap-6">
           <nav className="flex flex-col gap-2">
             {[
-              { label: 'Dashboard', icon: 'dashboard', active: true },
-              { label: 'My Library', icon: 'bookmark' },
-              { label: 'Courses', icon: 'school' },
-              { label: 'Community', icon: 'groups' },
-              { label: 'Settings', icon: 'settings' }
+              { label: 'Painel', icon: 'dashboard', active: true },
+              { label: 'Minha Biblioteca', icon: 'bookmark' },
+              { label: 'Meus Cursos', icon: 'school' },
+              { label: 'Comunidade', icon: 'groups' },
+              { label: 'Configurações', icon: 'settings' }
             ].map(item => (
               <button 
                 key={item.label}
@@ -32,9 +32,9 @@ export const DashboardPage: React.FC = () => {
         </div>
         <div className="flex flex-col gap-4">
           <div className="p-4 bg-surface-card rounded-xl border border-surface-border">
-            <p className="text-xs font-semibold text-brand-500 uppercase tracking-wider mb-2">Pro Plan</p>
-            <p className="text-sm font-medium text-white mb-3 leading-snug">Get unlimited access to labs.</p>
-            <button className="w-full py-2 bg-brand-600 text-white text-xs font-bold rounded-lg hover:bg-brand-500 transition-all">Upgrade Now</button>
+            <p className="text-xs font-semibold text-brand-500 uppercase tracking-wider mb-2">Plano Pro</p>
+            <p className="text-sm font-medium text-white mb-3 leading-snug">Tenha acesso ilimitado aos laboratórios.</p>
+            <button className="w-full py-2 bg-brand-600 text-white text-xs font-bold rounded-lg hover:bg-brand-500 transition-all">Assinar Agora</button>
           </div>
           <div className="flex items-center gap-3 px-2">
             <img src={MOCK_USER.avatar} className="size-10 rounded-full border border-surface-border" alt="" />
@@ -61,11 +61,11 @@ export const DashboardPage: React.FC = () => {
                   <h1 className="text-3xl font-extrabold tracking-tight text-white font-display">{MOCK_USER.name}</h1>
                   <span className="px-2 py-0.5 bg-brand-500/10 text-brand-500 text-[10px] font-bold uppercase rounded tracking-wider border border-brand-500/20">Pro</span>
                 </div>
-                <p className="text-slate-400 text-lg font-medium">Fullstack Developer | React, Go, AWS</p>
+                <p className="text-slate-400 text-lg font-medium">Desenvolvedor Fullstack | React, Go, AWS</p>
                 <div className="flex items-center gap-4 mt-2">
                   <div className="flex items-center gap-1 text-amber-500">
                     <Icon name="star" className="text-lg" fill={true} />
-                    <span className="text-sm font-bold">Senior Architect</span>
+                    <span className="text-sm font-bold">Arquiteto Sênior</span>
                   </div>
                   <div className="text-slate-700">•</div>
                   <div className="text-sm text-slate-500 font-medium">{MOCK_USER.xp}</div>
@@ -73,17 +73,18 @@ export const DashboardPage: React.FC = () => {
               </div>
             </div>
             <div className="flex gap-3">
-              <button className="px-5 py-2.5 bg-surface-card text-white text-sm font-bold rounded-xl border border-surface-border hover:bg-surface-hover transition-colors">Edit Profile</button>
-              <button className="px-5 py-2.5 bg-brand-600 text-white text-sm font-bold rounded-xl shadow-lg shadow-brand-600/20 hover:bg-brand-500 transition-all">Share Dashboard</button>
+              <button className="px-5 py-2.5 bg-surface-card text-white text-sm font-bold rounded-xl border border-surface-border hover:bg-surface-hover transition-colors">Editar Perfil</button>
+              <button className="px-5 py-2.5 bg-brand-600 text-white text-sm font-bold rounded-xl shadow-lg shadow-brand-600/20 hover:bg-brand-500 transition-all">Compartilhar Painel</button>
             </div>
           </section>
 
           {/* Stats Section */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {[
-              { label: 'Hours Learned', val: MOCK_USER.stats.hoursLearned, icon: 'schedule', trend: '+12% this month', color: 'text-brand-500' },
-              { label: 'Resources Bookmarked', val: MOCK_USER.stats.bookmarkedCount, icon: 'bookmarks', trend: '+5% this month', color: 'text-accent-blue' },
-              { label: 'Courses Completed', val: MOCK_USER.stats.coursesCompleted, icon: 'task_alt', trend: 'Same as last month', color: 'text-emerald-500' }
+              { label: 'Horas Aprendidas', val: MOCK_USER.stats.hoursLearned.replace('h', 'h'), icon: 'schedule', trend: '+12% este mês', color: 'text-brand-500' },
+              { label: 'Recursos Salvos', val: MOCK_USER.stats.bookmarkedCount, icon: 'bookmarks', trend: '+5% este mês', color: 'text-accent-blue' },
+              // Fix: Changed from coursesCompleted to modulesCompleted as per User interface definition
+              { label: 'Cursos Concluídos', val: MOCK_USER.stats.modulesCompleted, icon: 'task_alt', trend: 'Igual ao mês passado', color: 'text-emerald-500' }
             ].map((stat, idx) => (
               <div key={idx} className="flex flex-col gap-3 rounded-2xl p-6 bg-surface-card border border-surface-border group hover:border-brand-600/30 transition-all">
                 <div className="flex items-center justify-between">
@@ -103,8 +104,8 @@ export const DashboardPage: React.FC = () => {
             <div className="lg:col-span-2 flex flex-col gap-8">
               <div className="flex flex-col gap-4">
                 <div className="flex items-center justify-between">
-                  <h3 className="text-xl font-bold tracking-tight text-white font-display">Continue where you left off</h3>
-                  <Link to="/resources" className="text-brand-500 text-sm font-bold hover:underline">View all courses</Link>
+                  <h3 className="text-xl font-bold tracking-tight text-white font-display">Continue de onde parou</h3>
+                  <Link to="/resources" className="text-brand-500 text-sm font-bold hover:underline">Ver todos os cursos</Link>
                 </div>
                 <div className="bg-surface-card rounded-2xl p-6 border border-surface-border flex flex-col md:flex-row gap-6 relative overflow-hidden group hover:border-brand-600/30 transition-all">
                   <div className="absolute top-0 right-0 w-32 h-32 bg-brand-600/5 rounded-bl-full -mr-10 -mt-10"></div>
@@ -112,15 +113,15 @@ export const DashboardPage: React.FC = () => {
                     <Icon name="architecture" className="text-4xl text-brand-500" />
                   </div>
                   <div className="flex-1 flex flex-col justify-center">
-                    <h4 className="text-lg font-bold text-white mb-1 font-display">Advanced System Design</h4>
-                    <p className="text-slate-500 text-sm mb-4">Module 4: Distributed Caching Strategies</p>
+                    <h4 className="text-lg font-bold text-white mb-1 font-display">Arquitetura de Sistemas Avançada</h4>
+                    <p className="text-slate-500 text-sm mb-4">Módulo 4: Estratégias de Caching Distribuído</p>
                     <div className="w-full bg-surface-dark h-2 rounded-full overflow-hidden mb-2">
                       <div className="bg-brand-600 h-full w-[64%] rounded-full shadow-[0_0_8px_rgba(124,58,237,0.5)]"></div>
                     </div>
                     <div className="flex items-center justify-between">
-                      <p className="text-xs text-slate-500 font-bold uppercase">64% Completed</p>
+                      <p className="text-xs text-slate-500 font-bold uppercase">64% Concluído</p>
                       <button className="flex items-center gap-2 text-brand-500 font-bold text-sm group-hover:gap-3 transition-all">
-                        Resume Course <Icon name="arrow_forward" className="text-sm" />
+                        Continuar Curso <Icon name="arrow_forward" className="text-sm" />
                       </button>
                     </div>
                   </div>
@@ -128,7 +129,7 @@ export const DashboardPage: React.FC = () => {
               </div>
 
               <div className="flex flex-col gap-4">
-                <h3 className="text-xl font-bold tracking-tight text-white font-display">Recent Resources</h3>
+                <h3 className="text-xl font-bold tracking-tight text-white font-display">Recursos Recentes</h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {MOCK_RESOURCES.slice(0, 2).map((r) => (
                     <div key={r.id} className="bg-surface-card border border-surface-border p-4 rounded-xl hover:border-brand-600/50 transition-all cursor-pointer group">
@@ -141,8 +142,8 @@ export const DashboardPage: React.FC = () => {
                       <h5 className="font-bold text-sm text-white mb-1 group-hover:text-brand-500 transition-colors font-display">{r.title}</h5>
                       <p className="text-xs text-slate-500 mb-4 line-clamp-2">{r.description}</p>
                       <div className="flex items-center justify-between">
-                        <span className="text-[10px] font-bold text-slate-600 uppercase">12 May</span>
-                        <span className="px-2 py-0.5 bg-surface-dark text-[9px] font-bold rounded uppercase text-slate-500 border border-surface-border">{r.category}</span>
+                        <span className="text-[10px] font-bold text-slate-600 uppercase">12 MAI</span>
+                        <span className="px-2 py-0.5 bg-surface-dark text-[9px] font-bold rounded uppercase text-slate-500 border border-surface-border">{r.category === 'Frontend' ? 'FRONTEND' : r.category === 'Backend' ? 'BACKEND' : r.category}</span>
                       </div>
                     </div>
                   ))}
@@ -152,7 +153,7 @@ export const DashboardPage: React.FC = () => {
 
             <div className="flex flex-col gap-8">
               <div className="flex flex-col gap-4">
-                <h3 className="text-xl font-bold tracking-tight text-white font-display">Suggested for you</h3>
+                <h3 className="text-xl font-bold tracking-tight text-white font-display">Sugeridos para você</h3>
                 <div className="flex flex-col gap-3">
                   {MOCK_RESOURCES.slice(2, 5).map((r) => (
                     <div key={r.id} className="flex gap-4 p-3 rounded-xl hover:bg-surface-card transition-colors cursor-pointer group border border-transparent hover:border-surface-border">
@@ -161,7 +162,7 @@ export const DashboardPage: React.FC = () => {
                       </div>
                       <div className="flex flex-col">
                         <h5 className="text-sm font-bold text-white leading-snug group-hover:text-brand-500 font-display">{r.title}</h5>
-                        <p className="text-xs text-slate-500">Based on your tech stack</p>
+                        <p className="text-xs text-slate-500">Baseado na sua stack</p>
                       </div>
                     </div>
                   ))}
@@ -169,13 +170,13 @@ export const DashboardPage: React.FC = () => {
               </div>
 
               <div className="flex flex-col gap-4">
-                <h3 className="text-xl font-bold tracking-tight text-white font-display">Proficiency Levels</h3>
+                <h3 className="text-xl font-bold tracking-tight text-white font-display">Níveis de Proficiência</h3>
                 <div className="bg-surface-card p-5 rounded-2xl border border-surface-border flex flex-col gap-4">
                   {MOCK_USER.proficiency.map((p) => (
                     <div key={p.name} className="flex flex-col gap-1.5">
                       <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider">
-                        <span className="text-white">{p.name}</span>
-                        <span className="text-brand-500">{p.level}</span>
+                        <span className="text-white">{p.name === 'AWS / Cloud' ? 'AWS / Nuvem' : p.name}</span>
+                        <span className="text-brand-500">{p.level === 'Advanced' ? 'Avançado' : p.level === 'Intermediate' ? 'Intermediário' : p.level === 'Expert' ? 'Especialista' : p.level}</span>
                       </div>
                       <div className="h-1.5 w-full bg-surface-dark rounded-full">
                         <div 

@@ -11,9 +11,9 @@ export const ResourceDetailPage: React.FC = () => {
   return (
     <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
       <nav className="flex items-center gap-2 text-sm text-slate-500 mb-6">
-        <Link to="/" className="hover:text-brand-500">Home</Link>
+        <Link to="/" className="hover:text-brand-500">Início</Link>
         <Icon name="chevron_right" className="text-sm" />
-        <Link to="/resources" className="hover:text-brand-500">Resources</Link>
+        <Link to="/resources" className="hover:text-brand-500">Recursos</Link>
         <Icon name="chevron_right" className="text-sm" />
         <span className="text-white">{resource.title}</span>
       </nav>
@@ -25,15 +25,17 @@ export const ResourceDetailPage: React.FC = () => {
               <h1 className="text-4xl sm:text-5xl font-black tracking-tight text-white font-display">
                 {resource.title}
               </h1>
-              <span className="bg-brand-500/10 text-brand-500 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-widest border border-brand-500/20">New</span>
+              <span className="bg-brand-500/10 text-brand-500 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-widest border border-brand-500/20">Novo</span>
             </div>
             
             <div className="flex flex-wrap gap-3">
               {[
-                { icon: 'signal_cellular_alt', label: resource.level },
-                { icon: 'schedule', label: resource.duration },
+                // Fix: use correct localized level values for comparison
+                { icon: 'signal_cellular_alt', label: resource.level === 'Intermediário' ? 'Intermediário' : resource.level === 'Avançado' ? 'Avançado' : 'Iniciante' },
+                { icon: 'schedule', label: resource.duration.replace('Hours', 'Horas').replace('Min Read', 'min de leitura') },
                 { icon: 'code', label: 'React 18' },
-                { icon: 'video_library', label: `${resource.stats.lessons || 24} Lessons` }
+                // Fix: use optional chaining for stats property which was added to Resource type in types.ts
+                { icon: 'video_library', label: `${resource.stats?.lessons || 24} Aulas` }
               ].map((item, idx) => (
                 <div key={idx} className="flex items-center gap-2 bg-surface-card px-3 py-1.5 rounded-lg border border-surface-border">
                   <Icon name={item.icon} className="text-brand-500 text-lg" />
@@ -65,24 +67,24 @@ export const ResourceDetailPage: React.FC = () => {
 
           <div className="space-y-6">
             <div className="border-b border-surface-border flex gap-8">
-              <button className="pb-4 border-b-2 border-brand-500 text-brand-500 font-bold">Overview</button>
-              <button className="pb-4 border-b-2 border-transparent text-slate-500 hover:text-white transition-colors">Curriculum</button>
-              <button className="pb-4 border-b-2 border-transparent text-slate-500 hover:text-white transition-colors">Reviews</button>
+              <button className="pb-4 border-b-2 border-brand-500 text-brand-500 font-bold">Visão Geral</button>
+              <button className="pb-4 border-b-2 border-transparent text-slate-500 hover:text-white transition-colors">Currículo</button>
+              <button className="pb-4 border-b-2 border-transparent text-slate-500 hover:text-white transition-colors">Avaliações</button>
             </div>
             <div className="text-slate-400 leading-relaxed space-y-4">
-              <p className="text-lg">Take your React skills to the next level by mastering the patterns used by top engineering teams. This course dives deep into architecting scalable components that are reusable, maintainable, and highly performant.</p>
-              <p>We'll move beyond the basics of hooks and props to explore complex design systems and state management orchestration.</p>
+              <p className="text-lg">Leve suas habilidades de React para o próximo nível dominando os padrões usados pelas melhores equipes de engenharia. Este curso aprofunda na arquitetura de componentes escaláveis que são reutilizáveis, sustentáveis e altamente performáticos.</p>
+              <p>Iremos além do básico de hooks e props para explorar sistemas de design complexos e orquestração de gerenciamento de estado.</p>
             </div>
 
             <div className="bg-surface-card p-8 rounded-2xl border border-surface-border">
-              <h3 className="text-xl font-bold mb-6 text-white font-display">What you will learn</h3>
+              <h3 className="text-xl font-bold mb-6 text-white font-display">O que você vai aprender</h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {[
-                  'Compound Components for flexible APIs',
-                  'Advanced Render Prop techniques',
-                  'State Reducer patterns for power users',
-                  'Prop Collections and Getters',
-                  'Control Props for internal state syncing',
+                  'Compound Components para APIs flexíveis',
+                  'Técnicas avançadas de Render Prop',
+                  'Padrões de State Reducer para usuários avançados',
+                  'Prop Collections e Getters',
+                  'Control Props para sincronização de estado interno',
                   'High-order components vs Hooks'
                 ].map((item, idx) => (
                   <div key={idx} className="flex items-start gap-3">
@@ -99,28 +101,29 @@ export const ResourceDetailPage: React.FC = () => {
           <div className="sticky top-24 bg-surface-card border border-surface-border p-6 rounded-2xl shadow-2xl">
             <div className="flex items-center justify-between mb-6">
               <div className="flex flex-col">
-                <span className="text-3xl font-bold text-white">{resource.price || 'Free'}</span>
-                <span className="text-xs text-slate-500 uppercase tracking-tighter">One-time purchase</span>
+                {/* Fix: use resource.price which was added to Resource type in types.ts */}
+                <span className="text-3xl font-bold text-white">{resource.isFree ? 'Grátis' : (resource.price || 'Grátis')}</span>
+                <span className="text-xs text-slate-500 uppercase tracking-tighter">Compra única</span>
               </div>
               {!resource.isFree && (
-                <div className="bg-emerald-500/10 text-emerald-500 px-2 py-1 rounded text-xs font-bold">20% OFF</div>
+                <div className="bg-emerald-500/10 text-emerald-500 px-2 py-1 rounded text-xs font-bold">20% DE DESCONTO</div>
               )}
             </div>
             <div className="space-y-3">
               <button className="w-full bg-brand-600 hover:bg-brand-500 text-white font-bold py-3 px-4 rounded-xl transition-all flex items-center justify-center gap-2 shadow-lg shadow-brand-600/20">
                 <Icon name="school" />
-                Start Learning Now
+                Começar a Aprender
               </button>
               <button className="w-full bg-surface-hover hover:bg-surface-border text-white font-bold py-3 px-4 rounded-xl transition-all flex items-center justify-center gap-2 border border-surface-border">
                 <Icon name="bookmark" />
-                Save to Library
+                Salvar na Biblioteca
               </button>
             </div>
             <div className="mt-8 space-y-4 text-sm border-t border-surface-border pt-6">
               {[
-                { icon: 'download', label: 'Resources', val: '12 Files' },
-                { icon: 'desktop_windows', label: 'Access', val: 'Lifetime' },
-                { icon: 'badge', label: 'Certificate', val: 'Included' }
+                { icon: 'download', label: 'Recursos', val: '12 Arquivos' },
+                { icon: 'desktop_windows', label: 'Acesso', val: 'Vitalício' },
+                { icon: 'badge', label: 'Certificado', val: 'Incluso' }
               ].map((row, idx) => (
                 <div key={idx} className="flex items-center justify-between text-slate-400">
                   <div className="flex items-center gap-2">
@@ -134,7 +137,7 @@ export const ResourceDetailPage: React.FC = () => {
           </div>
 
           <div className="bg-surface-card border border-surface-border p-6 rounded-2xl">
-            <h4 className="text-sm font-bold text-slate-500 uppercase tracking-widest mb-4">Instructor</h4>
+            <h4 className="text-sm font-bold text-slate-500 uppercase tracking-widest mb-4">Instrutor</h4>
             <div className="flex items-center gap-4 mb-4">
               <img src={resource.author.avatar} className="size-14 rounded-full border-2 border-surface-border" alt="" />
               <div>
@@ -143,7 +146,7 @@ export const ResourceDetailPage: React.FC = () => {
               </div>
             </div>
             <p className="text-sm text-slate-400 mb-6 leading-relaxed">
-              Veteran frontend architect with 12+ years of experience building scalable applications.
+              Arquiteto frontend veterano com mais de 12 anos de experiência construindo aplicações escaláveis.
             </p>
             <div className="flex gap-2">
               {['public', 'link', 'terminal'].map(icon => (

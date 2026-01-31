@@ -5,31 +5,36 @@ import { Icon } from '../components/Icon';
 import { MOCK_RESOURCES } from '../constants';
 
 export const ResourceListPage: React.FC = () => {
-  const [filter, setFilter] = useState('All');
+  const [filter, setFilter] = useState('Todos');
 
   return (
     <div className="max-w-[1440px] mx-auto flex gap-8 px-6 py-8">
       {/* Sidebar Filters */}
       <aside className="w-64 flex-shrink-0 hidden md:flex flex-col gap-8">
         <section>
-          <h3 className="text-sm font-bold uppercase tracking-wider text-slate-500 mb-4">Resource Type</h3>
+          <h3 className="text-sm font-bold uppercase tracking-wider text-slate-500 mb-4">Tipo de Recurso</h3>
           <div className="flex flex-col gap-2">
-            {['All Materials', 'Articles', 'Video Courses', 'Tools & Apps'].map((type) => (
-              <label key={type} className="flex items-center gap-3 group cursor-pointer">
-                <input type="checkbox" className="rounded border-surface-border bg-surface-dark text-brand-600 focus:ring-brand-600" defaultChecked={type === 'All Materials'} />
-                <span className="text-sm text-slate-400 group-hover:text-white transition-colors">{type}</span>
+            {[
+              { label: 'Todos os Materiais', en: 'All Materials' },
+              { label: 'Artigos', en: 'Articles' },
+              { label: 'Cursos em Vídeo', en: 'Video Courses' },
+              { label: 'Ferramentas & Apps', en: 'Tools & Apps' }
+            ].map((type) => (
+              <label key={type.en} className="flex items-center gap-3 group cursor-pointer">
+                <input type="checkbox" className="rounded border-surface-border bg-surface-dark text-brand-600 focus:ring-brand-600" defaultChecked={type.en === 'All Materials'} />
+                <span className="text-sm text-slate-400 group-hover:text-white transition-colors">{type.label}</span>
               </label>
             ))}
           </div>
         </section>
 
         <section>
-          <h3 className="text-sm font-bold uppercase tracking-wider text-slate-500 mb-4">Categories</h3>
+          <h3 className="text-sm font-bold uppercase tracking-wider text-slate-500 mb-4">Categorias</h3>
           <div className="flex flex-col gap-1">
             {[
               { name: 'Frameworks', icon: 'code', active: true },
               { name: 'DevOps', icon: 'cloud' },
-              { name: 'Languages', icon: 'terminal' },
+              { name: 'Linguagens', icon: 'terminal' },
               { name: 'Design Systems', icon: 'palette' }
             ].map((cat) => (
               <button 
@@ -46,13 +51,13 @@ export const ResourceListPage: React.FC = () => {
         </section>
 
         <section>
-          <h3 className="text-sm font-bold uppercase tracking-wider text-slate-500 mb-4">Level</h3>
+          <h3 className="text-sm font-bold uppercase tracking-wider text-slate-500 mb-4">Nível</h3>
           <div className="grid grid-cols-1 gap-2">
-            {['Beginner', 'Intermediate', 'Advanced'].map(lvl => (
+            {['Iniciante', 'Intermediário', 'Avançado'].map(lvl => (
               <button 
                 key={lvl} 
                 className={`w-full text-left px-3 py-2 rounded-lg border text-sm transition-colors ${
-                  lvl === 'Intermediate' ? 'border-brand-600 bg-brand-600/5 text-brand-500' : 'border-surface-border hover:border-brand-600'
+                  lvl === 'Intermediário' ? 'border-brand-600 bg-brand-600/5 text-brand-500' : 'border-surface-border hover:border-brand-600'
                 }`}
               >
                 {lvl}
@@ -68,7 +73,7 @@ export const ResourceListPage: React.FC = () => {
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div>
               <h1 className="text-4xl font-bold tracking-tight mb-2 text-white font-display">Frameworks</h1>
-              <p className="text-slate-400">Discover curated resources for modern development.</p>
+              <p className="text-slate-400">Descubra recursos curados para desenvolvimento moderno.</p>
             </div>
             <div className="flex items-center gap-3">
               <div className="flex items-center bg-surface-card border border-surface-border rounded-lg p-1">
@@ -81,7 +86,7 @@ export const ResourceListPage: React.FC = () => {
               </div>
               <button className="flex items-center gap-2 px-4 py-2 bg-surface-card border border-surface-border rounded-lg text-sm font-medium hover:bg-surface-border transition-colors text-white">
                 <Icon name="sort" className="text-lg" />
-                Most Popular
+                Mais Populares
               </button>
             </div>
           </div>
@@ -93,7 +98,7 @@ export const ResourceListPage: React.FC = () => {
             <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-surface-border text-slate-300 text-xs font-bold uppercase rounded-full">
               Open Source <button className="material-symbols-outlined text-sm leading-none">close</button>
             </span>
-            <button className="text-xs text-brand-500 font-bold uppercase hover:underline">Clear All Filters</button>
+            <button className="text-xs text-brand-500 font-bold uppercase hover:underline">Limpar Filtros</button>
           </div>
         </div>
 
@@ -109,14 +114,16 @@ export const ResourceListPage: React.FC = () => {
                     className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-500" 
                   />
                   <span className="absolute top-3 right-3 bg-black/40 backdrop-blur-md text-white text-[10px] font-bold px-2 py-1 rounded uppercase tracking-wider border border-white/20">
-                    {resource.type}
+                    {/* Fix: use correct types for comparison 'Video', 'Material', 'Lab' */}
+                    {resource.type === 'Video' ? 'CURSO' : resource.type === 'Material' ? 'ARTIGO' : 'FERRAMENTA'}
                   </span>
                 </div>
                 <div className="p-5 flex flex-col flex-1">
                   <div className="flex gap-2 mb-3">
-                    <span className="text-[10px] font-bold text-brand-500 uppercase">{resource.level}</span>
+                    {/* Fix: use correct localized level values for comparison */}
+                    <span className="text-[10px] font-bold text-brand-500 uppercase">{resource.level === 'Intermediário' ? 'INTERMEDIÁRIO' : resource.level === 'Avançado' ? 'AVANÇADO' : 'INICIANTE'}</span>
                     <span className="text-[10px] font-bold text-slate-500 uppercase">•</span>
-                    <span className="text-[10px] font-bold text-slate-500 uppercase">{resource.duration}</span>
+                    <span className="text-[10px] font-bold text-slate-500 uppercase">{resource.duration.replace('Hours', 'Horas').replace('Min Read', 'min')}</span>
                   </div>
                   <h3 className="text-lg font-bold leading-tight mb-2 group-hover:text-brand-500 transition-colors text-white font-display">
                     {resource.title}
@@ -130,7 +137,8 @@ export const ResourceListPage: React.FC = () => {
                       <span className="text-xs text-slate-500">{resource.author.name}</span>
                     </div>
                     <span className="text-sm font-bold text-white">
-                      {resource.isFree ? <span className="text-brand-500">Free</span> : resource.price}
+                      {/* Fix: ensure resource.price exists (added to Resource type in types.ts) */}
+                      {resource.isFree ? <span className="text-brand-500">Grátis</span> : resource.price}
                     </span>
                   </div>
                 </div>
@@ -141,10 +149,10 @@ export const ResourceListPage: React.FC = () => {
 
         <div className="mt-12 flex flex-col items-center gap-4">
           <button className="px-8 py-3 bg-surface-card border border-surface-border rounded-lg font-bold text-white hover:bg-surface-hover transition-colors flex items-center gap-2">
-            Load More Resources
+            Carregar Mais Recursos
             <Icon name="expand_more" />
           </button>
-          <p className="text-sm text-slate-500 italic">Showing {MOCK_RESOURCES.length} resources</p>
+          <p className="text-sm text-slate-500 italic">Mostrando {MOCK_RESOURCES.length} recursos</p>
         </div>
       </div>
     </div>
