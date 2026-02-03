@@ -19,7 +19,7 @@ export const Footer: React.FC = () => {
             </p>
             <div className="flex gap-4">
               {['share', 'rss_feed', 'chat'].map(icon => (
-                <button key={icon} className="size-10 flex items-center justify-center bg-surface-dark border border-surface-border rounded-xl hover:text-brand-500 transition-all hover:border-brand-500/50">
+                <button key={icon} className="size-10 flex items-center justify-center bg-surface-dark border border-surface-border rounded-xl hover:text-accent-blue transition-all hover:border-accent-blue/50">
                   <Icon name={icon} className="text-xl" />
                 </button>
               ))}
@@ -35,7 +35,7 @@ export const Footer: React.FC = () => {
               <h4 className="text-white text-sm font-bold uppercase tracking-widest mb-6 font-display">{col.title}</h4>
               <ul className="space-y-4">
                 {col.items.map(item => (
-                  <li key={item}><a href="#" className="text-sm text-slate-500 hover:text-brand-500 transition-colors">{item}</a></li>
+                  <li key={item}><a href="#" className="text-sm text-slate-500 hover:text-accent-blue transition-colors">{item}</a></li>
                 ))}
               </ul>
             </div>
