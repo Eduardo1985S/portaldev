@@ -1,0 +1,791 @@
+<form method="post" action="./RegistrarFrequencia.aspx" id="ctl00">
+<div class="aspNetHidden">
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="" />
+</div>
+<div>
+	<table class="table table-striped table-striped1 tableInterConsDocente" cellspacing="0" rules="all" border="1" id="MainContent_gdv" style="border-collapse:collapse;">
+		<tr>
+			<th scope="col">&nbsp;</th><th class="headerNome" scope="col">Aluno</th><th align="center" scope="col" style="width:5px;">&nbsp;</th><th align="center" scope="col" style="width:5px;">&nbsp;</th><th align="center" scope="col" style="width:5px;">Just. Falta</th><th scope="col">Matrícula</th><th scope="col">Status</th><th scope="col">A1</th><th scope="col">A2</th><th scope="col">A3</th><th scope="col">A4</th>
+		</tr><tr>
+			<td class="gridRowRight" style="width:15px;">
+                                        <span id="MainContent_gdv_lblNroChamada_0">1</span>
+                                        
+                                        
+                                    </td><td style="width:720px;">
+                                        <span id="MainContent_gdv_lblAluno_0">ANA JÚLIA BAGGIO FERREIRA</span>
+                                    </td><td>
+                                        <i class="fa fa-file-text-o"></i>
+                                    </td><td>
+                                        <i class="fa fa-exchange"></i>
+                                    </td><td align="center" style="width:122px;">
+                                        <i class="fa fa fa-check"></i>
+                                    </td><td class="gridRowRight" align="center" style="width:100px;">
+                                        <span id="MainContent_gdv_lblMatricula_0">25146550</span>
+                                    </td><td class="gridRowLeft" align="center" style="width:100px;">
+                                        <span id="MainContent_gdv_lblStatus_0"></span>
+                                    </td><td class="gridRowFreq CLS" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA1_0&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA1_0" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td><td class="gridRowFreq" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA2_0&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA2_0" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td><td class="gridRowFreq" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA3_0&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA3_0" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td><td class="gridRowFreq" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA4_0&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA4_0" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td>
+		</tr><tr class="alt">
+			<td class="gridRowRight" style="width:15px;">
+                                        <span id="MainContent_gdv_lblNroChamada_1">2</span>
+                                        
+                                        
+                                    </td><td style="width:720px;">
+                                        <span id="MainContent_gdv_lblAluno_1">ANA JÚLIA DE SOUZA RAMOS</span>
+                                    </td><td>
+                                        <i class="fa fa-file-text-o"></i>
+                                    </td><td>
+                                        <i class="fa fa-exchange"></i>
+                                    </td><td align="center" style="width:122px;">
+                                        <i class="fa fa fa-check"></i>
+                                    </td><td class="gridRowRight" align="center" style="width:100px;">
+                                        <span id="MainContent_gdv_lblMatricula_1">25146469</span>
+                                    </td><td class="gridRowLeft" align="center" style="width:100px;">
+                                        <span id="MainContent_gdv_lblStatus_1"></span>
+                                    </td><td class="gridRowFreq CLS" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA1_1&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA1_1" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td><td class="gridRowFreq" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA2_1&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA2_1" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td><td class="gridRowFreq" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA3_1&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA3_1" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td><td class="gridRowFreq" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA4_1&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA4_1" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td>
+		</tr><tr>
+			<td class="gridRowRight" style="width:15px;">
+                                        <span id="MainContent_gdv_lblNroChamada_2">3</span>
+                                        
+                                        
+                                    </td><td style="width:720px;">
+                                        <span id="MainContent_gdv_lblAluno_2">ARTHUR MENEGARI FERIAN</span>
+                                    </td><td>
+                                        <i class="fa fa-file-text-o"></i>
+                                    </td><td>
+                                        <i class="fa fa-exchange"></i>
+                                    </td><td align="center" style="width:122px;">
+                                        <i class="fa fa fa-check"></i>
+                                    </td><td class="gridRowRight" align="center" style="width:100px;">
+                                        <span id="MainContent_gdv_lblMatricula_2">25146539</span>
+                                    </td><td class="gridRowLeft" align="center" style="width:100px;">
+                                        <span id="MainContent_gdv_lblStatus_2"></span>
+                                    </td><td class="gridRowFreq CLS" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA1_2&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA1_2" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td><td class="gridRowFreq" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA2_2&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA2_2" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td><td class="gridRowFreq" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA3_2&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA3_2" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td><td class="gridRowFreq" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA4_2&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA4_2" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td>
+		</tr><tr class="alt">
+			<td class="gridRowRight" style="width:15px;">
+                                        <span id="MainContent_gdv_lblNroChamada_3">4</span>
+                                        
+                                        
+                                    </td><td style="width:720px;">
+                                        <span id="MainContent_gdv_lblAluno_3">BEATRIZ TEIXEIRA TSUMOTO</span>
+                                    </td><td>
+                                        <i class="fa fa-file-text-o"></i>
+                                    </td><td>
+                                        <i class="fa fa-exchange"></i>
+                                    </td><td align="center" style="width:122px;">
+                                        <i class="fa fa fa-check"></i>
+                                    </td><td class="gridRowRight" align="center" style="width:100px;">
+                                        <span id="MainContent_gdv_lblMatricula_3">25146597</span>
+                                    </td><td class="gridRowLeft" align="center" style="width:100px;">
+                                        <span id="MainContent_gdv_lblStatus_3"></span>
+                                    </td><td class="gridRowFreq CLS" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA1_3&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA1_3" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td><td class="gridRowFreq" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA2_3&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA2_3" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td><td class="gridRowFreq" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA3_3&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA3_3" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td><td class="gridRowFreq" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA4_3&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA4_3" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td>
+		</tr><tr>
+			<td class="gridRowRight" style="width:15px;">
+                                        <span id="MainContent_gdv_lblNroChamada_4">5</span>
+                                        
+                                        
+                                    </td><td style="width:720px;">
+                                        <span id="MainContent_gdv_lblAluno_4">FELIPE ANTUNES CAMPOS</span>
+                                    </td><td>
+                                        <i class="fa fa-file-text-o"></i>
+                                    </td><td>
+                                        <i class="fa fa-exchange"></i>
+                                    </td><td align="center" style="width:122px;">
+                                        <i class="fa fa fa-check"></i>
+                                    </td><td class="gridRowRight" align="center" style="width:100px;">
+                                        <span id="MainContent_gdv_lblMatricula_4">25146556</span>
+                                    </td><td class="gridRowLeft" align="center" style="width:100px;">
+                                        <span id="MainContent_gdv_lblStatus_4"></span>
+                                    </td><td class="gridRowFreq CLS" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA1_4&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA1_4" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td><td class="gridRowFreq" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA2_4&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA2_4" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td><td class="gridRowFreq" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA3_4&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA3_4" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td><td class="gridRowFreq" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA4_4&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA4_4" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td>
+		</tr><tr class="alt">
+			<td class="gridRowRight" style="width:15px;">
+                                        <span id="MainContent_gdv_lblNroChamada_5">6</span>
+                                        
+                                        
+                                    </td><td style="width:720px;">
+                                        <span id="MainContent_gdv_lblAluno_5">GUSTAVO ALVES DA COSTA LIMA</span>
+                                    </td><td>
+                                        <i class="fa fa-file-text-o"></i>
+                                    </td><td>
+                                        <i class="fa fa-exchange"></i>
+                                    </td><td align="center" style="width:122px;">
+                                        <i class="fa fa fa-check"></i>
+                                    </td><td class="gridRowRight" align="center" style="width:100px;">
+                                        <span id="MainContent_gdv_lblMatricula_5">25146527</span>
+                                    </td><td class="gridRowLeft" align="center" style="width:100px;">
+                                        <span id="MainContent_gdv_lblStatus_5"></span>
+                                    </td><td class="gridRowFreq CLS" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA1_5&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA1_5" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td><td class="gridRowFreq" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA2_5&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA2_5" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td><td class="gridRowFreq" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA3_5&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA3_5" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td><td class="gridRowFreq" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA4_5&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA4_5" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td>
+		</tr><tr>
+			<td class="gridRowRight" style="width:15px;">
+                                        <span id="MainContent_gdv_lblNroChamada_6">7</span>
+                                        
+                                        
+                                    </td><td style="width:720px;">
+                                        <span id="MainContent_gdv_lblAluno_6">HENRICO FERRARI FERREIRA</span>
+                                    </td><td>
+                                        <i class="fa fa-file-text-o"></i>
+                                    </td><td>
+                                        <i class="fa fa-exchange"></i>
+                                    </td><td align="center" style="width:122px;">
+                                        <i class="fa fa fa-check"></i>
+                                    </td><td class="gridRowRight" align="center" style="width:100px;">
+                                        <span id="MainContent_gdv_lblMatricula_6">25146495</span>
+                                    </td><td class="gridRowLeft" align="center" style="width:100px;">
+                                        <span id="MainContent_gdv_lblStatus_6"></span>
+                                    </td><td class="gridRowFreq CLS" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA1_6&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA1_6" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td><td class="gridRowFreq" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA2_6&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA2_6" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td><td class="gridRowFreq" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA3_6&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA3_6" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td><td class="gridRowFreq" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA4_6&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA4_6" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td>
+		</tr><tr class="alt">
+			<td class="gridRowRight" style="width:15px;">
+                                        <span id="MainContent_gdv_lblNroChamada_7">8</span>
+                                        
+                                        
+                                    </td><td style="width:720px;">
+                                        <span id="MainContent_gdv_lblAluno_7">ISABELA CARVALHO DUETES</span>
+                                    </td><td>
+                                        <i class="fa fa-file-text-o"></i>
+                                    </td><td>
+                                        <i class="fa fa-exchange"></i>
+                                    </td><td align="center" style="width:122px;">
+                                        <i class="fa fa fa-check"></i>
+                                    </td><td class="gridRowRight" align="center" style="width:100px;">
+                                        <span id="MainContent_gdv_lblMatricula_7">25146475</span>
+                                    </td><td class="gridRowLeft" align="center" style="width:100px;">
+                                        <span id="MainContent_gdv_lblStatus_7"></span>
+                                    </td><td class="gridRowFreq CLS" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA1_7&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA1_7" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td><td class="gridRowFreq" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA2_7&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA2_7" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td><td class="gridRowFreq" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA3_7&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA3_7" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td><td class="gridRowFreq" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA4_7&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA4_7" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td>
+		</tr><tr>
+			<td class="gridRowRight" style="width:15px;">
+                                        <span id="MainContent_gdv_lblNroChamada_8">9</span>
+                                        
+                                        
+                                    </td><td style="width:720px;">
+                                        <span id="MainContent_gdv_lblAluno_8">ISABELLA PINESSO CABRERA</span>
+                                    </td><td>
+                                        <i class="fa fa-file-text-o"></i>
+                                    </td><td>
+                                        <i class="fa fa-exchange"></i>
+                                    </td><td align="center" style="width:122px;">
+                                        <i class="fa fa fa-check"></i>
+                                    </td><td class="gridRowRight" align="center" style="width:100px;">
+                                        <span id="MainContent_gdv_lblMatricula_8">25146525</span>
+                                    </td><td class="gridRowLeft" align="center" style="width:100px;">
+                                        <span id="MainContent_gdv_lblStatus_8"></span>
+                                    </td><td class="gridRowFreq CLS" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA1_8&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA1_8" class="thaction THFrequencia" style="color:#EC0505;">F</span>
+                                    </td><td class="gridRowFreq" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA2_8&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA2_8" class="thaction THFrequencia" style="color:#EC0505;">F</span>
+                                    </td><td class="gridRowFreq" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA3_8&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA3_8" class="thaction THFrequencia" style="color:#EC0505;">F</span>
+                                    </td><td class="gridRowFreq" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA4_8&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA4_8" class="thaction THFrequencia" style="color:#EC0505;">F</span>
+                                    </td>
+		</tr><tr class="alt">
+			<td class="gridRowRight" style="width:15px;">
+                                        <span id="MainContent_gdv_lblNroChamada_9">10</span>
+                                        
+                                        
+                                    </td><td style="width:720px;">
+                                        <span id="MainContent_gdv_lblAluno_9">JENNIFER KETELIN SANTOS SILVA</span>
+                                    </td><td>
+                                        <i class="fa fa-file-text-o"></i>
+                                    </td><td>
+                                        <i class="fa fa-exchange"></i>
+                                    </td><td align="center" style="width:122px;">
+                                        <i class="fa fa fa-check"></i>
+                                    </td><td class="gridRowRight" align="center" style="width:100px;">
+                                        <span id="MainContent_gdv_lblMatricula_9">25146541</span>
+                                    </td><td class="gridRowLeft" align="center" style="width:100px;">
+                                        <span id="MainContent_gdv_lblStatus_9"></span>
+                                    </td><td class="gridRowFreq CLS" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA1_9&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA1_9" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td><td class="gridRowFreq" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA2_9&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA2_9" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td><td class="gridRowFreq" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA3_9&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA3_9" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td><td class="gridRowFreq" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA4_9&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA4_9" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td>
+		</tr><tr>
+			<td class="gridRowRight" style="width:15px;">
+                                        <span id="MainContent_gdv_lblNroChamada_10">11</span>
+                                        
+                                        
+                                    </td><td style="width:720px;">
+                                        <span id="MainContent_gdv_lblAluno_10">JHONATAN HENRIQUE FAVORETO</span>
+                                    </td><td>
+                                        <i class="fa fa-file-text-o"></i>
+                                    </td><td>
+                                        <i class="fa fa-exchange"></i>
+                                    </td><td align="center" style="width:122px;">
+                                        <i class="fa fa fa-check"></i>
+                                    </td><td class="gridRowRight" align="center" style="width:100px;">
+                                        <span id="MainContent_gdv_lblMatricula_10">25146505</span>
+                                    </td><td class="gridRowLeft" align="center" style="width:100px;">
+                                        <span id="MainContent_gdv_lblStatus_10"></span>
+                                    </td><td class="gridRowFreq CLS" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA1_10&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA1_10" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td><td class="gridRowFreq" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA2_10&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA2_10" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td><td class="gridRowFreq" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA3_10&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA3_10" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td><td class="gridRowFreq" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA4_10&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA4_10" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td>
+		</tr><tr class="alt">
+			<td class="gridRowRight" style="width:15px;">
+                                        <span id="MainContent_gdv_lblNroChamada_11">12</span>
+                                        
+                                        
+                                    </td><td style="width:720px;">
+                                        <span id="MainContent_gdv_lblAluno_11">JULIA DA COSTA DEGRAVA GOMES</span>
+                                    </td><td>
+                                        <i class="fa fa-file-text-o"></i>
+                                    </td><td>
+                                        <i class="fa fa-exchange"></i>
+                                    </td><td align="center" style="width:122px;">
+                                        <i class="fa fa fa-check"></i>
+                                    </td><td class="gridRowRight" align="center" style="width:100px;">
+                                        <span id="MainContent_gdv_lblMatricula_11">25146477</span>
+                                    </td><td class="gridRowLeft" align="center" style="width:100px;">
+                                        <span id="MainContent_gdv_lblStatus_11"></span>
+                                    </td><td class="gridRowFreq CLS" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA1_11&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA1_11" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td><td class="gridRowFreq" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA2_11&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA2_11" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td><td class="gridRowFreq" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA3_11&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA3_11" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td><td class="gridRowFreq" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA4_11&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA4_11" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td>
+		</tr><tr>
+			<td class="gridRowRight" style="width:15px;">
+                                        <span id="MainContent_gdv_lblNroChamada_12">13</span>
+                                        
+                                        
+                                    </td><td style="width:720px;">
+                                        <span id="MainContent_gdv_lblAluno_12">JÚLIA ROHWEDDER DOS ANJOS</span>
+                                    </td><td>
+                                        <i class="fa fa-file-text-o"></i>
+                                    </td><td>
+                                        <i class="fa fa-exchange"></i>
+                                    </td><td align="center" style="width:122px;">
+                                        <i class="fa fa fa-check"></i>
+                                    </td><td class="gridRowRight" align="center" style="width:100px;">
+                                        <span id="MainContent_gdv_lblMatricula_12">25146479</span>
+                                    </td><td class="gridRowLeft" align="center" style="width:100px;">
+                                        <span id="MainContent_gdv_lblStatus_12"></span>
+                                    </td><td class="gridRowFreq CLS" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA1_12&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA1_12" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td><td class="gridRowFreq" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA2_12&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA2_12" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td><td class="gridRowFreq" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA3_12&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA3_12" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td><td class="gridRowFreq" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA4_12&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA4_12" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td>
+		</tr><tr class="alt">
+			<td class="gridRowRight" style="width:15px;">
+                                        <span id="MainContent_gdv_lblNroChamada_13">14</span>
+                                        
+                                        
+                                    </td><td style="width:720px;">
+                                        <span id="MainContent_gdv_lblAluno_13">KAIKE MURILO COSTA RIBEIRO</span>
+                                    </td><td>
+                                        <i class="fa fa-file-text-o"></i>
+                                    </td><td>
+                                        <i class="fa fa-exchange"></i>
+                                    </td><td align="center" style="width:122px;">
+                                        <i class="fa fa fa-check"></i>
+                                    </td><td class="gridRowRight" align="center" style="width:100px;">
+                                        <span id="MainContent_gdv_lblMatricula_13">25146656</span>
+                                    </td><td class="gridRowLeft" align="center" style="width:100px;">
+                                        <span id="MainContent_gdv_lblStatus_13"></span>
+                                    </td><td class="gridRowFreq CLS" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA1_13&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA1_13" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td><td class="gridRowFreq" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA2_13&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA2_13" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td><td class="gridRowFreq" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA3_13&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA3_13" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td><td class="gridRowFreq" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA4_13&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA4_13" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td>
+		</tr><tr>
+			<td class="gridRowRight" style="width:15px;">
+                                        <span id="MainContent_gdv_lblNroChamada_14">15</span>
+                                        
+                                        
+                                    </td><td style="width:720px;">
+                                        <span id="MainContent_gdv_lblAluno_14">LETÍCIA MARIA DOS ANJOS GOMES</span>
+                                    </td><td>
+                                        <i class="fa fa-file-text-o"></i>
+                                    </td><td>
+                                        <i class="fa fa-exchange"></i>
+                                    </td><td align="center" style="width:122px;">
+                                        <i class="fa fa fa-check"></i>
+                                    </td><td class="gridRowRight" align="center" style="width:100px;">
+                                        <span id="MainContent_gdv_lblMatricula_14">25146422</span>
+                                    </td><td class="gridRowLeft" align="center" style="width:100px;">
+                                        <span id="MainContent_gdv_lblStatus_14"></span>
+                                    </td><td class="gridRowFreq CLS" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA1_14&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA1_14" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td><td class="gridRowFreq" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA2_14&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA2_14" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td><td class="gridRowFreq" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA3_14&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA3_14" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td><td class="gridRowFreq" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA4_14&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA4_14" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td>
+		</tr><tr class="alt">
+			<td class="gridRowRight" style="width:15px;">
+                                        <span id="MainContent_gdv_lblNroChamada_15">16</span>
+                                        
+                                        
+                                    </td><td style="width:720px;">
+                                        <span id="MainContent_gdv_lblAluno_15">LUANA FOLLEGATI GUERREIRO</span>
+                                    </td><td>
+                                        <i class="fa fa-file-text-o"></i>
+                                    </td><td>
+                                        <i class="fa fa-exchange"></i>
+                                    </td><td align="center" style="width:122px;">
+                                        <i class="fa fa fa-check"></i>
+                                    </td><td class="gridRowRight" align="center" style="width:100px;">
+                                        <span id="MainContent_gdv_lblMatricula_15">25146665</span>
+                                    </td><td class="gridRowLeft" align="center" style="width:100px;">
+                                        <span id="MainContent_gdv_lblStatus_15"></span>
+                                    </td><td class="gridRowFreq CLS" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA1_15&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA1_15" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td><td class="gridRowFreq" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA2_15&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA2_15" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td><td class="gridRowFreq" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA3_15&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA3_15" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td><td class="gridRowFreq" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA4_15&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA4_15" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td>
+		</tr><tr>
+			<td class="gridRowRight" style="width:15px;">
+                                        <span id="MainContent_gdv_lblNroChamada_16">17</span>
+                                        
+                                        
+                                    </td><td style="width:720px;">
+                                        <span id="MainContent_gdv_lblAluno_16">LUCAS TAVARES BENTO</span>
+                                    </td><td>
+                                        <i class="fa fa-file-text-o"></i>
+                                    </td><td>
+                                        <i class="fa fa-exchange"></i>
+                                    </td><td align="center" style="width:122px;">
+                                        <i class="fa fa fa-check"></i>
+                                    </td><td class="gridRowRight" align="center" style="width:100px;">
+                                        <span id="MainContent_gdv_lblMatricula_16">25146543</span>
+                                    </td><td class="gridRowLeft" align="center" style="width:100px;">
+                                        <span id="MainContent_gdv_lblStatus_16"></span>
+                                    </td><td class="gridRowFreq CLS" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA1_16&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA1_16" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td><td class="gridRowFreq" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA2_16&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA2_16" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td><td class="gridRowFreq" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA3_16&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA3_16" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td><td class="gridRowFreq" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA4_16&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA4_16" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td>
+		</tr><tr class="alt">
+			<td class="gridRowRight" style="width:15px;">
+                                        <span id="MainContent_gdv_lblNroChamada_17">18</span>
+                                        
+                                        
+                                    </td><td style="width:720px;">
+                                        <span id="MainContent_gdv_lblAluno_17">MANUELA CAETANO FREITAS</span>
+                                    </td><td>
+                                        <i class="fa fa-file-text-o"></i>
+                                    </td><td>
+                                        <i class="fa fa-exchange"></i>
+                                    </td><td align="center" style="width:122px;">
+                                        <i class="fa fa fa-check"></i>
+                                    </td><td class="gridRowRight" align="center" style="width:100px;">
+                                        <span id="MainContent_gdv_lblMatricula_17">25146519</span>
+                                    </td><td class="gridRowLeft" align="center" style="width:100px;">
+                                        <span id="MainContent_gdv_lblStatus_17"></span>
+                                    </td><td class="gridRowFreq CLS" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA1_17&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA1_17" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td><td class="gridRowFreq" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA2_17&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA2_17" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td><td class="gridRowFreq" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA3_17&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA3_17" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td><td class="gridRowFreq" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA4_17&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA4_17" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td>
+		</tr><tr>
+			<td class="gridRowRight" style="width:15px;">
+                                        <span id="MainContent_gdv_lblNroChamada_18">19</span>
+                                        
+                                        
+                                    </td><td style="width:720px;">
+                                        <span id="MainContent_gdv_lblAluno_18">MARIA CLARA BAGGIO FERREIRA</span>
+                                    </td><td>
+                                        <i class="fa fa-file-text-o"></i>
+                                    </td><td>
+                                        <i class="fa fa-exchange"></i>
+                                    </td><td align="center" style="width:122px;">
+                                        <i class="fa fa fa-check"></i>
+                                    </td><td class="gridRowRight" align="center" style="width:100px;">
+                                        <span id="MainContent_gdv_lblMatricula_18">25146552</span>
+                                    </td><td class="gridRowLeft" align="center" style="width:100px;">
+                                        <span id="MainContent_gdv_lblStatus_18"></span>
+                                    </td><td class="gridRowFreq CLS" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA1_18&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA1_18" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td><td class="gridRowFreq" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA2_18&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA2_18" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td><td class="gridRowFreq" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA3_18&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA3_18" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td><td class="gridRowFreq" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA4_18&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA4_18" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td>
+		</tr><tr class="alt">
+			<td class="gridRowRight" style="width:15px;">
+                                        <span id="MainContent_gdv_lblNroChamada_19">20</span>
+                                        
+                                        
+                                    </td><td style="width:720px;">
+                                        <span id="MainContent_gdv_lblAluno_19">MARIA EDUARDA FERREIRA GUIMARÃES</span>
+                                    </td><td>
+                                        <i class="fa fa-file-text-o"></i>
+                                    </td><td>
+                                        <i class="fa fa-exchange"></i>
+                                    </td><td align="center" style="width:122px;">
+                                        <i class="fa fa fa-check"></i>
+                                    </td><td class="gridRowRight" align="center" style="width:100px;">
+                                        <span id="MainContent_gdv_lblMatricula_19">25146587</span>
+                                    </td><td class="gridRowLeft" align="center" style="width:100px;">
+                                        <span id="MainContent_gdv_lblStatus_19"></span>
+                                    </td><td class="gridRowFreq CLS" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA1_19&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA1_19" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td><td class="gridRowFreq" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA2_19&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA2_19" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td><td class="gridRowFreq" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA3_19&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA3_19" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td><td class="gridRowFreq" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA4_19&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA4_19" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td>
+		</tr><tr>
+			<td class="gridRowRight" style="width:15px;">
+                                        <span id="MainContent_gdv_lblNroChamada_20">21</span>
+                                        
+                                        
+                                    </td><td style="width:720px;">
+                                        <span id="MainContent_gdv_lblAluno_20">MATHEUS GOMES LEITÃO</span>
+                                    </td><td>
+                                        <i class="fa fa-file-text-o"></i>
+                                    </td><td>
+                                        <i class="fa fa-exchange"></i>
+                                    </td><td align="center" style="width:122px;">
+                                        <i class="fa fa fa-check"></i>
+                                    </td><td class="gridRowRight" align="center" style="width:100px;">
+                                        <span id="MainContent_gdv_lblMatricula_20">25146428</span>
+                                    </td><td class="gridRowLeft" align="center" style="width:100px;">
+                                        <span id="MainContent_gdv_lblStatus_20"></span>
+                                    </td><td class="gridRowFreq CLS" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA1_20&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA1_20" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td><td class="gridRowFreq" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA2_20&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA2_20" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td><td class="gridRowFreq" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA3_20&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA3_20" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td><td class="gridRowFreq" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA4_20&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA4_20" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td>
+		</tr><tr class="alt">
+			<td class="gridRowRight" style="width:15px;">
+                                        <span id="MainContent_gdv_lblNroChamada_21">22</span>
+                                        
+                                        
+                                    </td><td style="width:720px;">
+                                        <span id="MainContent_gdv_lblAluno_21">MELISSA GABRIELLY DE FREITAS</span>
+                                    </td><td>
+                                        <i class="fa fa-file-text-o"></i>
+                                    </td><td>
+                                        <i class="fa fa-exchange"></i>
+                                    </td><td align="center" style="width:122px;">
+                                        <i class="fa fa fa-check"></i>
+                                    </td><td class="gridRowRight" align="center" style="width:100px;">
+                                        <span id="MainContent_gdv_lblMatricula_21">25146589</span>
+                                    </td><td class="gridRowLeft" align="center" style="width:100px;">
+                                        <span id="MainContent_gdv_lblStatus_21"></span>
+                                    </td><td class="gridRowFreq CLS" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA1_21&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA1_21" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td><td class="gridRowFreq" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA2_21&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA2_21" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td><td class="gridRowFreq" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA3_21&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA3_21" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td><td class="gridRowFreq" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA4_21&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA4_21" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td>
+		</tr><tr>
+			<td class="gridRowRight" style="width:15px;">
+                                        <span id="MainContent_gdv_lblNroChamada_22">23</span>
+                                        
+                                        
+                                    </td><td style="width:720px;">
+                                        <span id="MainContent_gdv_lblAluno_22">MURILO RIGACCI ROCHA</span>
+                                    </td><td>
+                                        <i class="fa fa-file-text-o"></i>
+                                    </td><td>
+                                        <i class="fa fa-exchange"></i>
+                                    </td><td align="center" style="width:122px;">
+                                        <i class="fa fa fa-check"></i>
+                                    </td><td class="gridRowRight" align="center" style="width:100px;">
+                                        <span id="MainContent_gdv_lblMatricula_22">25146487</span>
+                                    </td><td class="gridRowLeft" align="center" style="width:100px;">
+                                        <span id="MainContent_gdv_lblStatus_22"></span>
+                                    </td><td class="gridRowFreq CLS" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA1_22&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA1_22" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td><td class="gridRowFreq" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA2_22&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA2_22" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td><td class="gridRowFreq" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA3_22&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA3_22" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td><td class="gridRowFreq" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA4_22&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA4_22" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td>
+		</tr><tr class="alt">
+			<td class="gridRowRight" style="width:15px;">
+                                        <span id="MainContent_gdv_lblNroChamada_23">24</span>
+                                        
+                                        
+                                    </td><td style="width:720px;">
+                                        <span id="MainContent_gdv_lblAluno_23">NATHALIA NASCIMENTO REIS</span>
+                                    </td><td>
+                                        <i class="fa fa-file-text-o"></i>
+                                    </td><td>
+                                        <i class="fa fa-exchange"></i>
+                                    </td><td align="center" style="width:122px;">
+                                        <i class="fa fa fa-check"></i>
+                                    </td><td class="gridRowRight" align="center" style="width:100px;">
+                                        <span id="MainContent_gdv_lblMatricula_23">25146489</span>
+                                    </td><td class="gridRowLeft" align="center" style="width:100px;">
+                                        <span id="MainContent_gdv_lblStatus_23"></span>
+                                    </td><td class="gridRowFreq CLS" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA1_23&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA1_23" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td><td class="gridRowFreq" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA2_23&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA2_23" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td><td class="gridRowFreq" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA3_23&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA3_23" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td><td class="gridRowFreq" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA4_23&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA4_23" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td>
+		</tr><tr>
+			<td class="gridRowRight" style="width:15px;">
+                                        <span id="MainContent_gdv_lblNroChamada_24">25</span>
+                                        
+                                        
+                                    </td><td style="width:720px;">
+                                        <span id="MainContent_gdv_lblAluno_24">NÍCOLAS MATHEUS MAXIMIANO SILVA</span>
+                                    </td><td>
+                                        <i class="fa fa-file-text-o"></i>
+                                    </td><td>
+                                        <i class="fa fa-exchange"></i>
+                                    </td><td align="center" style="width:122px;">
+                                        <i class="fa fa fa-check"></i>
+                                    </td><td class="gridRowRight" align="center" style="width:100px;">
+                                        <span id="MainContent_gdv_lblMatricula_24">25146430</span>
+                                    </td><td class="gridRowLeft" align="center" style="width:100px;">
+                                        <span id="MainContent_gdv_lblStatus_24"></span>
+                                    </td><td class="gridRowFreq CLS" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA1_24&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA1_24" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td><td class="gridRowFreq" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA2_24&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA2_24" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td><td class="gridRowFreq" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA3_24&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA3_24" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td><td class="gridRowFreq" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA4_24&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA4_24" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td>
+		</tr><tr class="alt">
+			<td class="gridRowRight" style="width:15px;">
+                                        <span id="MainContent_gdv_lblNroChamada_25">26</span>
+                                        
+                                        
+                                    </td><td style="width:720px;">
+                                        <span id="MainContent_gdv_lblAluno_25">PEDRO HENRIQUE BRITO DE CASTRO DA CUNHA</span>
+                                    </td><td>
+                                        <i class="fa fa-file-text-o"></i>
+                                    </td><td>
+                                        <i class="fa fa-exchange"></i>
+                                    </td><td align="center" style="width:122px;">
+                                        <i class="fa fa fa-check"></i>
+                                    </td><td class="gridRowRight" align="center" style="width:100px;">
+                                        <span id="MainContent_gdv_lblMatricula_25">25146493</span>
+                                    </td><td class="gridRowLeft" align="center" style="width:100px;">
+                                        <span id="MainContent_gdv_lblStatus_25"></span>
+                                    </td><td class="gridRowFreq CLS" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA1_25&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA1_25" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td><td class="gridRowFreq" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA2_25&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA2_25" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td><td class="gridRowFreq" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA3_25&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA3_25" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td><td class="gridRowFreq" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA4_25&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA4_25" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td>
+		</tr><tr>
+			<td class="gridRowRight" style="width:15px;">
+                                        <span id="MainContent_gdv_lblNroChamada_26">27</span>
+                                        
+                                        
+                                    </td><td style="width:720px;">
+                                        <span id="MainContent_gdv_lblAluno_26">THALES TORSATTO SILVA</span>
+                                    </td><td>
+                                        <i class="fa fa-file-text-o"></i>
+                                    </td><td>
+                                        <i class="fa fa-exchange"></i>
+                                    </td><td align="center" style="width:122px;">
+                                        <i class="fa fa fa-check"></i>
+                                    </td><td class="gridRowRight" align="center" style="width:100px;">
+                                        <span id="MainContent_gdv_lblMatricula_26">25146438</span>
+                                    </td><td class="gridRowLeft" align="center" style="width:100px;">
+                                        <span id="MainContent_gdv_lblStatus_26"></span>
+                                    </td><td class="gridRowFreq CLS" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA1_26&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA1_26" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td><td class="gridRowFreq" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA2_26&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA2_26" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td><td class="gridRowFreq" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA3_26&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA3_26" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td><td class="gridRowFreq" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA4_26&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA4_26" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td>
+		</tr><tr class="alt">
+			<td class="gridRowRight" style="width:15px;">
+                                        <span id="MainContent_gdv_lblNroChamada_27">28</span>
+                                        
+                                        
+                                    </td><td style="width:720px;">
+                                        <span id="MainContent_gdv_lblAluno_27">VICTOR BOEHM FERNANDES DE ASSUMPÇÃO</span>
+                                    </td><td>
+                                        <i class="fa fa-file-text-o"></i>
+                                    </td><td>
+                                        <i class="fa fa-exchange"></i>
+                                    </td><td align="center" style="width:122px;">
+                                        <i class="fa fa fa-check"></i>
+                                    </td><td class="gridRowRight" align="center" style="width:100px;">
+                                        <span id="MainContent_gdv_lblMatricula_27">25146442</span>
+                                    </td><td class="gridRowLeft" align="center" style="width:100px;">
+                                        <span id="MainContent_gdv_lblStatus_27"></span>
+                                    </td><td class="gridRowFreq CLS" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA1_27&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA1_27" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td><td class="gridRowFreq" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA2_27&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA2_27" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td><td class="gridRowFreq" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA3_27&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA3_27" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td><td class="gridRowFreq" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA4_27&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA4_27" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td>
+		</tr><tr>
+			<td class="gridRowRight" style="width:15px;">
+                                        <span id="MainContent_gdv_lblNroChamada_28">29</span>
+                                        
+                                        
+                                    </td><td style="width:720px;">
+                                        <span id="MainContent_gdv_lblAluno_28">VINÍCIUS MARCOS BERTUNHO DA SILVA</span>
+                                    </td><td>
+                                        <i class="fa fa-file-text-o"></i>
+                                    </td><td>
+                                        <i class="fa fa-exchange"></i>
+                                    </td><td align="center" style="width:122px;">
+                                        <i class="fa fa fa-check"></i>
+                                    </td><td class="gridRowRight" align="center" style="width:100px;">
+                                        <span id="MainContent_gdv_lblMatricula_28">25146509</span>
+                                    </td><td class="gridRowLeft" align="center" style="width:100px;">
+                                        <span id="MainContent_gdv_lblStatus_28"></span>
+                                    </td><td class="gridRowFreq CLS" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA1_28&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA1_28" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td><td class="gridRowFreq" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA2_28&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA2_28" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td><td class="gridRowFreq" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA3_28&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA3_28" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td><td class="gridRowFreq" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA4_28&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA4_28" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td>
+		</tr><tr class="alt">
+			<td class="gridRowRight" style="width:15px;">
+                                        <span id="MainContent_gdv_lblNroChamada_29">30</span>
+                                        
+                                        
+                                    </td><td style="width:720px;">
+                                        <span id="MainContent_gdv_lblAluno_29">VITOR FRANCISCO NUNES</span>
+                                    </td><td>
+                                        <i class="fa fa-file-text-o"></i>
+                                    </td><td>
+                                        <i class="fa fa-exchange"></i>
+                                    </td><td align="center" style="width:122px;">
+                                        <i class="fa fa fa-check"></i>
+                                    </td><td class="gridRowRight" align="center" style="width:100px;">
+                                        <span id="MainContent_gdv_lblMatricula_29">25146444</span>
+                                    </td><td class="gridRowLeft" align="center" style="width:100px;">
+                                        <span id="MainContent_gdv_lblStatus_29"></span>
+                                    </td><td class="gridRowFreq CLS" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA1_29&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA1_29" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td><td class="gridRowFreq" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA2_29&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA2_29" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td><td class="gridRowFreq" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA3_29&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA3_29" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td><td class="gridRowFreq" align="center" onclick="AlterarPresenca(&#39;MainContent_gdv_lblA4_29&#39;);" style="width:20px;">
+                                        <span id="MainContent_gdv_lblA4_29" class="thaction THFrequencia" style="color:#428BCA;">C</span>
+                                    </td>
+		</tr>
+	</table>
+</div></form>

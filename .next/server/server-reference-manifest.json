@@ -1,0 +1,324 @@
+{
+  "node": {
+    "0061a57e19f0bf6494cb032e42442eb14cd055573e": {
+      "workers": {
+        "app/_not-found/page": {
+          "moduleId": "(action-browser)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CUsers%5C%5Csn1090634%5C%5CDocuments%5C%5Cprojetos%5C%5Cportaldev%5C%5Capp%5C%5Cactions%5C%5ClogoutAction.ts%22%2C%5B%5B%220061a57e19f0bf6494cb032e42442eb14cd055573e%22%2C%22logoutAction%22%5D%5D%5D%5D&__client_imported__=true!",
+          "async": false
+        },
+        "app/login/page": {
+          "moduleId": "(action-browser)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CUsers%5C%5Csn1090634%5C%5CDocuments%5C%5Cprojetos%5C%5Cportaldev%5C%5Capp%5C%5Cactions%5C%5ClogoutAction.ts%22%2C%5B%5B%220061a57e19f0bf6494cb032e42442eb14cd055573e%22%2C%22logoutAction%22%5D%5D%5D%2C%5B%22C%3A%5C%5CUsers%5C%5Csn1090634%5C%5CDocuments%5C%5Cprojetos%5C%5Cportaldev%5C%5Capp%5C%5Clogin%5C%5Cactions.ts%22%2C%5B%5B%226018fd6c46a04963803978ba0da8fe303f8eeb591f%22%2C%22authenticate%22%5D%5D%5D%5D&__client_imported__=true!",
+          "async": false
+        },
+        "app/resources/page": {
+          "moduleId": "(action-browser)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CUsers%5C%5Csn1090634%5C%5CDocuments%5C%5Cprojetos%5C%5Cportaldev%5C%5Capp%5C%5Cactions%5C%5ClogoutAction.ts%22%2C%5B%5B%220061a57e19f0bf6494cb032e42442eb14cd055573e%22%2C%22logoutAction%22%5D%5D%5D%5D&__client_imported__=true!",
+          "async": false
+        },
+        "app/devlife/page": {
+          "moduleId": "(action-browser)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CUsers%5C%5Csn1090634%5C%5CDocuments%5C%5Cprojetos%5C%5Cportaldev%5C%5Capp%5C%5Cactions%5C%5ClogoutAction.ts%22%2C%5B%5B%220061a57e19f0bf6494cb032e42442eb14cd055573e%22%2C%22logoutAction%22%5D%5D%5D%5D&__client_imported__=true!",
+          "async": false
+        },
+        "app/forum/page": {
+          "moduleId": "(action-browser)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CUsers%5C%5Csn1090634%5C%5CDocuments%5C%5Cprojetos%5C%5Cportaldev%5C%5Capp%5C%5Cactions%5C%5ClogoutAction.ts%22%2C%5B%5B%220061a57e19f0bf6494cb032e42442eb14cd055573e%22%2C%22logoutAction%22%5D%5D%5D%5D&__client_imported__=true!",
+          "async": false
+        },
+        "app/curriculum/page": {
+          "moduleId": "(action-browser)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CUsers%5C%5Csn1090634%5C%5CDocuments%5C%5Cprojetos%5C%5Cportaldev%5C%5Capp%5C%5Cactions%5C%5ClogoutAction.ts%22%2C%5B%5B%220061a57e19f0bf6494cb032e42442eb14cd055573e%22%2C%22logoutAction%22%5D%5D%5D%5D&__client_imported__=true!",
+          "async": false
+        },
+        "app/page": {
+          "moduleId": "(action-browser)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CUsers%5C%5Csn1090634%5C%5CDocuments%5C%5Cprojetos%5C%5Cportaldev%5C%5Capp%5C%5Cactions%5C%5ClogoutAction.ts%22%2C%5B%5B%220061a57e19f0bf6494cb032e42442eb14cd055573e%22%2C%22logoutAction%22%5D%5D%5D%5D&__client_imported__=true!",
+          "async": false
+        },
+        "app/change-password/page": {
+          "moduleId": "(action-browser)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CUsers%5C%5Csn1090634%5C%5CDocuments%5C%5Cprojetos%5C%5Cportaldev%5C%5Capp%5C%5Cactions%5C%5ClogoutAction.ts%22%2C%5B%5B%220061a57e19f0bf6494cb032e42442eb14cd055573e%22%2C%22logoutAction%22%5D%5D%5D%2C%5B%22C%3A%5C%5CUsers%5C%5Csn1090634%5C%5CDocuments%5C%5Cprojetos%5C%5Cportaldev%5C%5Capp%5C%5Cchange-password%5C%5Cactions.ts%22%2C%5B%5B%22406d3035db0ffadd65f763a22660f9625726a534f2%22%2C%22updatePasswordAction%22%5D%5D%5D%5D&__client_imported__=true!",
+          "async": false
+        },
+        "app/forum/create/page": {
+          "moduleId": "(action-browser)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CUsers%5C%5Csn1090634%5C%5CDocuments%5C%5Cprojetos%5C%5Cportaldev%5C%5Capp%5C%5Cactions%5C%5ClogoutAction.ts%22%2C%5B%5B%220061a57e19f0bf6494cb032e42442eb14cd055573e%22%2C%22logoutAction%22%5D%5D%5D%2C%5B%22C%3A%5C%5CUsers%5C%5Csn1090634%5C%5CDocuments%5C%5Cprojetos%5C%5Cportaldev%5C%5Capp%5C%5Cactions%5C%5CforumActions.ts%22%2C%5B%5B%2200350a22f8e86785c92f7c01d4c25833f9ce3f0c5a%22%2C%22getTopics%22%5D%2C%5B%224002f3e19ed1c08fed68c68b13dc02b1da06b5c10b%22%2C%22createTopic%22%5D%2C%5B%2240118c69a2a40db59e3dd9c21df251d6de68cdd51d%22%2C%22getLatestTopics%22%5D%2C%5B%224024a59166f0816b144ba3a0160b69b18ad93c8c80%22%2C%22getTopicById%22%5D%2C%5B%22408acdf3a451285f590a3c9da3e689a1f42afe0d05%22%2C%22getRepliesByTopicId%22%5D%2C%5B%2240989b75e6060745fa9a3d7da0f365c8e1558649d3%22%2C%22resolveTopic%22%5D%2C%5B%22603d20cb36b71cec5cdc3a00f1b53ad3194c6fbb54%22%2C%22createReply%22%5D%5D%5D%5D&__client_imported__=true!",
+          "async": false
+        },
+        "app/forum/[id]/page": {
+          "moduleId": "(action-browser)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CUsers%5C%5Csn1090634%5C%5CDocuments%5C%5Cprojetos%5C%5Cportaldev%5C%5Capp%5C%5Cactions%5C%5ClogoutAction.ts%22%2C%5B%5B%220061a57e19f0bf6494cb032e42442eb14cd055573e%22%2C%22logoutAction%22%5D%5D%5D%5D&__client_imported__=true!",
+          "async": false
+        },
+        "app/devlife/create/page": {
+          "moduleId": "(action-browser)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CUsers%5C%5Csn1090634%5C%5CDocuments%5C%5Cprojetos%5C%5Cportaldev%5C%5Capp%5C%5Cactions%5C%5ClogoutAction.ts%22%2C%5B%5B%220061a57e19f0bf6494cb032e42442eb14cd055573e%22%2C%22logoutAction%22%5D%5D%5D%5D&__client_imported__=true!",
+          "async": false
+        }
+      },
+      "layer": {
+        "app/_not-found/page": "action-browser",
+        "app/login/page": "action-browser",
+        "app/resources/page": "action-browser",
+        "app/devlife/page": "action-browser",
+        "app/forum/page": "action-browser",
+        "app/curriculum/page": "action-browser",
+        "app/page": "action-browser",
+        "app/change-password/page": "action-browser",
+        "app/forum/create/page": "action-browser",
+        "app/forum/[id]/page": "action-browser",
+        "app/devlife/create/page": "action-browser"
+      }
+    },
+    "6018fd6c46a04963803978ba0da8fe303f8eeb591f": {
+      "workers": {
+        "app/login/page": {
+          "moduleId": "(action-browser)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CUsers%5C%5Csn1090634%5C%5CDocuments%5C%5Cprojetos%5C%5Cportaldev%5C%5Capp%5C%5Cactions%5C%5ClogoutAction.ts%22%2C%5B%5B%220061a57e19f0bf6494cb032e42442eb14cd055573e%22%2C%22logoutAction%22%5D%5D%5D%2C%5B%22C%3A%5C%5CUsers%5C%5Csn1090634%5C%5CDocuments%5C%5Cprojetos%5C%5Cportaldev%5C%5Capp%5C%5Clogin%5C%5Cactions.ts%22%2C%5B%5B%226018fd6c46a04963803978ba0da8fe303f8eeb591f%22%2C%22authenticate%22%5D%5D%5D%5D&__client_imported__=true!",
+          "async": false
+        }
+      },
+      "layer": {
+        "app/login/page": "action-browser"
+      }
+    },
+    "406d3035db0ffadd65f763a22660f9625726a534f2": {
+      "workers": {
+        "app/change-password/page": {
+          "moduleId": "(action-browser)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CUsers%5C%5Csn1090634%5C%5CDocuments%5C%5Cprojetos%5C%5Cportaldev%5C%5Capp%5C%5Cactions%5C%5ClogoutAction.ts%22%2C%5B%5B%220061a57e19f0bf6494cb032e42442eb14cd055573e%22%2C%22logoutAction%22%5D%5D%5D%2C%5B%22C%3A%5C%5CUsers%5C%5Csn1090634%5C%5CDocuments%5C%5Cprojetos%5C%5Cportaldev%5C%5Capp%5C%5Cchange-password%5C%5Cactions.ts%22%2C%5B%5B%22406d3035db0ffadd65f763a22660f9625726a534f2%22%2C%22updatePasswordAction%22%5D%5D%5D%5D&__client_imported__=true!",
+          "async": false
+        }
+      },
+      "layer": {
+        "app/change-password/page": "action-browser"
+      }
+    },
+    "00350a22f8e86785c92f7c01d4c25833f9ce3f0c5a": {
+      "workers": {
+        "app/forum/page": {
+          "moduleId": "(rsc)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CUsers%5C%5Csn1090634%5C%5CDocuments%5C%5Cprojetos%5C%5Cportaldev%5C%5Capp%5C%5Cactions%5C%5CforumActions.ts%22%2C%5B%5B%2200350a22f8e86785c92f7c01d4c25833f9ce3f0c5a%22%2C%22getTopics%22%5D%2C%5B%224002f3e19ed1c08fed68c68b13dc02b1da06b5c10b%22%2C%22createTopic%22%5D%2C%5B%2240118c69a2a40db59e3dd9c21df251d6de68cdd51d%22%2C%22getLatestTopics%22%5D%2C%5B%224024a59166f0816b144ba3a0160b69b18ad93c8c80%22%2C%22getTopicById%22%5D%2C%5B%22408acdf3a451285f590a3c9da3e689a1f42afe0d05%22%2C%22getRepliesByTopicId%22%5D%2C%5B%2240989b75e6060745fa9a3d7da0f365c8e1558649d3%22%2C%22resolveTopic%22%5D%2C%5B%22603d20cb36b71cec5cdc3a00f1b53ad3194c6fbb54%22%2C%22createReply%22%5D%2C%5B%2260f7d44294e1eda440970baca4b65329bebc64adc2%22%2C%22editTopic%22%5D%2C%5B%22708348dde81d7a614f4a6fb44797959b10770e9bc6%22%2C%22editReply%22%5D%5D%5D%5D&__client_imported__=!",
+          "async": false
+        },
+        "app/page": {
+          "moduleId": "(rsc)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CUsers%5C%5Csn1090634%5C%5CDocuments%5C%5Cprojetos%5C%5Cportaldev%5C%5Capp%5C%5Cactions%5C%5CforumActions.ts%22%2C%5B%5B%2200350a22f8e86785c92f7c01d4c25833f9ce3f0c5a%22%2C%22getTopics%22%5D%2C%5B%224002f3e19ed1c08fed68c68b13dc02b1da06b5c10b%22%2C%22createTopic%22%5D%2C%5B%2240118c69a2a40db59e3dd9c21df251d6de68cdd51d%22%2C%22getLatestTopics%22%5D%2C%5B%224024a59166f0816b144ba3a0160b69b18ad93c8c80%22%2C%22getTopicById%22%5D%2C%5B%22408acdf3a451285f590a3c9da3e689a1f42afe0d05%22%2C%22getRepliesByTopicId%22%5D%2C%5B%2240989b75e6060745fa9a3d7da0f365c8e1558649d3%22%2C%22resolveTopic%22%5D%2C%5B%22603d20cb36b71cec5cdc3a00f1b53ad3194c6fbb54%22%2C%22createReply%22%5D%2C%5B%2260f7d44294e1eda440970baca4b65329bebc64adc2%22%2C%22editTopic%22%5D%2C%5B%22708348dde81d7a614f4a6fb44797959b10770e9bc6%22%2C%22editReply%22%5D%5D%5D%5D&__client_imported__=!",
+          "async": false
+        },
+        "app/forum/create/page": {
+          "moduleId": "(action-browser)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CUsers%5C%5Csn1090634%5C%5CDocuments%5C%5Cprojetos%5C%5Cportaldev%5C%5Capp%5C%5Cactions%5C%5ClogoutAction.ts%22%2C%5B%5B%220061a57e19f0bf6494cb032e42442eb14cd055573e%22%2C%22logoutAction%22%5D%5D%5D%2C%5B%22C%3A%5C%5CUsers%5C%5Csn1090634%5C%5CDocuments%5C%5Cprojetos%5C%5Cportaldev%5C%5Capp%5C%5Cactions%5C%5CforumActions.ts%22%2C%5B%5B%2200350a22f8e86785c92f7c01d4c25833f9ce3f0c5a%22%2C%22getTopics%22%5D%2C%5B%224002f3e19ed1c08fed68c68b13dc02b1da06b5c10b%22%2C%22createTopic%22%5D%2C%5B%2240118c69a2a40db59e3dd9c21df251d6de68cdd51d%22%2C%22getLatestTopics%22%5D%2C%5B%224024a59166f0816b144ba3a0160b69b18ad93c8c80%22%2C%22getTopicById%22%5D%2C%5B%22408acdf3a451285f590a3c9da3e689a1f42afe0d05%22%2C%22getRepliesByTopicId%22%5D%2C%5B%2240989b75e6060745fa9a3d7da0f365c8e1558649d3%22%2C%22resolveTopic%22%5D%2C%5B%22603d20cb36b71cec5cdc3a00f1b53ad3194c6fbb54%22%2C%22createReply%22%5D%5D%5D%5D&__client_imported__=true!",
+          "async": false
+        },
+        "app/forum/[id]/page": {
+          "moduleId": "(rsc)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CUsers%5C%5Csn1090634%5C%5CDocuments%5C%5Cprojetos%5C%5Cportaldev%5C%5Capp%5C%5Cforum%5C%5C%5Bid%5D%5C%5Cpage.tsx%22%2C%5B%5B%22405053b38705e2ddaabb368c7d3bbc8f37498cf8d2%22%2C%22%24%24RSC_SERVER_ACTION_0%22%5D%5D%5D%2C%5B%22C%3A%5C%5CUsers%5C%5Csn1090634%5C%5CDocuments%5C%5Cprojetos%5C%5Cportaldev%5C%5Capp%5C%5Cactions%5C%5CforumActions.ts%22%2C%5B%5B%2200350a22f8e86785c92f7c01d4c25833f9ce3f0c5a%22%2C%22getTopics%22%5D%2C%5B%224002f3e19ed1c08fed68c68b13dc02b1da06b5c10b%22%2C%22createTopic%22%5D%2C%5B%2240118c69a2a40db59e3dd9c21df251d6de68cdd51d%22%2C%22getLatestTopics%22%5D%2C%5B%224024a59166f0816b144ba3a0160b69b18ad93c8c80%22%2C%22getTopicById%22%5D%2C%5B%22408acdf3a451285f590a3c9da3e689a1f42afe0d05%22%2C%22getRepliesByTopicId%22%5D%2C%5B%2240989b75e6060745fa9a3d7da0f365c8e1558649d3%22%2C%22resolveTopic%22%5D%2C%5B%22603d20cb36b71cec5cdc3a00f1b53ad3194c6fbb54%22%2C%22createReply%22%5D%2C%5B%2260f7d44294e1eda440970baca4b65329bebc64adc2%22%2C%22editTopic%22%5D%2C%5B%22708348dde81d7a614f4a6fb44797959b10770e9bc6%22%2C%22editReply%22%5D%5D%5D%5D&__client_imported__=!",
+          "async": false
+        }
+      },
+      "layer": {
+        "app/forum/page": "rsc",
+        "app/page": "rsc",
+        "app/forum/create/page": "action-browser",
+        "app/forum/[id]/page": "rsc"
+      }
+    },
+    "4002f3e19ed1c08fed68c68b13dc02b1da06b5c10b": {
+      "workers": {
+        "app/forum/page": {
+          "moduleId": "(rsc)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CUsers%5C%5Csn1090634%5C%5CDocuments%5C%5Cprojetos%5C%5Cportaldev%5C%5Capp%5C%5Cactions%5C%5CforumActions.ts%22%2C%5B%5B%2200350a22f8e86785c92f7c01d4c25833f9ce3f0c5a%22%2C%22getTopics%22%5D%2C%5B%224002f3e19ed1c08fed68c68b13dc02b1da06b5c10b%22%2C%22createTopic%22%5D%2C%5B%2240118c69a2a40db59e3dd9c21df251d6de68cdd51d%22%2C%22getLatestTopics%22%5D%2C%5B%224024a59166f0816b144ba3a0160b69b18ad93c8c80%22%2C%22getTopicById%22%5D%2C%5B%22408acdf3a451285f590a3c9da3e689a1f42afe0d05%22%2C%22getRepliesByTopicId%22%5D%2C%5B%2240989b75e6060745fa9a3d7da0f365c8e1558649d3%22%2C%22resolveTopic%22%5D%2C%5B%22603d20cb36b71cec5cdc3a00f1b53ad3194c6fbb54%22%2C%22createReply%22%5D%2C%5B%2260f7d44294e1eda440970baca4b65329bebc64adc2%22%2C%22editTopic%22%5D%2C%5B%22708348dde81d7a614f4a6fb44797959b10770e9bc6%22%2C%22editReply%22%5D%5D%5D%5D&__client_imported__=!",
+          "async": false
+        },
+        "app/page": {
+          "moduleId": "(rsc)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CUsers%5C%5Csn1090634%5C%5CDocuments%5C%5Cprojetos%5C%5Cportaldev%5C%5Capp%5C%5Cactions%5C%5CforumActions.ts%22%2C%5B%5B%2200350a22f8e86785c92f7c01d4c25833f9ce3f0c5a%22%2C%22getTopics%22%5D%2C%5B%224002f3e19ed1c08fed68c68b13dc02b1da06b5c10b%22%2C%22createTopic%22%5D%2C%5B%2240118c69a2a40db59e3dd9c21df251d6de68cdd51d%22%2C%22getLatestTopics%22%5D%2C%5B%224024a59166f0816b144ba3a0160b69b18ad93c8c80%22%2C%22getTopicById%22%5D%2C%5B%22408acdf3a451285f590a3c9da3e689a1f42afe0d05%22%2C%22getRepliesByTopicId%22%5D%2C%5B%2240989b75e6060745fa9a3d7da0f365c8e1558649d3%22%2C%22resolveTopic%22%5D%2C%5B%22603d20cb36b71cec5cdc3a00f1b53ad3194c6fbb54%22%2C%22createReply%22%5D%2C%5B%2260f7d44294e1eda440970baca4b65329bebc64adc2%22%2C%22editTopic%22%5D%2C%5B%22708348dde81d7a614f4a6fb44797959b10770e9bc6%22%2C%22editReply%22%5D%5D%5D%5D&__client_imported__=!",
+          "async": false
+        },
+        "app/forum/create/page": {
+          "moduleId": "(action-browser)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CUsers%5C%5Csn1090634%5C%5CDocuments%5C%5Cprojetos%5C%5Cportaldev%5C%5Capp%5C%5Cactions%5C%5ClogoutAction.ts%22%2C%5B%5B%220061a57e19f0bf6494cb032e42442eb14cd055573e%22%2C%22logoutAction%22%5D%5D%5D%2C%5B%22C%3A%5C%5CUsers%5C%5Csn1090634%5C%5CDocuments%5C%5Cprojetos%5C%5Cportaldev%5C%5Capp%5C%5Cactions%5C%5CforumActions.ts%22%2C%5B%5B%2200350a22f8e86785c92f7c01d4c25833f9ce3f0c5a%22%2C%22getTopics%22%5D%2C%5B%224002f3e19ed1c08fed68c68b13dc02b1da06b5c10b%22%2C%22createTopic%22%5D%2C%5B%2240118c69a2a40db59e3dd9c21df251d6de68cdd51d%22%2C%22getLatestTopics%22%5D%2C%5B%224024a59166f0816b144ba3a0160b69b18ad93c8c80%22%2C%22getTopicById%22%5D%2C%5B%22408acdf3a451285f590a3c9da3e689a1f42afe0d05%22%2C%22getRepliesByTopicId%22%5D%2C%5B%2240989b75e6060745fa9a3d7da0f365c8e1558649d3%22%2C%22resolveTopic%22%5D%2C%5B%22603d20cb36b71cec5cdc3a00f1b53ad3194c6fbb54%22%2C%22createReply%22%5D%5D%5D%5D&__client_imported__=true!",
+          "async": false
+        },
+        "app/forum/[id]/page": {
+          "moduleId": "(rsc)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CUsers%5C%5Csn1090634%5C%5CDocuments%5C%5Cprojetos%5C%5Cportaldev%5C%5Capp%5C%5Cforum%5C%5C%5Bid%5D%5C%5Cpage.tsx%22%2C%5B%5B%22405053b38705e2ddaabb368c7d3bbc8f37498cf8d2%22%2C%22%24%24RSC_SERVER_ACTION_0%22%5D%5D%5D%2C%5B%22C%3A%5C%5CUsers%5C%5Csn1090634%5C%5CDocuments%5C%5Cprojetos%5C%5Cportaldev%5C%5Capp%5C%5Cactions%5C%5CforumActions.ts%22%2C%5B%5B%2200350a22f8e86785c92f7c01d4c25833f9ce3f0c5a%22%2C%22getTopics%22%5D%2C%5B%224002f3e19ed1c08fed68c68b13dc02b1da06b5c10b%22%2C%22createTopic%22%5D%2C%5B%2240118c69a2a40db59e3dd9c21df251d6de68cdd51d%22%2C%22getLatestTopics%22%5D%2C%5B%224024a59166f0816b144ba3a0160b69b18ad93c8c80%22%2C%22getTopicById%22%5D%2C%5B%22408acdf3a451285f590a3c9da3e689a1f42afe0d05%22%2C%22getRepliesByTopicId%22%5D%2C%5B%2240989b75e6060745fa9a3d7da0f365c8e1558649d3%22%2C%22resolveTopic%22%5D%2C%5B%22603d20cb36b71cec5cdc3a00f1b53ad3194c6fbb54%22%2C%22createReply%22%5D%2C%5B%2260f7d44294e1eda440970baca4b65329bebc64adc2%22%2C%22editTopic%22%5D%2C%5B%22708348dde81d7a614f4a6fb44797959b10770e9bc6%22%2C%22editReply%22%5D%5D%5D%5D&__client_imported__=!",
+          "async": false
+        }
+      },
+      "layer": {
+        "app/forum/page": "rsc",
+        "app/page": "rsc",
+        "app/forum/create/page": "action-browser",
+        "app/forum/[id]/page": "rsc"
+      }
+    },
+    "40118c69a2a40db59e3dd9c21df251d6de68cdd51d": {
+      "workers": {
+        "app/forum/page": {
+          "moduleId": "(rsc)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CUsers%5C%5Csn1090634%5C%5CDocuments%5C%5Cprojetos%5C%5Cportaldev%5C%5Capp%5C%5Cactions%5C%5CforumActions.ts%22%2C%5B%5B%2200350a22f8e86785c92f7c01d4c25833f9ce3f0c5a%22%2C%22getTopics%22%5D%2C%5B%224002f3e19ed1c08fed68c68b13dc02b1da06b5c10b%22%2C%22createTopic%22%5D%2C%5B%2240118c69a2a40db59e3dd9c21df251d6de68cdd51d%22%2C%22getLatestTopics%22%5D%2C%5B%224024a59166f0816b144ba3a0160b69b18ad93c8c80%22%2C%22getTopicById%22%5D%2C%5B%22408acdf3a451285f590a3c9da3e689a1f42afe0d05%22%2C%22getRepliesByTopicId%22%5D%2C%5B%2240989b75e6060745fa9a3d7da0f365c8e1558649d3%22%2C%22resolveTopic%22%5D%2C%5B%22603d20cb36b71cec5cdc3a00f1b53ad3194c6fbb54%22%2C%22createReply%22%5D%2C%5B%2260f7d44294e1eda440970baca4b65329bebc64adc2%22%2C%22editTopic%22%5D%2C%5B%22708348dde81d7a614f4a6fb44797959b10770e9bc6%22%2C%22editReply%22%5D%5D%5D%5D&__client_imported__=!",
+          "async": false
+        },
+        "app/page": {
+          "moduleId": "(rsc)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CUsers%5C%5Csn1090634%5C%5CDocuments%5C%5Cprojetos%5C%5Cportaldev%5C%5Capp%5C%5Cactions%5C%5CforumActions.ts%22%2C%5B%5B%2200350a22f8e86785c92f7c01d4c25833f9ce3f0c5a%22%2C%22getTopics%22%5D%2C%5B%224002f3e19ed1c08fed68c68b13dc02b1da06b5c10b%22%2C%22createTopic%22%5D%2C%5B%2240118c69a2a40db59e3dd9c21df251d6de68cdd51d%22%2C%22getLatestTopics%22%5D%2C%5B%224024a59166f0816b144ba3a0160b69b18ad93c8c80%22%2C%22getTopicById%22%5D%2C%5B%22408acdf3a451285f590a3c9da3e689a1f42afe0d05%22%2C%22getRepliesByTopicId%22%5D%2C%5B%2240989b75e6060745fa9a3d7da0f365c8e1558649d3%22%2C%22resolveTopic%22%5D%2C%5B%22603d20cb36b71cec5cdc3a00f1b53ad3194c6fbb54%22%2C%22createReply%22%5D%2C%5B%2260f7d44294e1eda440970baca4b65329bebc64adc2%22%2C%22editTopic%22%5D%2C%5B%22708348dde81d7a614f4a6fb44797959b10770e9bc6%22%2C%22editReply%22%5D%5D%5D%5D&__client_imported__=!",
+          "async": false
+        },
+        "app/forum/create/page": {
+          "moduleId": "(action-browser)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CUsers%5C%5Csn1090634%5C%5CDocuments%5C%5Cprojetos%5C%5Cportaldev%5C%5Capp%5C%5Cactions%5C%5ClogoutAction.ts%22%2C%5B%5B%220061a57e19f0bf6494cb032e42442eb14cd055573e%22%2C%22logoutAction%22%5D%5D%5D%2C%5B%22C%3A%5C%5CUsers%5C%5Csn1090634%5C%5CDocuments%5C%5Cprojetos%5C%5Cportaldev%5C%5Capp%5C%5Cactions%5C%5CforumActions.ts%22%2C%5B%5B%2200350a22f8e86785c92f7c01d4c25833f9ce3f0c5a%22%2C%22getTopics%22%5D%2C%5B%224002f3e19ed1c08fed68c68b13dc02b1da06b5c10b%22%2C%22createTopic%22%5D%2C%5B%2240118c69a2a40db59e3dd9c21df251d6de68cdd51d%22%2C%22getLatestTopics%22%5D%2C%5B%224024a59166f0816b144ba3a0160b69b18ad93c8c80%22%2C%22getTopicById%22%5D%2C%5B%22408acdf3a451285f590a3c9da3e689a1f42afe0d05%22%2C%22getRepliesByTopicId%22%5D%2C%5B%2240989b75e6060745fa9a3d7da0f365c8e1558649d3%22%2C%22resolveTopic%22%5D%2C%5B%22603d20cb36b71cec5cdc3a00f1b53ad3194c6fbb54%22%2C%22createReply%22%5D%5D%5D%5D&__client_imported__=true!",
+          "async": false
+        },
+        "app/forum/[id]/page": {
+          "moduleId": "(rsc)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CUsers%5C%5Csn1090634%5C%5CDocuments%5C%5Cprojetos%5C%5Cportaldev%5C%5Capp%5C%5Cforum%5C%5C%5Bid%5D%5C%5Cpage.tsx%22%2C%5B%5B%22405053b38705e2ddaabb368c7d3bbc8f37498cf8d2%22%2C%22%24%24RSC_SERVER_ACTION_0%22%5D%5D%5D%2C%5B%22C%3A%5C%5CUsers%5C%5Csn1090634%5C%5CDocuments%5C%5Cprojetos%5C%5Cportaldev%5C%5Capp%5C%5Cactions%5C%5CforumActions.ts%22%2C%5B%5B%2200350a22f8e86785c92f7c01d4c25833f9ce3f0c5a%22%2C%22getTopics%22%5D%2C%5B%224002f3e19ed1c08fed68c68b13dc02b1da06b5c10b%22%2C%22createTopic%22%5D%2C%5B%2240118c69a2a40db59e3dd9c21df251d6de68cdd51d%22%2C%22getLatestTopics%22%5D%2C%5B%224024a59166f0816b144ba3a0160b69b18ad93c8c80%22%2C%22getTopicById%22%5D%2C%5B%22408acdf3a451285f590a3c9da3e689a1f42afe0d05%22%2C%22getRepliesByTopicId%22%5D%2C%5B%2240989b75e6060745fa9a3d7da0f365c8e1558649d3%22%2C%22resolveTopic%22%5D%2C%5B%22603d20cb36b71cec5cdc3a00f1b53ad3194c6fbb54%22%2C%22createReply%22%5D%2C%5B%2260f7d44294e1eda440970baca4b65329bebc64adc2%22%2C%22editTopic%22%5D%2C%5B%22708348dde81d7a614f4a6fb44797959b10770e9bc6%22%2C%22editReply%22%5D%5D%5D%5D&__client_imported__=!",
+          "async": false
+        }
+      },
+      "layer": {
+        "app/forum/page": "rsc",
+        "app/page": "rsc",
+        "app/forum/create/page": "action-browser",
+        "app/forum/[id]/page": "rsc"
+      }
+    },
+    "4024a59166f0816b144ba3a0160b69b18ad93c8c80": {
+      "workers": {
+        "app/page": {
+          "moduleId": "(rsc)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CUsers%5C%5Csn1090634%5C%5CDocuments%5C%5Cprojetos%5C%5Cportaldev%5C%5Capp%5C%5Cactions%5C%5CforumActions.ts%22%2C%5B%5B%2200350a22f8e86785c92f7c01d4c25833f9ce3f0c5a%22%2C%22getTopics%22%5D%2C%5B%224002f3e19ed1c08fed68c68b13dc02b1da06b5c10b%22%2C%22createTopic%22%5D%2C%5B%2240118c69a2a40db59e3dd9c21df251d6de68cdd51d%22%2C%22getLatestTopics%22%5D%2C%5B%224024a59166f0816b144ba3a0160b69b18ad93c8c80%22%2C%22getTopicById%22%5D%2C%5B%22408acdf3a451285f590a3c9da3e689a1f42afe0d05%22%2C%22getRepliesByTopicId%22%5D%2C%5B%2240989b75e6060745fa9a3d7da0f365c8e1558649d3%22%2C%22resolveTopic%22%5D%2C%5B%22603d20cb36b71cec5cdc3a00f1b53ad3194c6fbb54%22%2C%22createReply%22%5D%2C%5B%2260f7d44294e1eda440970baca4b65329bebc64adc2%22%2C%22editTopic%22%5D%2C%5B%22708348dde81d7a614f4a6fb44797959b10770e9bc6%22%2C%22editReply%22%5D%5D%5D%5D&__client_imported__=!",
+          "async": false
+        },
+        "app/forum/page": {
+          "moduleId": "(rsc)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CUsers%5C%5Csn1090634%5C%5CDocuments%5C%5Cprojetos%5C%5Cportaldev%5C%5Capp%5C%5Cactions%5C%5CforumActions.ts%22%2C%5B%5B%2200350a22f8e86785c92f7c01d4c25833f9ce3f0c5a%22%2C%22getTopics%22%5D%2C%5B%224002f3e19ed1c08fed68c68b13dc02b1da06b5c10b%22%2C%22createTopic%22%5D%2C%5B%2240118c69a2a40db59e3dd9c21df251d6de68cdd51d%22%2C%22getLatestTopics%22%5D%2C%5B%224024a59166f0816b144ba3a0160b69b18ad93c8c80%22%2C%22getTopicById%22%5D%2C%5B%22408acdf3a451285f590a3c9da3e689a1f42afe0d05%22%2C%22getRepliesByTopicId%22%5D%2C%5B%2240989b75e6060745fa9a3d7da0f365c8e1558649d3%22%2C%22resolveTopic%22%5D%2C%5B%22603d20cb36b71cec5cdc3a00f1b53ad3194c6fbb54%22%2C%22createReply%22%5D%2C%5B%2260f7d44294e1eda440970baca4b65329bebc64adc2%22%2C%22editTopic%22%5D%2C%5B%22708348dde81d7a614f4a6fb44797959b10770e9bc6%22%2C%22editReply%22%5D%5D%5D%5D&__client_imported__=!",
+          "async": false
+        },
+        "app/forum/create/page": {
+          "moduleId": "(action-browser)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CUsers%5C%5Csn1090634%5C%5CDocuments%5C%5Cprojetos%5C%5Cportaldev%5C%5Capp%5C%5Cactions%5C%5ClogoutAction.ts%22%2C%5B%5B%220061a57e19f0bf6494cb032e42442eb14cd055573e%22%2C%22logoutAction%22%5D%5D%5D%2C%5B%22C%3A%5C%5CUsers%5C%5Csn1090634%5C%5CDocuments%5C%5Cprojetos%5C%5Cportaldev%5C%5Capp%5C%5Cactions%5C%5CforumActions.ts%22%2C%5B%5B%2200350a22f8e86785c92f7c01d4c25833f9ce3f0c5a%22%2C%22getTopics%22%5D%2C%5B%224002f3e19ed1c08fed68c68b13dc02b1da06b5c10b%22%2C%22createTopic%22%5D%2C%5B%2240118c69a2a40db59e3dd9c21df251d6de68cdd51d%22%2C%22getLatestTopics%22%5D%2C%5B%224024a59166f0816b144ba3a0160b69b18ad93c8c80%22%2C%22getTopicById%22%5D%2C%5B%22408acdf3a451285f590a3c9da3e689a1f42afe0d05%22%2C%22getRepliesByTopicId%22%5D%2C%5B%2240989b75e6060745fa9a3d7da0f365c8e1558649d3%22%2C%22resolveTopic%22%5D%2C%5B%22603d20cb36b71cec5cdc3a00f1b53ad3194c6fbb54%22%2C%22createReply%22%5D%5D%5D%5D&__client_imported__=true!",
+          "async": false
+        },
+        "app/forum/[id]/page": {
+          "moduleId": "(rsc)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CUsers%5C%5Csn1090634%5C%5CDocuments%5C%5Cprojetos%5C%5Cportaldev%5C%5Capp%5C%5Cforum%5C%5C%5Bid%5D%5C%5Cpage.tsx%22%2C%5B%5B%22405053b38705e2ddaabb368c7d3bbc8f37498cf8d2%22%2C%22%24%24RSC_SERVER_ACTION_0%22%5D%5D%5D%2C%5B%22C%3A%5C%5CUsers%5C%5Csn1090634%5C%5CDocuments%5C%5Cprojetos%5C%5Cportaldev%5C%5Capp%5C%5Cactions%5C%5CforumActions.ts%22%2C%5B%5B%2200350a22f8e86785c92f7c01d4c25833f9ce3f0c5a%22%2C%22getTopics%22%5D%2C%5B%224002f3e19ed1c08fed68c68b13dc02b1da06b5c10b%22%2C%22createTopic%22%5D%2C%5B%2240118c69a2a40db59e3dd9c21df251d6de68cdd51d%22%2C%22getLatestTopics%22%5D%2C%5B%224024a59166f0816b144ba3a0160b69b18ad93c8c80%22%2C%22getTopicById%22%5D%2C%5B%22408acdf3a451285f590a3c9da3e689a1f42afe0d05%22%2C%22getRepliesByTopicId%22%5D%2C%5B%2240989b75e6060745fa9a3d7da0f365c8e1558649d3%22%2C%22resolveTopic%22%5D%2C%5B%22603d20cb36b71cec5cdc3a00f1b53ad3194c6fbb54%22%2C%22createReply%22%5D%2C%5B%2260f7d44294e1eda440970baca4b65329bebc64adc2%22%2C%22editTopic%22%5D%2C%5B%22708348dde81d7a614f4a6fb44797959b10770e9bc6%22%2C%22editReply%22%5D%5D%5D%5D&__client_imported__=!",
+          "async": false
+        }
+      },
+      "layer": {
+        "app/page": "rsc",
+        "app/forum/page": "rsc",
+        "app/forum/create/page": "action-browser",
+        "app/forum/[id]/page": "rsc"
+      }
+    },
+    "408acdf3a451285f590a3c9da3e689a1f42afe0d05": {
+      "workers": {
+        "app/page": {
+          "moduleId": "(rsc)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CUsers%5C%5Csn1090634%5C%5CDocuments%5C%5Cprojetos%5C%5Cportaldev%5C%5Capp%5C%5Cactions%5C%5CforumActions.ts%22%2C%5B%5B%2200350a22f8e86785c92f7c01d4c25833f9ce3f0c5a%22%2C%22getTopics%22%5D%2C%5B%224002f3e19ed1c08fed68c68b13dc02b1da06b5c10b%22%2C%22createTopic%22%5D%2C%5B%2240118c69a2a40db59e3dd9c21df251d6de68cdd51d%22%2C%22getLatestTopics%22%5D%2C%5B%224024a59166f0816b144ba3a0160b69b18ad93c8c80%22%2C%22getTopicById%22%5D%2C%5B%22408acdf3a451285f590a3c9da3e689a1f42afe0d05%22%2C%22getRepliesByTopicId%22%5D%2C%5B%2240989b75e6060745fa9a3d7da0f365c8e1558649d3%22%2C%22resolveTopic%22%5D%2C%5B%22603d20cb36b71cec5cdc3a00f1b53ad3194c6fbb54%22%2C%22createReply%22%5D%2C%5B%2260f7d44294e1eda440970baca4b65329bebc64adc2%22%2C%22editTopic%22%5D%2C%5B%22708348dde81d7a614f4a6fb44797959b10770e9bc6%22%2C%22editReply%22%5D%5D%5D%5D&__client_imported__=!",
+          "async": false
+        },
+        "app/forum/page": {
+          "moduleId": "(rsc)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CUsers%5C%5Csn1090634%5C%5CDocuments%5C%5Cprojetos%5C%5Cportaldev%5C%5Capp%5C%5Cactions%5C%5CforumActions.ts%22%2C%5B%5B%2200350a22f8e86785c92f7c01d4c25833f9ce3f0c5a%22%2C%22getTopics%22%5D%2C%5B%224002f3e19ed1c08fed68c68b13dc02b1da06b5c10b%22%2C%22createTopic%22%5D%2C%5B%2240118c69a2a40db59e3dd9c21df251d6de68cdd51d%22%2C%22getLatestTopics%22%5D%2C%5B%224024a59166f0816b144ba3a0160b69b18ad93c8c80%22%2C%22getTopicById%22%5D%2C%5B%22408acdf3a451285f590a3c9da3e689a1f42afe0d05%22%2C%22getRepliesByTopicId%22%5D%2C%5B%2240989b75e6060745fa9a3d7da0f365c8e1558649d3%22%2C%22resolveTopic%22%5D%2C%5B%22603d20cb36b71cec5cdc3a00f1b53ad3194c6fbb54%22%2C%22createReply%22%5D%2C%5B%2260f7d44294e1eda440970baca4b65329bebc64adc2%22%2C%22editTopic%22%5D%2C%5B%22708348dde81d7a614f4a6fb44797959b10770e9bc6%22%2C%22editReply%22%5D%5D%5D%5D&__client_imported__=!",
+          "async": false
+        },
+        "app/forum/create/page": {
+          "moduleId": "(action-browser)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CUsers%5C%5Csn1090634%5C%5CDocuments%5C%5Cprojetos%5C%5Cportaldev%5C%5Capp%5C%5Cactions%5C%5ClogoutAction.ts%22%2C%5B%5B%220061a57e19f0bf6494cb032e42442eb14cd055573e%22%2C%22logoutAction%22%5D%5D%5D%2C%5B%22C%3A%5C%5CUsers%5C%5Csn1090634%5C%5CDocuments%5C%5Cprojetos%5C%5Cportaldev%5C%5Capp%5C%5Cactions%5C%5CforumActions.ts%22%2C%5B%5B%2200350a22f8e86785c92f7c01d4c25833f9ce3f0c5a%22%2C%22getTopics%22%5D%2C%5B%224002f3e19ed1c08fed68c68b13dc02b1da06b5c10b%22%2C%22createTopic%22%5D%2C%5B%2240118c69a2a40db59e3dd9c21df251d6de68cdd51d%22%2C%22getLatestTopics%22%5D%2C%5B%224024a59166f0816b144ba3a0160b69b18ad93c8c80%22%2C%22getTopicById%22%5D%2C%5B%22408acdf3a451285f590a3c9da3e689a1f42afe0d05%22%2C%22getRepliesByTopicId%22%5D%2C%5B%2240989b75e6060745fa9a3d7da0f365c8e1558649d3%22%2C%22resolveTopic%22%5D%2C%5B%22603d20cb36b71cec5cdc3a00f1b53ad3194c6fbb54%22%2C%22createReply%22%5D%5D%5D%5D&__client_imported__=true!",
+          "async": false
+        },
+        "app/forum/[id]/page": {
+          "moduleId": "(rsc)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CUsers%5C%5Csn1090634%5C%5CDocuments%5C%5Cprojetos%5C%5Cportaldev%5C%5Capp%5C%5Cforum%5C%5C%5Bid%5D%5C%5Cpage.tsx%22%2C%5B%5B%22405053b38705e2ddaabb368c7d3bbc8f37498cf8d2%22%2C%22%24%24RSC_SERVER_ACTION_0%22%5D%5D%5D%2C%5B%22C%3A%5C%5CUsers%5C%5Csn1090634%5C%5CDocuments%5C%5Cprojetos%5C%5Cportaldev%5C%5Capp%5C%5Cactions%5C%5CforumActions.ts%22%2C%5B%5B%2200350a22f8e86785c92f7c01d4c25833f9ce3f0c5a%22%2C%22getTopics%22%5D%2C%5B%224002f3e19ed1c08fed68c68b13dc02b1da06b5c10b%22%2C%22createTopic%22%5D%2C%5B%2240118c69a2a40db59e3dd9c21df251d6de68cdd51d%22%2C%22getLatestTopics%22%5D%2C%5B%224024a59166f0816b144ba3a0160b69b18ad93c8c80%22%2C%22getTopicById%22%5D%2C%5B%22408acdf3a451285f590a3c9da3e689a1f42afe0d05%22%2C%22getRepliesByTopicId%22%5D%2C%5B%2240989b75e6060745fa9a3d7da0f365c8e1558649d3%22%2C%22resolveTopic%22%5D%2C%5B%22603d20cb36b71cec5cdc3a00f1b53ad3194c6fbb54%22%2C%22createReply%22%5D%2C%5B%2260f7d44294e1eda440970baca4b65329bebc64adc2%22%2C%22editTopic%22%5D%2C%5B%22708348dde81d7a614f4a6fb44797959b10770e9bc6%22%2C%22editReply%22%5D%5D%5D%5D&__client_imported__=!",
+          "async": false
+        }
+      },
+      "layer": {
+        "app/page": "rsc",
+        "app/forum/page": "rsc",
+        "app/forum/create/page": "action-browser",
+        "app/forum/[id]/page": "rsc"
+      }
+    },
+    "603d20cb36b71cec5cdc3a00f1b53ad3194c6fbb54": {
+      "workers": {
+        "app/page": {
+          "moduleId": "(rsc)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CUsers%5C%5Csn1090634%5C%5CDocuments%5C%5Cprojetos%5C%5Cportaldev%5C%5Capp%5C%5Cactions%5C%5CforumActions.ts%22%2C%5B%5B%2200350a22f8e86785c92f7c01d4c25833f9ce3f0c5a%22%2C%22getTopics%22%5D%2C%5B%224002f3e19ed1c08fed68c68b13dc02b1da06b5c10b%22%2C%22createTopic%22%5D%2C%5B%2240118c69a2a40db59e3dd9c21df251d6de68cdd51d%22%2C%22getLatestTopics%22%5D%2C%5B%224024a59166f0816b144ba3a0160b69b18ad93c8c80%22%2C%22getTopicById%22%5D%2C%5B%22408acdf3a451285f590a3c9da3e689a1f42afe0d05%22%2C%22getRepliesByTopicId%22%5D%2C%5B%2240989b75e6060745fa9a3d7da0f365c8e1558649d3%22%2C%22resolveTopic%22%5D%2C%5B%22603d20cb36b71cec5cdc3a00f1b53ad3194c6fbb54%22%2C%22createReply%22%5D%2C%5B%2260f7d44294e1eda440970baca4b65329bebc64adc2%22%2C%22editTopic%22%5D%2C%5B%22708348dde81d7a614f4a6fb44797959b10770e9bc6%22%2C%22editReply%22%5D%5D%5D%5D&__client_imported__=!",
+          "async": false
+        },
+        "app/forum/page": {
+          "moduleId": "(rsc)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CUsers%5C%5Csn1090634%5C%5CDocuments%5C%5Cprojetos%5C%5Cportaldev%5C%5Capp%5C%5Cactions%5C%5CforumActions.ts%22%2C%5B%5B%2200350a22f8e86785c92f7c01d4c25833f9ce3f0c5a%22%2C%22getTopics%22%5D%2C%5B%224002f3e19ed1c08fed68c68b13dc02b1da06b5c10b%22%2C%22createTopic%22%5D%2C%5B%2240118c69a2a40db59e3dd9c21df251d6de68cdd51d%22%2C%22getLatestTopics%22%5D%2C%5B%224024a59166f0816b144ba3a0160b69b18ad93c8c80%22%2C%22getTopicById%22%5D%2C%5B%22408acdf3a451285f590a3c9da3e689a1f42afe0d05%22%2C%22getRepliesByTopicId%22%5D%2C%5B%2240989b75e6060745fa9a3d7da0f365c8e1558649d3%22%2C%22resolveTopic%22%5D%2C%5B%22603d20cb36b71cec5cdc3a00f1b53ad3194c6fbb54%22%2C%22createReply%22%5D%2C%5B%2260f7d44294e1eda440970baca4b65329bebc64adc2%22%2C%22editTopic%22%5D%2C%5B%22708348dde81d7a614f4a6fb44797959b10770e9bc6%22%2C%22editReply%22%5D%5D%5D%5D&__client_imported__=!",
+          "async": false
+        },
+        "app/forum/create/page": {
+          "moduleId": "(action-browser)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CUsers%5C%5Csn1090634%5C%5CDocuments%5C%5Cprojetos%5C%5Cportaldev%5C%5Capp%5C%5Cactions%5C%5ClogoutAction.ts%22%2C%5B%5B%220061a57e19f0bf6494cb032e42442eb14cd055573e%22%2C%22logoutAction%22%5D%5D%5D%2C%5B%22C%3A%5C%5CUsers%5C%5Csn1090634%5C%5CDocuments%5C%5Cprojetos%5C%5Cportaldev%5C%5Capp%5C%5Cactions%5C%5CforumActions.ts%22%2C%5B%5B%2200350a22f8e86785c92f7c01d4c25833f9ce3f0c5a%22%2C%22getTopics%22%5D%2C%5B%224002f3e19ed1c08fed68c68b13dc02b1da06b5c10b%22%2C%22createTopic%22%5D%2C%5B%2240118c69a2a40db59e3dd9c21df251d6de68cdd51d%22%2C%22getLatestTopics%22%5D%2C%5B%224024a59166f0816b144ba3a0160b69b18ad93c8c80%22%2C%22getTopicById%22%5D%2C%5B%22408acdf3a451285f590a3c9da3e689a1f42afe0d05%22%2C%22getRepliesByTopicId%22%5D%2C%5B%2240989b75e6060745fa9a3d7da0f365c8e1558649d3%22%2C%22resolveTopic%22%5D%2C%5B%22603d20cb36b71cec5cdc3a00f1b53ad3194c6fbb54%22%2C%22createReply%22%5D%5D%5D%5D&__client_imported__=true!",
+          "async": false
+        },
+        "app/forum/[id]/page": {
+          "moduleId": "(rsc)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CUsers%5C%5Csn1090634%5C%5CDocuments%5C%5Cprojetos%5C%5Cportaldev%5C%5Capp%5C%5Cforum%5C%5C%5Bid%5D%5C%5Cpage.tsx%22%2C%5B%5B%22405053b38705e2ddaabb368c7d3bbc8f37498cf8d2%22%2C%22%24%24RSC_SERVER_ACTION_0%22%5D%5D%5D%2C%5B%22C%3A%5C%5CUsers%5C%5Csn1090634%5C%5CDocuments%5C%5Cprojetos%5C%5Cportaldev%5C%5Capp%5C%5Cactions%5C%5CforumActions.ts%22%2C%5B%5B%2200350a22f8e86785c92f7c01d4c25833f9ce3f0c5a%22%2C%22getTopics%22%5D%2C%5B%224002f3e19ed1c08fed68c68b13dc02b1da06b5c10b%22%2C%22createTopic%22%5D%2C%5B%2240118c69a2a40db59e3dd9c21df251d6de68cdd51d%22%2C%22getLatestTopics%22%5D%2C%5B%224024a59166f0816b144ba3a0160b69b18ad93c8c80%22%2C%22getTopicById%22%5D%2C%5B%22408acdf3a451285f590a3c9da3e689a1f42afe0d05%22%2C%22getRepliesByTopicId%22%5D%2C%5B%2240989b75e6060745fa9a3d7da0f365c8e1558649d3%22%2C%22resolveTopic%22%5D%2C%5B%22603d20cb36b71cec5cdc3a00f1b53ad3194c6fbb54%22%2C%22createReply%22%5D%2C%5B%2260f7d44294e1eda440970baca4b65329bebc64adc2%22%2C%22editTopic%22%5D%2C%5B%22708348dde81d7a614f4a6fb44797959b10770e9bc6%22%2C%22editReply%22%5D%5D%5D%5D&__client_imported__=!",
+          "async": false
+        }
+      },
+      "layer": {
+        "app/page": "rsc",
+        "app/forum/page": "rsc",
+        "app/forum/create/page": "action-browser",
+        "app/forum/[id]/page": "rsc"
+      }
+    },
+    "40989b75e6060745fa9a3d7da0f365c8e1558649d3": {
+      "workers": {
+        "app/page": {
+          "moduleId": "(rsc)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CUsers%5C%5Csn1090634%5C%5CDocuments%5C%5Cprojetos%5C%5Cportaldev%5C%5Capp%5C%5Cactions%5C%5CforumActions.ts%22%2C%5B%5B%2200350a22f8e86785c92f7c01d4c25833f9ce3f0c5a%22%2C%22getTopics%22%5D%2C%5B%224002f3e19ed1c08fed68c68b13dc02b1da06b5c10b%22%2C%22createTopic%22%5D%2C%5B%2240118c69a2a40db59e3dd9c21df251d6de68cdd51d%22%2C%22getLatestTopics%22%5D%2C%5B%224024a59166f0816b144ba3a0160b69b18ad93c8c80%22%2C%22getTopicById%22%5D%2C%5B%22408acdf3a451285f590a3c9da3e689a1f42afe0d05%22%2C%22getRepliesByTopicId%22%5D%2C%5B%2240989b75e6060745fa9a3d7da0f365c8e1558649d3%22%2C%22resolveTopic%22%5D%2C%5B%22603d20cb36b71cec5cdc3a00f1b53ad3194c6fbb54%22%2C%22createReply%22%5D%2C%5B%2260f7d44294e1eda440970baca4b65329bebc64adc2%22%2C%22editTopic%22%5D%2C%5B%22708348dde81d7a614f4a6fb44797959b10770e9bc6%22%2C%22editReply%22%5D%5D%5D%5D&__client_imported__=!",
+          "async": false
+        },
+        "app/forum/page": {
+          "moduleId": "(rsc)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CUsers%5C%5Csn1090634%5C%5CDocuments%5C%5Cprojetos%5C%5Cportaldev%5C%5Capp%5C%5Cactions%5C%5CforumActions.ts%22%2C%5B%5B%2200350a22f8e86785c92f7c01d4c25833f9ce3f0c5a%22%2C%22getTopics%22%5D%2C%5B%224002f3e19ed1c08fed68c68b13dc02b1da06b5c10b%22%2C%22createTopic%22%5D%2C%5B%2240118c69a2a40db59e3dd9c21df251d6de68cdd51d%22%2C%22getLatestTopics%22%5D%2C%5B%224024a59166f0816b144ba3a0160b69b18ad93c8c80%22%2C%22getTopicById%22%5D%2C%5B%22408acdf3a451285f590a3c9da3e689a1f42afe0d05%22%2C%22getRepliesByTopicId%22%5D%2C%5B%2240989b75e6060745fa9a3d7da0f365c8e1558649d3%22%2C%22resolveTopic%22%5D%2C%5B%22603d20cb36b71cec5cdc3a00f1b53ad3194c6fbb54%22%2C%22createReply%22%5D%2C%5B%2260f7d44294e1eda440970baca4b65329bebc64adc2%22%2C%22editTopic%22%5D%2C%5B%22708348dde81d7a614f4a6fb44797959b10770e9bc6%22%2C%22editReply%22%5D%5D%5D%5D&__client_imported__=!",
+          "async": false
+        },
+        "app/forum/create/page": {
+          "moduleId": "(action-browser)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CUsers%5C%5Csn1090634%5C%5CDocuments%5C%5Cprojetos%5C%5Cportaldev%5C%5Capp%5C%5Cactions%5C%5ClogoutAction.ts%22%2C%5B%5B%220061a57e19f0bf6494cb032e42442eb14cd055573e%22%2C%22logoutAction%22%5D%5D%5D%2C%5B%22C%3A%5C%5CUsers%5C%5Csn1090634%5C%5CDocuments%5C%5Cprojetos%5C%5Cportaldev%5C%5Capp%5C%5Cactions%5C%5CforumActions.ts%22%2C%5B%5B%2200350a22f8e86785c92f7c01d4c25833f9ce3f0c5a%22%2C%22getTopics%22%5D%2C%5B%224002f3e19ed1c08fed68c68b13dc02b1da06b5c10b%22%2C%22createTopic%22%5D%2C%5B%2240118c69a2a40db59e3dd9c21df251d6de68cdd51d%22%2C%22getLatestTopics%22%5D%2C%5B%224024a59166f0816b144ba3a0160b69b18ad93c8c80%22%2C%22getTopicById%22%5D%2C%5B%22408acdf3a451285f590a3c9da3e689a1f42afe0d05%22%2C%22getRepliesByTopicId%22%5D%2C%5B%2240989b75e6060745fa9a3d7da0f365c8e1558649d3%22%2C%22resolveTopic%22%5D%2C%5B%22603d20cb36b71cec5cdc3a00f1b53ad3194c6fbb54%22%2C%22createReply%22%5D%5D%5D%5D&__client_imported__=true!",
+          "async": false
+        },
+        "app/forum/[id]/page": {
+          "moduleId": "(rsc)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CUsers%5C%5Csn1090634%5C%5CDocuments%5C%5Cprojetos%5C%5Cportaldev%5C%5Capp%5C%5Cforum%5C%5C%5Bid%5D%5C%5Cpage.tsx%22%2C%5B%5B%22405053b38705e2ddaabb368c7d3bbc8f37498cf8d2%22%2C%22%24%24RSC_SERVER_ACTION_0%22%5D%5D%5D%2C%5B%22C%3A%5C%5CUsers%5C%5Csn1090634%5C%5CDocuments%5C%5Cprojetos%5C%5Cportaldev%5C%5Capp%5C%5Cactions%5C%5CforumActions.ts%22%2C%5B%5B%2200350a22f8e86785c92f7c01d4c25833f9ce3f0c5a%22%2C%22getTopics%22%5D%2C%5B%224002f3e19ed1c08fed68c68b13dc02b1da06b5c10b%22%2C%22createTopic%22%5D%2C%5B%2240118c69a2a40db59e3dd9c21df251d6de68cdd51d%22%2C%22getLatestTopics%22%5D%2C%5B%224024a59166f0816b144ba3a0160b69b18ad93c8c80%22%2C%22getTopicById%22%5D%2C%5B%22408acdf3a451285f590a3c9da3e689a1f42afe0d05%22%2C%22getRepliesByTopicId%22%5D%2C%5B%2240989b75e6060745fa9a3d7da0f365c8e1558649d3%22%2C%22resolveTopic%22%5D%2C%5B%22603d20cb36b71cec5cdc3a00f1b53ad3194c6fbb54%22%2C%22createReply%22%5D%2C%5B%2260f7d44294e1eda440970baca4b65329bebc64adc2%22%2C%22editTopic%22%5D%2C%5B%22708348dde81d7a614f4a6fb44797959b10770e9bc6%22%2C%22editReply%22%5D%5D%5D%5D&__client_imported__=!",
+          "async": false
+        }
+      },
+      "layer": {
+        "app/page": "rsc",
+        "app/forum/page": "rsc",
+        "app/forum/create/page": "action-browser",
+        "app/forum/[id]/page": "rsc"
+      }
+    },
+    "405053b38705e2ddaabb368c7d3bbc8f37498cf8d2": {
+      "workers": {
+        "app/forum/[id]/page": {
+          "moduleId": "(rsc)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CUsers%5C%5Csn1090634%5C%5CDocuments%5C%5Cprojetos%5C%5Cportaldev%5C%5Capp%5C%5Cforum%5C%5C%5Bid%5D%5C%5Cpage.tsx%22%2C%5B%5B%22405053b38705e2ddaabb368c7d3bbc8f37498cf8d2%22%2C%22%24%24RSC_SERVER_ACTION_0%22%5D%5D%5D%2C%5B%22C%3A%5C%5CUsers%5C%5Csn1090634%5C%5CDocuments%5C%5Cprojetos%5C%5Cportaldev%5C%5Capp%5C%5Cactions%5C%5CforumActions.ts%22%2C%5B%5B%2200350a22f8e86785c92f7c01d4c25833f9ce3f0c5a%22%2C%22getTopics%22%5D%2C%5B%224002f3e19ed1c08fed68c68b13dc02b1da06b5c10b%22%2C%22createTopic%22%5D%2C%5B%2240118c69a2a40db59e3dd9c21df251d6de68cdd51d%22%2C%22getLatestTopics%22%5D%2C%5B%224024a59166f0816b144ba3a0160b69b18ad93c8c80%22%2C%22getTopicById%22%5D%2C%5B%22408acdf3a451285f590a3c9da3e689a1f42afe0d05%22%2C%22getRepliesByTopicId%22%5D%2C%5B%2240989b75e6060745fa9a3d7da0f365c8e1558649d3%22%2C%22resolveTopic%22%5D%2C%5B%22603d20cb36b71cec5cdc3a00f1b53ad3194c6fbb54%22%2C%22createReply%22%5D%2C%5B%2260f7d44294e1eda440970baca4b65329bebc64adc2%22%2C%22editTopic%22%5D%2C%5B%22708348dde81d7a614f4a6fb44797959b10770e9bc6%22%2C%22editReply%22%5D%5D%5D%5D&__client_imported__=!",
+          "async": false
+        }
+      },
+      "layer": {
+        "app/forum/[id]/page": "rsc"
+      }
+    },
+    "60f7d44294e1eda440970baca4b65329bebc64adc2": {
+      "workers": {
+        "app/page": {
+          "moduleId": "(rsc)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CUsers%5C%5Csn1090634%5C%5CDocuments%5C%5Cprojetos%5C%5Cportaldev%5C%5Capp%5C%5Cactions%5C%5CforumActions.ts%22%2C%5B%5B%2200350a22f8e86785c92f7c01d4c25833f9ce3f0c5a%22%2C%22getTopics%22%5D%2C%5B%224002f3e19ed1c08fed68c68b13dc02b1da06b5c10b%22%2C%22createTopic%22%5D%2C%5B%2240118c69a2a40db59e3dd9c21df251d6de68cdd51d%22%2C%22getLatestTopics%22%5D%2C%5B%224024a59166f0816b144ba3a0160b69b18ad93c8c80%22%2C%22getTopicById%22%5D%2C%5B%22408acdf3a451285f590a3c9da3e689a1f42afe0d05%22%2C%22getRepliesByTopicId%22%5D%2C%5B%2240989b75e6060745fa9a3d7da0f365c8e1558649d3%22%2C%22resolveTopic%22%5D%2C%5B%22603d20cb36b71cec5cdc3a00f1b53ad3194c6fbb54%22%2C%22createReply%22%5D%2C%5B%2260f7d44294e1eda440970baca4b65329bebc64adc2%22%2C%22editTopic%22%5D%2C%5B%22708348dde81d7a614f4a6fb44797959b10770e9bc6%22%2C%22editReply%22%5D%5D%5D%5D&__client_imported__=!",
+          "async": false
+        },
+        "app/forum/page": {
+          "moduleId": "(rsc)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CUsers%5C%5Csn1090634%5C%5CDocuments%5C%5Cprojetos%5C%5Cportaldev%5C%5Capp%5C%5Cactions%5C%5CforumActions.ts%22%2C%5B%5B%2200350a22f8e86785c92f7c01d4c25833f9ce3f0c5a%22%2C%22getTopics%22%5D%2C%5B%224002f3e19ed1c08fed68c68b13dc02b1da06b5c10b%22%2C%22createTopic%22%5D%2C%5B%2240118c69a2a40db59e3dd9c21df251d6de68cdd51d%22%2C%22getLatestTopics%22%5D%2C%5B%224024a59166f0816b144ba3a0160b69b18ad93c8c80%22%2C%22getTopicById%22%5D%2C%5B%22408acdf3a451285f590a3c9da3e689a1f42afe0d05%22%2C%22getRepliesByTopicId%22%5D%2C%5B%2240989b75e6060745fa9a3d7da0f365c8e1558649d3%22%2C%22resolveTopic%22%5D%2C%5B%22603d20cb36b71cec5cdc3a00f1b53ad3194c6fbb54%22%2C%22createReply%22%5D%2C%5B%2260f7d44294e1eda440970baca4b65329bebc64adc2%22%2C%22editTopic%22%5D%2C%5B%22708348dde81d7a614f4a6fb44797959b10770e9bc6%22%2C%22editReply%22%5D%5D%5D%5D&__client_imported__=!",
+          "async": false
+        },
+        "app/forum/[id]/page": {
+          "moduleId": "(rsc)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CUsers%5C%5Csn1090634%5C%5CDocuments%5C%5Cprojetos%5C%5Cportaldev%5C%5Capp%5C%5Cforum%5C%5C%5Bid%5D%5C%5Cpage.tsx%22%2C%5B%5B%22405053b38705e2ddaabb368c7d3bbc8f37498cf8d2%22%2C%22%24%24RSC_SERVER_ACTION_0%22%5D%5D%5D%2C%5B%22C%3A%5C%5CUsers%5C%5Csn1090634%5C%5CDocuments%5C%5Cprojetos%5C%5Cportaldev%5C%5Capp%5C%5Cactions%5C%5CforumActions.ts%22%2C%5B%5B%2200350a22f8e86785c92f7c01d4c25833f9ce3f0c5a%22%2C%22getTopics%22%5D%2C%5B%224002f3e19ed1c08fed68c68b13dc02b1da06b5c10b%22%2C%22createTopic%22%5D%2C%5B%2240118c69a2a40db59e3dd9c21df251d6de68cdd51d%22%2C%22getLatestTopics%22%5D%2C%5B%224024a59166f0816b144ba3a0160b69b18ad93c8c80%22%2C%22getTopicById%22%5D%2C%5B%22408acdf3a451285f590a3c9da3e689a1f42afe0d05%22%2C%22getRepliesByTopicId%22%5D%2C%5B%2240989b75e6060745fa9a3d7da0f365c8e1558649d3%22%2C%22resolveTopic%22%5D%2C%5B%22603d20cb36b71cec5cdc3a00f1b53ad3194c6fbb54%22%2C%22createReply%22%5D%2C%5B%2260f7d44294e1eda440970baca4b65329bebc64adc2%22%2C%22editTopic%22%5D%2C%5B%22708348dde81d7a614f4a6fb44797959b10770e9bc6%22%2C%22editReply%22%5D%5D%5D%5D&__client_imported__=!",
+          "async": false
+        }
+      },
+      "layer": {
+        "app/page": "rsc",
+        "app/forum/page": "rsc",
+        "app/forum/[id]/page": "rsc"
+      }
+    },
+    "708348dde81d7a614f4a6fb44797959b10770e9bc6": {
+      "workers": {
+        "app/page": {
+          "moduleId": "(rsc)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CUsers%5C%5Csn1090634%5C%5CDocuments%5C%5Cprojetos%5C%5Cportaldev%5C%5Capp%5C%5Cactions%5C%5CforumActions.ts%22%2C%5B%5B%2200350a22f8e86785c92f7c01d4c25833f9ce3f0c5a%22%2C%22getTopics%22%5D%2C%5B%224002f3e19ed1c08fed68c68b13dc02b1da06b5c10b%22%2C%22createTopic%22%5D%2C%5B%2240118c69a2a40db59e3dd9c21df251d6de68cdd51d%22%2C%22getLatestTopics%22%5D%2C%5B%224024a59166f0816b144ba3a0160b69b18ad93c8c80%22%2C%22getTopicById%22%5D%2C%5B%22408acdf3a451285f590a3c9da3e689a1f42afe0d05%22%2C%22getRepliesByTopicId%22%5D%2C%5B%2240989b75e6060745fa9a3d7da0f365c8e1558649d3%22%2C%22resolveTopic%22%5D%2C%5B%22603d20cb36b71cec5cdc3a00f1b53ad3194c6fbb54%22%2C%22createReply%22%5D%2C%5B%2260f7d44294e1eda440970baca4b65329bebc64adc2%22%2C%22editTopic%22%5D%2C%5B%22708348dde81d7a614f4a6fb44797959b10770e9bc6%22%2C%22editReply%22%5D%5D%5D%5D&__client_imported__=!",
+          "async": false
+        },
+        "app/forum/page": {
+          "moduleId": "(rsc)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CUsers%5C%5Csn1090634%5C%5CDocuments%5C%5Cprojetos%5C%5Cportaldev%5C%5Capp%5C%5Cactions%5C%5CforumActions.ts%22%2C%5B%5B%2200350a22f8e86785c92f7c01d4c25833f9ce3f0c5a%22%2C%22getTopics%22%5D%2C%5B%224002f3e19ed1c08fed68c68b13dc02b1da06b5c10b%22%2C%22createTopic%22%5D%2C%5B%2240118c69a2a40db59e3dd9c21df251d6de68cdd51d%22%2C%22getLatestTopics%22%5D%2C%5B%224024a59166f0816b144ba3a0160b69b18ad93c8c80%22%2C%22getTopicById%22%5D%2C%5B%22408acdf3a451285f590a3c9da3e689a1f42afe0d05%22%2C%22getRepliesByTopicId%22%5D%2C%5B%2240989b75e6060745fa9a3d7da0f365c8e1558649d3%22%2C%22resolveTopic%22%5D%2C%5B%22603d20cb36b71cec5cdc3a00f1b53ad3194c6fbb54%22%2C%22createReply%22%5D%2C%5B%2260f7d44294e1eda440970baca4b65329bebc64adc2%22%2C%22editTopic%22%5D%2C%5B%22708348dde81d7a614f4a6fb44797959b10770e9bc6%22%2C%22editReply%22%5D%5D%5D%5D&__client_imported__=!",
+          "async": false
+        },
+        "app/forum/[id]/page": {
+          "moduleId": "(rsc)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CUsers%5C%5Csn1090634%5C%5CDocuments%5C%5Cprojetos%5C%5Cportaldev%5C%5Capp%5C%5Cforum%5C%5C%5Bid%5D%5C%5Cpage.tsx%22%2C%5B%5B%22405053b38705e2ddaabb368c7d3bbc8f37498cf8d2%22%2C%22%24%24RSC_SERVER_ACTION_0%22%5D%5D%5D%2C%5B%22C%3A%5C%5CUsers%5C%5Csn1090634%5C%5CDocuments%5C%5Cprojetos%5C%5Cportaldev%5C%5Capp%5C%5Cactions%5C%5CforumActions.ts%22%2C%5B%5B%2200350a22f8e86785c92f7c01d4c25833f9ce3f0c5a%22%2C%22getTopics%22%5D%2C%5B%224002f3e19ed1c08fed68c68b13dc02b1da06b5c10b%22%2C%22createTopic%22%5D%2C%5B%2240118c69a2a40db59e3dd9c21df251d6de68cdd51d%22%2C%22getLatestTopics%22%5D%2C%5B%224024a59166f0816b144ba3a0160b69b18ad93c8c80%22%2C%22getTopicById%22%5D%2C%5B%22408acdf3a451285f590a3c9da3e689a1f42afe0d05%22%2C%22getRepliesByTopicId%22%5D%2C%5B%2240989b75e6060745fa9a3d7da0f365c8e1558649d3%22%2C%22resolveTopic%22%5D%2C%5B%22603d20cb36b71cec5cdc3a00f1b53ad3194c6fbb54%22%2C%22createReply%22%5D%2C%5B%2260f7d44294e1eda440970baca4b65329bebc64adc2%22%2C%22editTopic%22%5D%2C%5B%22708348dde81d7a614f4a6fb44797959b10770e9bc6%22%2C%22editReply%22%5D%5D%5D%5D&__client_imported__=!",
+          "async": false
+        }
+      },
+      "layer": {
+        "app/page": "rsc",
+        "app/forum/page": "rsc",
+        "app/forum/[id]/page": "rsc"
+      }
+    }
+  },
+  "edge": {},
+  "encryptionKey": "vRS4wIHYqYHG1xl2RO36XsyhJdZCFsWRJcVMi+XG53I="
+}

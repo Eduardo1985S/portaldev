@@ -1,0 +1,9 @@
+{
+  "/_not-found/page": "app/_not-found/page.js",
+  "/change-password/page": "app/change-password/page.js",
+  "/page": "app/page.js",
+  "/forum/page": "app/forum/page.js",
+  "/devlife/create/page": "app/devlife/create/page.js",
+  "/devlife/page": "app/devlife/page.js",
+  "/forum/[id]/page": "app/forum/[id]/page.js"
+}
