@@ -16,7 +16,7 @@ export async function middleware(request: NextRequest) {
 
   const { pathname } = request.nextUrl;
 
-  const isProtectedRoute = protectedRoutes.includes(pathname) || pathname.startsWith('/dashboard');
+  const isProtectedRoute = protectedRoutes.includes(pathname) || pathname.startsWith('/dashboard') || pathname.startsWith('/admin');
   const isRedirectRoute = redirectRoutes.includes(pathname);
   
   // Se não tem sessão e tentou acessar rota protegida, vai pro login

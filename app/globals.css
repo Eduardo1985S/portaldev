@@ -7,7 +7,11 @@
     transition: background-color 0.3s ease, color 0.3s ease;
   }
   body {
-    @apply bg-slate-50 text-slate-900 dark:bg-surface-dark dark:text-slate-50 antialiased selection:bg-brand-500/30 selection:text-brand-200;
+    @apply bg-slate-50 text-slate-900 antialiased selection:bg-brand-500/30 selection:text-brand-200;
+  }
+  html.dark body {
+    background-color: #282A36;
+    color: #F8F8F2;
   }
 }
 .hero-grid {

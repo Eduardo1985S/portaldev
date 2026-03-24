@@ -3,28 +3,33 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { Icon } from '../../components/Icon';
-import { CURRICULUM_DATA } from '../../constants';
+import { CURRICULUM_DATA, WEEKS_PER_TERM } from '../../constants';
 
 export default function CurriculumPage() {
   const [activeTab, setActiveTab] = useState<1 | 2 | 3 | 4>(1);
 
   const getSubjectsByTerm = (term: 1 | 2 | 3 | 4) => {
-    const result: { id: string; module: string; subject: string; hours: number }[] = [];
+    const result: { id: string; module: string; subject: string; hours: number; hoursPerWeek: number }[] = [];
     CURRICULUM_DATA.forEach(module => {
       module.subjects.forEach(sub => {
         const termKey = `t${term}` as keyof typeof sub.hours;
         if (sub.hours[termKey]) {
+          const h = sub.hours[termKey] as number;
           result.push({
             id: sub.id,
             module: module.name,
             subject: sub.name,
-            hours: sub.hours[termKey] as number
+            hours: h,
+            hoursPerWeek: Math.round((h / WEEKS_PER_TERM) * 10) / 10
           });
         }
       });
     });
     return result;
   };
+
+  const termSubjects = getSubjectsByTerm(activeTab);
+  const termTotal = termSubjects.reduce((acc, s) => acc + s.hours, 0);
 
   const terms = [1, 2, 3, 4] as const;
 
@@ -43,14 +48,18 @@ export default function CurriculumPage() {
           </p>
         </div>
         
-        <div className="grid grid-cols-2 gap-4">
+        <div className="grid grid-cols-3 gap-4">
           <div className="bg-surface-card border border-surface-border p-4 rounded-2xl flex flex-col gap-1">
             <span className="text-slate-500 text-[10px] font-bold uppercase">Carga Horária Total</span>
-            <span className="text-2xl font-black text-white">1200h</span>
+            <span className="text-2xl font-black text-white">{CURRICULUM_DATA.reduce((acc, m) => acc + m.subjects.reduce((a, s) => a + s.hours.total, 0), 0)}h</span>
           </div>
           <div className="bg-surface-card border border-surface-border p-4 rounded-2xl flex flex-col gap-1">
             <span className="text-slate-500 text-[10px] font-bold uppercase">Módulos</span>
-            <span className="text-2xl font-black text-brand-500">03</span>
+            <span className="text-2xl font-black text-brand-500">{String(CURRICULUM_DATA.length).padStart(2, '0')}</span>
+          </div>
+          <div className="bg-surface-card border border-surface-border p-4 rounded-2xl flex flex-col gap-1">
+            <span className="text-slate-500 text-[10px] font-bold uppercase">Semanas/Período</span>
+            <span className="text-2xl font-black text-accent-green">{WEEKS_PER_TERM}</span>
           </div>
         </div>
       </div>
@@ -80,7 +89,7 @@ export default function CurriculumPage() {
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           <div className="space-y-4">
-            {getSubjectsByTerm(activeTab).map((item, idx) => (
+            {termSubjects.map((item, idx) => (
               <Link 
                 href={`/subject/${item.id}`}
                 key={idx} 
@@ -90,15 +99,24 @@ export default function CurriculumPage() {
                   <span className="text-[10px] font-bold text-brand-500 uppercase tracking-widest">{item.module}</span>
                   <h4 className="text-white font-bold text-lg font-display group-hover:text-brand-400 transition-colors">{item.subject}</h4>
                 </div>
-                <div className="flex flex-col items-end">
-                  <span className="text-2xl font-black text-white">{item.hours}h</span>
-                  <span className="text-[10px] font-medium text-slate-500 uppercase">Carga Horária</span>
+                <div className="flex items-center gap-6">
+                  <div className="flex flex-col items-center">
+                    <span className="text-lg font-black text-accent-green">{item.hoursPerWeek}h</span>
+                    <span className="text-[10px] font-medium text-slate-500 uppercase">/ semana</span>
+                  </div>
+                  <div className="flex flex-col items-end">
+                    <span className="text-2xl font-black text-white">{item.hours}h</span>
+                    <span className="text-[10px] font-medium text-slate-500 uppercase">Total</span>
+                  </div>
                 </div>
               </Link>
             ))}
             <div className="bg-brand-600/10 border border-brand-600/20 p-6 rounded-2xl flex items-center justify-between">
-              <span className="text-white font-bold text-lg">Total do Período</span>
-              <span className="text-3xl font-black text-brand-500">300h</span>
+              <div>
+                <span className="text-white font-bold text-lg">Total do Período</span>
+                <span className="text-slate-400 text-sm ml-2">({WEEKS_PER_TERM} semanas)</span>
+              </div>
+              <span className="text-3xl font-black text-brand-500">{termTotal}h</span>
             </div>
           </div>
 
@@ -126,7 +144,7 @@ export default function CurriculumPage() {
                         className={`h-full rounded-full ${
                           idx === 0 ? 'bg-blue-500' : idx === 1 ? 'bg-purple-500' : 'bg-emerald-500'
                         }`}
-                        style={{ width: `${(totalModuleHours/600)*100}%` }}
+                        style={{ width: `${(totalModuleHours/800)*100}%` }}
                       ></div>
                     </div>
                   </div>

@@ -17,7 +17,9 @@ export async function login(matricula: string, pass: string) {
     name: user.name,
     turma: user.turma,
     role: user.role,
-    mustChangePassword: user.mustChangePassword === 1
+    mustChangePassword: user.mustChangePassword === 1,
+    github: user.github || '',
+    avatar: user.github ? `https://github.com/${user.github}.png` : '',
   };
 
   const expires = new Date(Date.now() + 24 * 60 * 60 * 1000); // 1 day

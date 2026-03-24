@@ -1,4 +1,4 @@
-// File: C:\Users\sn1090634\Documents\projetos\portaldev\app\devlife\layout.tsx
+// File: C:\Users\SESISENAI\Documents\eduardo\portaldev-main\portaldev-main\app\devlife\layout.tsx
 import * as entry from '../../../../app/devlife/layout.js'
 import type { ResolvingMetadata, ResolvingViewport } from 'next/dist/lib/metadata/types/metadata-interface.js'
 

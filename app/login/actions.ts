@@ -7,7 +7,7 @@ export async function authenticate(matricula: string, pass: string) {
   const user = await login(matricula, pass);
   
   if (!user) {
-    return { error: 'Matrícula ou senha inválidos.' };
+    return { error: 'Credenciais inválidas.' };
   }
 
   // Redireciona de acordo com o estado de senha

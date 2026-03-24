@@ -9,7 +9,7 @@ import { formatRelativeTime, formatName } from '@/lib/formatters';
 
 export const dynamic = 'force-dynamic';
 
-export async function HomePage() {
+export default async function HomePage() {
   const latestTopics = await getLatestTopics(3) as any[];
   const devlifePosts = await getDevlifePosts() as any[];
   const latestDevlife = devlifePosts.slice(0, 4);

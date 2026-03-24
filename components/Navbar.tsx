@@ -6,6 +6,7 @@ import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { Icon } from './Icon';
 import { formatName } from '@/lib/formatters';
+import { ROLE_LABELS, ROLE_COLORS } from '@/lib/roles';
 import { ThemeToggle } from './ThemeToggle';
 import { Button, Dropdown } from 'antd';
 import { logoutAction } from '@/app/actions/logoutAction';
@@ -68,7 +69,10 @@ export const Navbar: React.FC<NavbarProps> = ({ user }) => {
                   items: [
                     { key: '1', label: <div className="font-bold">{user.name}</div>, disabled: true },
                     { key: '2', label: 'Matrícula: ' + user.matricula, disabled: true },
+                    { key: 'role', label: <span className={`text-xs font-bold px-2 py-0.5 rounded-full border ${ROLE_COLORS[user.role as keyof typeof ROLE_COLORS] || ROLE_COLORS.student}`}>{ROLE_LABELS[user.role as keyof typeof ROLE_LABELS] || 'Aluno'}</span>, disabled: true },
                     { type: 'divider' },
+                    { key: 'profile', label: 'Meu Perfil', icon: <Icon name="person" className="text-brand-500"/>, onClick: () => window.location.href = '/profile' },
+                    ...(user.role === 'admin' ? [{ key: 'admin', label: 'Painel Admin', icon: <Icon name="admin_panel_settings" className="text-amber-500"/>, onClick: () => window.location.href = '/admin' }] : []),
                     { key: '3', label: 'Sair / Logout', icon: <Icon name="logout" className="text-red-500"/>, onClick: () => logoutAction() }
                   ] 
                 }} 
@@ -76,14 +80,18 @@ export const Navbar: React.FC<NavbarProps> = ({ user }) => {
               >
                 <div className="cursor-pointer flex items-center gap-2 hover:bg-surface-border p-1 pr-3 rounded-full transition-colors">
                    <div className="h-10 w-10 overflow-hidden rounded-full border-2 border-brand-500 bg-brand-600 flex items-center justify-center text-white font-bold">
-                     {user.name.charAt(0)}
+                     {user.avatar ? (
+                       <img src={user.avatar} alt={user.name} className="w-full h-full object-cover" />
+                     ) : (
+                       user.name.charAt(0)
+                     )}
                    </div>
                    <div className="hidden md:block pl-2">
                       <p className="text-sm font-bold text-slate-800 dark:text-white leading-none">
                         {formatName(user.name)}
                       </p>
                       <p className="text-[10px] text-slate-500 dark:text-slate-400 font-medium mt-1">
-                        {user.turma || 'Portal Dev'}
+                        {ROLE_LABELS[user.role as keyof typeof ROLE_LABELS] || 'Aluno'} • {user.turma || 'Portal Dev'}
                       </p>
                     </div>
                    <Icon name="expand_more" className="text-slate-400 text-sm" />

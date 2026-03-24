@@ -3,7 +3,7 @@
 import React, { use } from 'react';
 import Link from 'next/link';
 import { Icon } from '../../../components/Icon';
-import { CURRICULUM_DATA, MOCK_RESOURCES } from '../../../constants';
+import { CURRICULUM_DATA, MOCK_RESOURCES, WEEKS_PER_TERM } from '../../../constants';
 
 export default function SubjectDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
@@ -91,6 +91,20 @@ export default function SubjectDetailPage({ params }: { params: Promise<{ id: st
                       <span>Carga Horária</span>
                     </div>
                     <span className="text-white font-black">{subject.hours.total}h</span>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2 text-slate-300">
+                      <Icon name="date_range" className="text-brand-500" />
+                      <span>Semanas Previstas</span>
+                    </div>
+                    <span className="text-white font-black">{WEEKS_PER_TERM}</span>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2 text-slate-300">
+                      <Icon name="avg_pace" className="text-brand-500" />
+                      <span>Horas/Semana</span>
+                    </div>
+                    <span className="text-white font-black">{Math.round((subject.hours.total / WEEKS_PER_TERM) * 10) / 10}h</span>
                   </div>
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2 text-slate-300">

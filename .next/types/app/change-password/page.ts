@@ -1,4 +1,4 @@
-// File: C:\Users\sn1090634\Documents\projetos\portaldev\app\change-password\page.tsx
+// File: C:\Users\SESISENAI\Documents\eduardo\portaldev-main\portaldev-main\app\change-password\page.tsx
 import * as entry from '../../../../app/change-password/page.js'
 import type { ResolvingMetadata, ResolvingViewport } from 'next/dist/lib/metadata/types/metadata-interface.js'
 

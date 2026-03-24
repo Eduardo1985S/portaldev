@@ -1,10 +1,17 @@
+"use server";
+
 import db from '@/lib/db';
 import { getSession } from '@/lib/session';
 import { revalidatePath } from 'next/cache';
+import { isModerator } from '@/lib/roles';
 
 export async function createDevlifePost(imageUrl: string, caption: string) {
   const session = await getSession();
   if (!session?.user) throw new Error("Não autorizado.");
+
+  if (!isModerator(session.user.role)) {
+    throw new Error("Apenas veteranos e professores podem criar posts no DevLife.");
+  }
   
   if (!imageUrl) throw new Error("A imagem é obrigatória.");
 

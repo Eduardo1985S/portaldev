@@ -3,13 +3,11 @@ export interface Resource {
   id: string;
   title: string;
   description: string;
-  category: 'Frontend' | 'Backend' | 'Cloud' | 'Security';
+  category: string;
   type: 'Material' | 'Video' | 'Lab';
   level: 'Iniciante' | 'Intermediário' | 'Avançado';
   duration: string;
   thumbnail: string;
-  isFree: boolean;
-  price?: string;
   stats?: {
     lessons: number;
   };

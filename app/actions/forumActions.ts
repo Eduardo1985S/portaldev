@@ -4,6 +4,7 @@ import db from '@/lib/db';
 import { getSession } from '@/lib/session';
 import { redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
+import { isModerator } from '@/lib/roles';
 
 export async function createTopic(data: FormData) {
   const session = await getSession();
@@ -106,8 +107,8 @@ export async function resolveTopic(topicId: number) {
   const topic = db.prepare('SELECT author_id FROM topics WHERE id = ?').get(topicId) as any;
   if (!topic) throw new Error("Tópico não encontrado.");
 
-  if (topic.author_id !== session.user.id && session.user.role !== 'admin') {
-    throw new Error("Apenas o autor ou um administrador pode marcar como resolvido.");
+  if (topic.author_id !== session.user.id && !isModerator(session.user.role)) {
+    throw new Error("Apenas o autor, veteranos ou professores podem marcar como resolvido.");
   }
 
   db.prepare('UPDATE topics SET is_resolved = 1 WHERE id = ?').run(topicId);
@@ -124,8 +125,8 @@ export async function editTopic(topicId: number, data: FormData) {
   const topic = db.prepare('SELECT author_id FROM topics WHERE id = ?').get(topicId) as any;
   if (!topic) throw new Error("Tópico não encontrado.");
 
-  if (topic.author_id !== session.user.id && session.user.role !== 'admin') {
-    throw new Error("Apenas o autor ou um administrador pode editar este tópico.");
+  if (topic.author_id !== session.user.id && !isModerator(session.user.role)) {
+    throw new Error("Apenas o autor, veteranos ou professores podem editar este tópico.");
   }
 
   const title = data.get('title') as string;
@@ -156,8 +157,8 @@ export async function editReply(replyId: number, topicId: number, content: strin
   const reply = db.prepare('SELECT author_id FROM replies WHERE id = ?').get(replyId) as any;
   if (!reply) throw new Error("Resposta não encontrada.");
 
-  if (reply.author_id !== session.user.id && session.user.role !== 'admin') {
-    throw new Error("Apenas o autor ou um administrador pode editar esta resposta.");
+  if (reply.author_id !== session.user.id && !isModerator(session.user.role)) {
+    throw new Error("Apenas o autor, veteranos ou professores podem editar esta resposta.");
   }
 
   if (!content || content.trim().length === 0) {
