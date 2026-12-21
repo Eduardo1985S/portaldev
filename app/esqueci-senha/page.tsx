@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { Button, Input } from 'antd';
 import { MailOutlined } from '@ant-design/icons';
 import { createClient } from '@/lib/supabase/client';
+import { isRateLimitError, RATE_LIMIT_MESSAGE } from '@/lib/authErrors';
 
 export default function EsqueciSenhaPage() {
   const [email, setEmail] = useState('');
@@ -38,10 +39,12 @@ export default function EsqueciSenhaPage() {
             start(async () => {
               const supabase = createClient();
               if (!supabase) { setError('Portal ainda não configurado. Fale com o professor.'); return; }
-              // Resposta sempre neutra: não revela se o e-mail tem conta.
-              await supabase.auth.resetPasswordForEmail(email.trim(), {
+              // Resposta neutra: não revela se o e-mail tem conta.
+              // Só o limite de envios é avisado, pois não revela nada.
+              const { error: resetError } = await supabase.auth.resetPasswordForEmail(email.trim(), {
                 redirectTo: `${window.location.origin}/redefinir-senha`,
               });
+              if (isRateLimitError(resetError)) { setError(RATE_LIMIT_MESSAGE); return; }
               setSent(true);
             });
           }}>
