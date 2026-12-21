@@ -32,6 +32,9 @@ export default function LoginForm() {
           placeholder="Digite sua senha" value={password} onChange={(e) => setPassword(e.target.value)} required
           className="bg-surface-dark border-surface-border hover:border-brand-500 focus:border-brand-500 text-slate-50" />
       </div>
+      <p className="text-right text-sm -mt-1">
+        <Link href="/esqueci-senha" className="text-brand-400 font-bold hover:underline">Esqueci minha senha</Link>
+      </p>
       {error && <div role="alert" className="p-3 rounded-lg bg-red-500/10 border border-red-500/20 text-red-400 text-sm text-center">{error}</div>}
       <Button type="primary" htmlType="submit" size="large" block loading={isPending}
         className="mt-2 bg-brand-600 hover:bg-brand-500 text-white font-bold border-none h-12 rounded-xl text-base">

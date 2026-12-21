@@ -1,7 +1,7 @@
 import { createServerClient } from '@supabase/ssr';
 import { NextResponse, type NextRequest } from 'next/server';
 
-const PUBLIC_ROUTES = ['/login', '/cadastro', '/configuracao'];
+const PUBLIC_ROUTES = ['/login', '/cadastro', '/configuracao', '/esqueci-senha', '/redefinir-senha'];
 
 export async function middleware(request: NextRequest) {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
