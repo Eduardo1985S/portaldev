@@ -15,8 +15,8 @@ export default function CadastroPage() {
         </div>
         <h1 className="text-2xl font-display font-bold text-white text-center mb-2">Criar conta</h1>
         <p className="text-slate-400 text-center mb-8 text-sm leading-relaxed">
-          Comunidade fechada do curso. Depois do cadastro, o professor aprova sua conta
-          e define se você entra como aluno, ex-aluno ou professor.
+          Comunidade fechada do curso. Você indica quem é, e depois do cadastro o professor
+          aprova sua conta e confirma se você entra como aluno, ex-aluno ou professor.
         </p>
         <form className="space-y-4" onSubmit={(e) => {
           e.preventDefault(); setError('');

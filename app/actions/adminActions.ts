@@ -54,7 +54,18 @@ export async function updateUserAccess(userId: string, patch: {
   role?: UserRole; status?: UserStatus; turma?: string | null;
   semestre_atual?: number | null; ano_formatura?: number | null;
 }) {
-  await requireProfessor();
+  const professor = await requireProfessor();
+  // Tipo final é decisão do professor, nunca da pessoa: valores fechados,
+  // e ninguém altera o próprio papel/status (o trigger no banco também barra).
+  if (patch.role && !['professor', 'aluno', 'ex_aluno'].includes(patch.role)) {
+    throw new Error('Tipo inválido.');
+  }
+  if (patch.status && !['pendente', 'aprovado', 'bloqueado'].includes(patch.status)) {
+    throw new Error('Status inválido.');
+  }
+  if (userId === professor.id && (patch.role || patch.status)) {
+    throw new Error('Você não pode alterar o próprio tipo ou status.');
+  }
   const supabase = await createClient();
   const { error } = await supabase!.from('profiles').update(patch).eq('id', userId);
   if (error) throw new Error('Não foi possível atualizar o acesso.');

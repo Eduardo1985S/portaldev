@@ -3,7 +3,7 @@ import React, { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
 import { Icon } from '@/components/Icon';
 import { RoleBadge } from '@/components/RoleBadge';
-import { ROLE_LABELS, STATUS_LABELS } from '@/lib/roles';
+import { ROLE_LABELS, STATUS_LABELS, type UserRole } from '@/lib/roles';
 import { getAdminStats, getUsers, updateUserAccess, getReports, resolveReport } from '@/app/actions/adminActions';
 
 type Tab = 'resumo' | 'pendentes' | 'membros' | 'denuncias';
@@ -35,58 +35,7 @@ export default function AdminPanel() {
   const openReports = reports.filter((r) => r.status === 'aberta');
 
   const userCard = (u: any, showApprove: boolean) => (
-    <div key={u.id} className="bg-surface-card border border-surface-border rounded-3xl p-5">
-      <div className="flex flex-wrap items-start gap-4 justify-between">
-        <div className="min-w-0">
-          <div className="flex items-center gap-2 flex-wrap">
-            <span className="text-white font-bold">{u.nome || '(sem nome)'}</span>
-            <RoleBadge role={u.role} turma={u.turma} />
-            <span className="text-[10px] font-bold uppercase text-slate-500">{STATUS_LABELS[u.status as keyof typeof STATUS_LABELS]}</span>
-          </div>
-          <div className="text-slate-500 text-sm mt-1 break-all">{u.email}</div>
-          <div className="text-slate-500 text-xs mt-1">
-            {u.turma ? `Turma ${u.turma}` : 'Sem turma'}
-            {u.semestre_atual ? ` • ${u.semestre_atual}º semestre` : ''}
-            {u.ano_formatura ? ` • Formatura ${u.ano_formatura}` : ''}
-          </div>
-        </div>
-        <div className="flex flex-wrap gap-2 items-center">
-          <label className="sr-only" htmlFor={`role-${u.id}`}>Papel de {u.nome}</label>
-          <select id={`role-${u.id}`} defaultValue={u.role} disabled={busy === u.id}
-            className="h-11 bg-surface-dark border border-surface-border text-slate-50 rounded-lg px-2 text-sm"
-            onChange={(e) => act(u.id, () => updateUserAccess(u.id, { role: e.target.value as any }), 'Papel atualizado.')}>
-            <option value="aluno">Aluno</option>
-            <option value="ex_aluno">Ex-aluno</option>
-            <option value="professor">Professor</option>
-          </select>
-          <label className="sr-only" htmlFor={`turma-${u.id}`}>Turma de {u.nome}</label>
-          <input id={`turma-${u.id}`} defaultValue={u.turma || ''} placeholder="Turma"
-            className="h-11 w-24 bg-surface-dark border border-surface-border text-slate-50 rounded-lg px-2 text-sm"
-            onBlur={(e) => { if (e.target.value !== (u.turma || '')) act(u.id, () => updateUserAccess(u.id, { turma: e.target.value.trim() || null }), 'Turma atualizada.'); }} />
-          {showApprove && (
-            <button disabled={busy === u.id}
-              className="min-h-[44px] px-4 rounded-xl bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 font-bold text-sm"
-              onClick={() => act(u.id, () => updateUserAccess(u.id, { status: 'aprovado' }), `${u.nome} aprovado(a).`)}>
-              Aprovar
-            </button>
-          )}
-          {u.status === 'aprovado' && (
-            <button disabled={busy === u.id}
-              className="min-h-[44px] px-4 rounded-xl bg-red-500/10 text-red-400 border border-red-500/30 font-bold text-sm"
-              onClick={() => { if (confirm(`Bloquear ${u.nome}?`)) act(u.id, () => updateUserAccess(u.id, { status: 'bloqueado' }), 'Conta bloqueada.'); }}>
-              Bloquear
-            </button>
-          )}
-          {u.status === 'bloqueado' && (
-            <button disabled={busy === u.id}
-              className="min-h-[44px] px-4 rounded-xl bg-brand-600/20 text-brand-400 border border-brand-500/30 font-bold text-sm"
-              onClick={() => act(u.id, () => updateUserAccess(u.id, { status: 'aprovado' }), 'Conta reativada.')}>
-              Reativar
-            </button>
-          )}
-        </div>
-      </div>
-    </div>
+    <UserCard key={u.id} u={u} showApprove={showApprove} busy={busy === u.id} act={act} />
   );
 
   const statCards = stats ? [
@@ -193,6 +142,106 @@ export default function AdminPanel() {
           <p className="text-slate-500 text-sm">Para apagar o conteúdo denunciado, abra o post/tópico e use a moderação na própria página.</p>
         </div>
       )}
+    </div>
+  );
+}
+
+/** Card de usuário: mostra o tipo que a pessoa escolheu no cadastro e o
+ *  seletor do tipo final. Na aprovação, tipo final + status vão juntos;
+ *  em membro já aprovado, trocar o seletor troca o tipo na hora.
+ *  Só professor chega aqui (requireProfessor + RLS + trigger no banco). */
+function UserCard({ u, showApprove, busy, act }: {
+  u: any;
+  showApprove: boolean;
+  busy: boolean;
+  act: (id: string, fn: () => Promise<any>, ok: string) => Promise<void>;
+}) {
+  const escolhido: UserRole = u.tipo_pretendido || u.role;
+  const [tipoFinal, setTipoFinal] = useState<UserRole>(u.role);
+  const corrigido = tipoFinal !== escolhido;
+
+  const trocarTipoMembro = (novo: UserRole) => {
+    if (novo === u.role) { setTipoFinal(novo); return; }
+    if (novo === 'professor' && !confirm(`Tornar ${u.nome} professor(a)? Professor aprova cadastros, cadastra material e modera tudo.`)) return;
+    setTipoFinal(novo);
+    act(u.id, () => updateUserAccess(u.id, { role: novo }), `${u.nome} agora é ${ROLE_LABELS[novo].toLowerCase()}.`);
+  };
+
+  return (
+    <div className="bg-surface-card border border-surface-border rounded-3xl p-5">
+      <div className="flex flex-wrap items-start gap-4 justify-between">
+        <div className="min-w-0">
+          <div className="flex items-center gap-2 flex-wrap">
+            <span className="text-white font-bold">{u.nome || '(sem nome)'}</span>
+            <RoleBadge role={u.role} turma={u.turma} />
+            <span className="text-[10px] font-bold uppercase text-slate-500">{STATUS_LABELS[u.status as keyof typeof STATUS_LABELS]}</span>
+          </div>
+          <div className="text-slate-500 text-sm mt-1 break-all">{u.email}</div>
+          <div className="text-slate-500 text-xs mt-1">
+            {u.turma ? `Turma ${u.turma}` : 'Sem turma'}
+            {u.semestre_atual ? ` • ${u.semestre_atual}º semestre` : ''}
+            {u.ano_formatura ? ` • Formatura ${u.ano_formatura}` : ''}
+          </div>
+          <div className="mt-2 text-sm">
+            <span className="text-slate-500">Escolheu no cadastro: </span>
+            <span className={escolhido === 'professor' ? 'text-red-400 font-bold' : 'text-slate-300 font-bold'}>
+              {ROLE_LABELS[escolhido]}
+            </span>
+            {showApprove && corrigido && (
+              <span className="text-accent-green font-bold"> → entra como {ROLE_LABELS[tipoFinal]}</span>
+            )}
+          </div>
+        </div>
+        <div className="flex flex-wrap gap-2 items-end">
+          <div>
+            <label className="block text-[10px] font-bold uppercase text-slate-500 mb-1" htmlFor={`role-${u.id}`}>
+              {showApprove ? 'Tipo final ao aprovar' : 'Tipo do membro'}
+            </label>
+            <select id={`role-${u.id}`} value={tipoFinal} disabled={busy}
+              className="h-11 bg-surface-dark border border-surface-border text-slate-50 rounded-lg px-2 text-sm"
+              onChange={(e) => {
+                const novo = e.target.value as UserRole;
+                if (showApprove) setTipoFinal(novo);
+                else trocarTipoMembro(novo);
+              }}>
+              <option value="aluno">Aluno</option>
+              <option value="ex_aluno">Ex-aluno</option>
+              <option value="professor">Professor</option>
+            </select>
+          </div>
+          <div>
+            <label className="block text-[10px] font-bold uppercase text-slate-500 mb-1" htmlFor={`turma-${u.id}`}>Turma</label>
+            <input id={`turma-${u.id}`} defaultValue={u.turma || ''} placeholder="Turma"
+              className="h-11 w-24 bg-surface-dark border border-surface-border text-slate-50 rounded-lg px-2 text-sm"
+              onBlur={(e) => { if (e.target.value !== (u.turma || '')) act(u.id, () => updateUserAccess(u.id, { turma: e.target.value.trim() || null }), 'Turma atualizada.'); }} />
+          </div>
+          {showApprove && (
+            <button disabled={busy}
+              className="min-h-[44px] px-4 rounded-xl bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 font-bold text-sm"
+              onClick={() => {
+                if (tipoFinal === 'professor' && !confirm(`Aprovar ${u.nome} como professor(a)? Professor aprova cadastros, cadastra material e modera tudo.`)) return;
+                act(u.id, () => updateUserAccess(u.id, { role: tipoFinal, status: 'aprovado' }),
+                  `${u.nome} aprovado(a) como ${ROLE_LABELS[tipoFinal].toLowerCase()}.`);
+              }}>
+              Aprovar como {ROLE_LABELS[tipoFinal].toLowerCase()}
+            </button>
+          )}
+          {u.status === 'aprovado' && (
+            <button disabled={busy}
+              className="min-h-[44px] px-4 rounded-xl bg-red-500/10 text-red-400 border border-red-500/30 font-bold text-sm"
+              onClick={() => { if (confirm(`Bloquear ${u.nome}?`)) act(u.id, () => updateUserAccess(u.id, { status: 'bloqueado' }), 'Conta bloqueada.'); }}>
+              Bloquear
+            </button>
+          )}
+          {u.status === 'bloqueado' && (
+            <button disabled={busy}
+              className="min-h-[44px] px-4 rounded-xl bg-brand-600/20 text-brand-400 border border-brand-500/30 font-bold text-sm"
+              onClick={() => act(u.id, () => updateUserAccess(u.id, { status: 'aprovado' }), 'Conta reativada.')}>
+              Reativar
+            </button>
+          )}
+        </div>
+      </div>
     </div>
   );
 }

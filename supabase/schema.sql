@@ -55,6 +55,10 @@ create table if not exists public.profiles (
   email          text,
   role           text not null default 'aluno'
                    check (role in ('professor', 'aluno', 'ex_aluno')),
+  -- O que a pessoa escolheu no cadastro ("Eu sou"); só referência para o
+  -- professor corrigir na aprovação. O tipo final é role.
+  tipo_pretendido text
+                   check (tipo_pretendido in ('professor', 'aluno', 'ex_aluno')),
   status         text not null default 'pendente'
                    check (status in ('pendente', 'aprovado', 'bloqueado')),
   turma          text check (turma is null or char_length(turma) <= 30),
@@ -67,6 +71,11 @@ create table if not exists public.profiles (
   created_at     timestamptz not null default now(),
   updated_at     timestamptz not null default now()
 );
+
+-- Banco já existente (schema rodado antes desta coluna):
+alter table public.profiles
+  add column if not exists tipo_pretendido text
+  check (tipo_pretendido in ('professor', 'aluno', 'ex_aluno'));
 
 create table if not exists public.subjects (
   id              text primary key check (id ~ '^[a-z0-9-]+$'),
@@ -412,13 +421,19 @@ returns trigger
 language plpgsql security definer set search_path = public
 as $$
 begin
-  insert into public.profiles (id, nome, email, turma)
+  insert into public.profiles (id, nome, email, turma, tipo_pretendido)
   values (
     new.id,
     coalesce(new.raw_user_meta_data ->> 'nome',
              new.raw_user_meta_data ->> 'name', ''),
     new.email,
-    nullif(new.raw_user_meta_data ->> 'turma', '')
+    nullif(new.raw_user_meta_data ->> 'turma', ''),
+    case
+      when new.raw_user_meta_data ->> 'tipo_pretendido'
+           in ('professor', 'aluno', 'ex_aluno')
+      then new.raw_user_meta_data ->> 'tipo_pretendido'
+      else 'aluno'
+    end
   )
   on conflict (id) do nothing;
   return new;
