@@ -175,7 +175,8 @@ export default function ResourceList({ userRole }: ResourceListProps) {
         {filteredResources.length === 0 ? (
           <div className="text-center py-20">
             <Icon name="search_off" className="text-5xl text-slate-600 mb-4" />
-            <p className="text-slate-400 text-lg">Nenhum material encontrado com esses filtros.</p>
+            <p className="text-white font-bold text-lg mb-1">Conteúdo em desenvolvimento</p>
+            <p className="text-slate-400">Slides e apostilas das unidades em breve por aqui. Enquanto isso, peça o material ao professor em sala de aula.</p>
             <button onClick={clearFilters} className="mt-4 text-brand-500 hover:underline font-medium">
               Limpar filtros
             </button>

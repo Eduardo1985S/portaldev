@@ -14,8 +14,8 @@ const QUICK = [
   { href: '/devlife', icon: 'photo_camera', label: 'Rede Dev', desc: 'Posts da turma e dos ex-alunos' },
   { href: '/forum', icon: 'forum', label: 'Fórum', desc: 'Dúvidas com resposta marcada' },
   { href: '/resources', icon: 'menu_book', label: 'Material', desc: 'Apostilas, slides e vídeos' },
-  { href: '/curriculum', icon: 'school', label: 'Plano de curso', desc: 'Grade, disciplinas e horas' },
-  { href: '/cronograma', icon: 'calendar_month', label: 'Cronograma', desc: 'Datas previstas do semestre' },
+  { href: '/curriculum', icon: 'school', label: 'Plano de curso', desc: '17 unidades, capacidades e 1.200h' },
+  { href: '/cronograma', icon: 'calendar_month', label: 'Cronograma', desc: 'Previsão das 20 semanas e datas' },
 ];
 
 export default async function HomePage() {

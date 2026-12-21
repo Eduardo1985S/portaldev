@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { Icon } from '../../../components/Icon';
 import { CURRICULUM_DATA, WEEKS_PER_TERM } from '../../../constants';
 import { getDbResources } from '@/app/actions/resourceActions';
+import { tituloUnidade, unidadesDaDisciplina } from '@/lib/planoCurso';
 
 export default function SubjectDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
@@ -17,6 +18,9 @@ export default function SubjectDetailPage({ params }: { params: Promise<{ id: st
     const found = module.subjects.find(s => s.id === id);
     if (found) subject = found;
   });
+
+  const unidades = unidadesDaDisciplina(id);
+  const horasOficiais = unidades.reduce((acc, u) => acc + u.horas, 0);
 
   if (!subject) {
     return (
@@ -31,7 +35,7 @@ export default function SubjectDetailPage({ params }: { params: Promise<{ id: st
   return (
     <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
       <nav className="flex items-center gap-2 text-sm text-slate-500 mb-8">
-        <Link href="/curriculum" className="hover:text-brand-500">Grade Curricular</Link>
+        <Link href="/curriculum" className="hover:text-brand-500">Plano de curso</Link>
         <Icon name="chevron_right" className="text-sm" />
         <span className="text-white">{subject.name}</span>
       </nav>
@@ -46,6 +50,31 @@ export default function SubjectDetailPage({ params }: { params: Promise<{ id: st
               {subject.description || 'Uma disciplina fundamental focada em capacitar o aluno com as habilidades técnicas mais requisitadas pelo mercado de trabalho.'}
             </p>
           </header>
+
+          {unidades.length > 0 && (
+            <section className="bg-surface-card border border-surface-border rounded-3xl p-8 space-y-4">
+              <h3 className="text-white text-xl font-bold font-display flex items-center gap-2">
+                <Icon name="school" className="text-brand-500" />
+                No plano de curso oficial
+              </h3>
+              {unidades.map((u) => (
+                <Link
+                  key={u.slug}
+                  href={`/curriculum/${u.slug}`}
+                  className="flex items-center justify-between gap-4 p-4 bg-surface-dark rounded-2xl border border-surface-border group hover:border-brand-500/40 transition-all"
+                >
+                  <span>
+                    <span className="block text-white font-bold group-hover:text-brand-400 transition-colors">{tituloUnidade(u)}</span>
+                    <span className="block text-slate-500 text-sm">
+                      {u.semestre}º semestre · {u.tecnicas.length} capacidades técnicas ·{' '}
+                      {u.semanas.length > 0 ? 'previsão de 20 semanas' : 'semanas em construção'}
+                    </span>
+                  </span>
+                  <span className="shrink-0 text-lg font-black text-accent-green">{u.horas}h</span>
+                </Link>
+              ))}
+            </section>
+          )}
 
           <section className="bg-surface-card border border-surface-border rounded-3xl p-8 space-y-6">
             <h3 className="text-white text-xl font-bold font-display flex items-center gap-2">
@@ -67,11 +96,13 @@ export default function SubjectDetailPage({ params }: { params: Promise<{ id: st
           <section className="space-y-6">
             <h3 className="text-white text-xl font-bold font-display flex items-center gap-2">
               <Icon name="auto_awesome" className="text-brand-500" />
-              Recursos de Apoio
+              Material da disciplina
             </h3>
             {materials.length === 0 ? (
               <div className="bg-surface-card border border-dashed border-surface-border rounded-2xl p-8 text-center text-slate-400">
-                Nenhum material publicado nesta disciplina ainda. Peça ao professor em sala — quando ele cadastrar, aparece aqui.
+                <p className="text-white font-bold mb-1">Conteúdo em desenvolvimento</p>
+                Slides e apostila desta unidade em breve por aqui. Enquanto isso, peça o material
+                ao professor em sala de aula.
               </div>
             ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -97,7 +128,7 @@ export default function SubjectDetailPage({ params }: { params: Promise<{ id: st
                       <Icon name="schedule" className="text-brand-500" />
                       <span>Carga Horária</span>
                     </div>
-                    <span className="text-white font-black">{subject.hours.total}h</span>
+                    <span className="text-white font-black">{horasOficiais > 0 ? horasOficiais : subject.hours.total}h</span>
                   </div>
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2 text-slate-300">
@@ -111,7 +142,7 @@ export default function SubjectDetailPage({ params }: { params: Promise<{ id: st
                       <Icon name="avg_pace" className="text-brand-500" />
                       <span>Horas/Semana</span>
                     </div>
-                    <span className="text-white font-black">{Math.round((subject.hours.total / WEEKS_PER_TERM) * 10) / 10}h</span>
+                    <span className="text-white font-black">{Math.round(((horasOficiais > 0 ? horasOficiais : subject.hours.total) / WEEKS_PER_TERM) * 10) / 10}h</span>
                   </div>
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2 text-slate-300">

@@ -2,6 +2,7 @@ import { Icon } from '@/components/Icon';
 import { requireApproved } from '@/lib/auth';
 import { getSchedule } from '@/app/actions/scheduleActions';
 import { ScheduleForm, DeleteScheduleButton } from './ScheduleForm';
+import { PrevisaoSemanas } from './PrevisaoSemanas';
 
 export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Cronograma — PortalDev', robots: { index: false, follow: false } };
@@ -47,7 +48,8 @@ export default async function CronogramaPage() {
       <h1 className="text-4xl font-black text-white font-display flex items-center gap-3 mb-3">
         <Icon name="calendar_month" className="text-brand-500 text-4xl" /> Cronograma previsto
       </h1>
-      <p className="text-slate-400 mb-10">Datas de aulas, entregas, provas e eventos do semestre. O professor mantém esta lista atualizada.</p>
+      <p className="text-slate-400 mb-10">A previsão das 20 semanas de cada unidade e as datas confirmadas de aulas, entregas, provas e eventos. O professor mantém as datas atualizadas.</p>
+      <PrevisaoSemanas />
       {profile.role === 'professor' && <div className="mb-10"><ScheduleForm /></div>}
       <h2 className="text-white text-xl font-bold mb-5">Próximas datas</h2>
       {upcoming.length === 0 ? (
