@@ -32,13 +32,12 @@ export default function ProfileForm() {
     setSaving(true);
     setSaved(false);
     try {
-      const result = await updateProfile({ github, bio, email, linkedin });
+      const result = await updateProfile({ github, bio, linkedin });
       if (result.success) {
         setProfile((prev: any) => ({
           ...prev,
           github: result.github,
           bio: result.bio,
-          email: result.email,
           linkedin: result.linkedin,
           avatar: result.github ? `https://github.com/${result.github}.png` : '',
         }));
@@ -103,12 +102,12 @@ export default function ProfileForm() {
             <div className="sm:mt-14 space-y-1">
               <h2 className="text-2xl font-bold text-white">{profile.name}</h2>
               <div className="flex flex-wrap items-center gap-2">
-                <span className={`text-xs font-bold px-2 py-0.5 rounded-full border ${ROLE_COLORS[profile.role as keyof typeof ROLE_COLORS] || ROLE_COLORS.student}`}>
+                <span className={`text-xs font-bold px-2 py-0.5 rounded-full border ${ROLE_COLORS[profile.role as keyof typeof ROLE_COLORS] || ROLE_COLORS.aluno}`}>
                   {ROLE_LABELS[profile.role as keyof typeof ROLE_LABELS] || 'Aluno'}
                 </span>
                 <span className="text-slate-500 text-sm">{profile.turma}</span>
                 <span className="text-slate-600">\u2022</span>
-                <span className="text-slate-500 text-sm">{profile.matricula}</span>
+                <span className="text-slate-500 text-sm">{profile.turma || profile.email}</span>
               </div>
               {/* Links sociais inline */}
               <div className="flex items-center gap-3 mt-2">
@@ -280,7 +279,7 @@ export default function ProfileForm() {
             <Icon name="badge" className="text-lg" />
             <div>
               <p className="text-slate-500 text-xs">Matr\u00edcula</p>
-              <p className="text-white font-medium">{profile.matricula}</p>
+              <p className="text-white font-medium">{profile.turma || profile.email}</p>
             </div>
           </div>
           <div className="flex items-center gap-3 text-slate-400">

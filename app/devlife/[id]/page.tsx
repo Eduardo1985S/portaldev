@@ -6,16 +6,19 @@ import { getDevlifePostById, getDevlifeComments } from '@/app/actions/devlifeAct
 import { formatName, formatRelativeTime } from '@/lib/formatters';
 import ToggleLikeButton from './ToggleLikeButton';
 import CommentForm from './CommentForm';
+import { RoleBadge } from '@/components/RoleBadge';
+import { ReportButton } from '@/components/ReportButton';
+import { getSession } from '@/lib/auth';
 
 export default async function DevLifeDetailsPage({ params }: { params: Promise<{ id: string }> }) {
   const resolvedParams = await params;
-  const postId = parseInt(resolvedParams.id, 10);
-  if (isNaN(postId)) notFound();
+  const postId = resolvedParams.id;
 
   const post = await getDevlifePostById(postId) as any;
   if (!post) notFound();
 
   const comments = await getDevlifeComments(postId) as any[];
+  const session = await getSession();
 
   return (
     <div className="max-w-5xl mx-auto">
@@ -26,7 +29,9 @@ export default async function DevLifeDetailsPage({ params }: { params: Promise<{
       <div className="bg-surface-card border border-surface-border rounded-3xl overflow-hidden shadow-2xl flex flex-col lg:flex-row min-h-[600px]">
         {/* Left Side: Image */}
         <div className="lg:w-3/5 bg-black flex items-center justify-center relative">
-          <img src={post.image_url} alt="DevLife Post" className="w-full h-full object-contain max-h-[70vh]" />
+          {post.image_url
+            ? <img src={post.image_url} alt="Foto do post" className="w-full h-full object-contain max-h-[70vh]" />
+            : <div className="p-10 text-slate-200 text-xl leading-relaxed whitespace-pre-wrap">{post.caption}</div>}
         </div>
 
         {/* Right Side: Details */}
@@ -36,7 +41,7 @@ export default async function DevLifeDetailsPage({ params }: { params: Promise<{
                 {post.author_name.charAt(0)}
              </div>
              <div>
-               <h3 className="text-white font-bold leading-none">{formatName(post.author_name)}</h3>
+               <h3 className="text-white font-bold leading-none flex items-center gap-2 flex-wrap">{formatName(post.author_name)} <RoleBadge role={post.author_role} turma={post.author_turma} /></h3>
                <span className="text-slate-500 text-xs">{formatRelativeTime(post.created_at)}</span>
              </div>
           </div>
@@ -75,7 +80,10 @@ export default async function DevLifeDetailsPage({ params }: { params: Promise<{
           </div>
 
           <div className="p-6 border-t border-surface-border bg-surface-dark/50">
-            <ToggleLikeButton postId={postId} isLiked={post.is_liked_by_me === 1} likesCount={post.likes_count} />
+            <div className="flex items-center justify-between">
+              <ToggleLikeButton postId={postId} isLiked={post.is_liked_by_me} likesCount={post.likes_count} />
+              {session?.user?.id !== post.author_id && <ReportButton targetType="post" targetId={postId} />}
+            </div>
             <CommentForm postId={postId} />
           </div>
         </div>

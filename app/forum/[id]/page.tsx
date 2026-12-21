@@ -2,17 +2,18 @@ import React from 'react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getTopicById, getRepliesByTopicId, resolveTopic } from '@/app/actions/forumActions';
-import { getSession } from '@/lib/session';
+import { getSession } from '@/lib/auth';
 import { Icon } from '@/components/Icon';
 import ReplyForm from './ReplyForm';
 import ReplyItem from './ReplyItem';
 import { formatRelativeTime } from '@/lib/formatters';
+import { RoleBadge } from '@/components/RoleBadge';
+import { ReportButton } from '@/components/ReportButton';
 
 export default async function TopicPage({ params }: { params: Promise<{ id: string }> }) {
   const resolvedParams = await params;
-  const topicId = parseInt(resolvedParams.id, 10);
+  const topicId = resolvedParams.id;
   
-  if (isNaN(topicId)) notFound();
 
   const topic = await getTopicById(topicId) as any;
   if (!topic) notFound();
@@ -21,7 +22,7 @@ export default async function TopicPage({ params }: { params: Promise<{ id: stri
   const session = await getSession();
 
   const isAuthor = session?.user?.id === topic.author_id;
-  const isAdmin = session?.user?.role === 'admin';
+  const isAdmin = session?.user?.role === 'professor';
   const canResolve = (isAuthor || isAdmin) && !topic.is_resolved;
 
   return (
@@ -38,7 +39,7 @@ export default async function TopicPage({ params }: { params: Promise<{ id: stri
            <span className="px-3 py-1 bg-brand-500/10 border border-brand-500/20 text-brand-400 text-xs font-bold uppercase rounded-md tracking-widest">
              {topic.category}
            </span>
-           {topic.is_resolved === 1 && (
+           {topic.is_resolved && (
              <span className="px-3 py-1 bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-bold uppercase rounded-md flex items-center gap-1">
                <Icon name="check_circle" className="text-sm" /> Resolvido
              </span>
@@ -91,13 +92,14 @@ export default async function TopicPage({ params }: { params: Promise<{ id: stri
           {topic.content}
         </div>
         
+        {!isAuthor && <div className="flex justify-end"><ReportButton targetType="topic" targetId={topicId} /></div>}
         <div className="flex items-center gap-4 pt-6 border-t border-surface-border">
           <div className="size-12 bg-slate-700 rounded-full flex items-center justify-center text-white text-lg font-bold">
             {topic.author_name.charAt(0)}
           </div>
           <div>
             <div className="text-slate-300 text-sm">Escrito por</div>
-            <div className="text-white font-bold">{topic.author_name}</div>
+            <div className="text-white font-bold flex items-center gap-2 flex-wrap">{topic.author_name} <RoleBadge role={topic.author_role} turma={topic.author_turma} /></div>
           </div>
         </div>
       </div>
@@ -113,23 +115,16 @@ export default async function TopicPage({ params }: { params: Promise<{ id: stri
           <ReplyItem 
             key={reply.id} 
             reply={reply} 
-            currentUserId={session?.user?.id} 
-            isAdmin={isAdmin} 
+            currentUserId={session?.user?.id}
+            isAdmin={isAdmin}
+            isTopicAuthor={isAuthor}
             topicId={topicId}
           />
         ))}
       </div>
 
       {/* Reply Action Form / Message */}
-      {isAuthor ? (
-        <div className="bg-brand-500/10 border border-brand-500/30 rounded-2xl p-6 text-center">
-          <Icon name="info" className="text-3xl text-brand-400 mb-2" />
-          <h4 className="text-brand-300 font-bold text-lg mb-1">Este é o seu tópico!</h4>
-          <p className="text-brand-400/80 text-sm">Para dar chance aos outros alunos engajarem, não é possível responder aos próprios tópicos no momento.</p>
-        </div>
-      ) : (
-        <ReplyForm topicId={topicId} />
-      )}
+      <ReplyForm topicId={topicId} />
     </div>
   );
 }

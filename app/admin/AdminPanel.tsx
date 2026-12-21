@@ -1,393 +1,198 @@
 'use client';
-
 import React, { useState, useEffect, useCallback } from 'react';
+import Link from 'next/link';
 import { Icon } from '@/components/Icon';
-import { ROLE_LABELS, ROLE_COLORS } from '@/lib/roles';
-import { getAdminStats, getUsers, updateUserRole, resetUserPassword, getTurmasList } from '@/app/actions/adminActions';
+import { RoleBadge } from '@/components/RoleBadge';
+import { ROLE_LABELS, STATUS_LABELS } from '@/lib/roles';
+import { getAdminStats, getUsers, updateUserAccess, getReports, resolveReport } from '@/app/actions/adminActions';
 
-interface AdminStats {
-  totalUsers: number;
-  totalStudents: number;
-  totalAdmins: number;
-  totalVeterans: number;
-  pendingPasswords: number;
-  totalTopics: number;
-  totalReplies: number;
-  totalPosts: number;
-  totalComments: number;
-  turmas: { turma: string; count: number }[];
-}
-
-interface UserRow {
-  id: number;
-  matricula: string;
-  name: string;
-  turma: string;
-  role: string;
-  mustChangePassword: number;
-}
-
-type Tab = 'dashboard' | 'users';
+type Tab = 'resumo' | 'pendentes' | 'membros' | 'denuncias';
 
 export default function AdminPanel() {
-  const [activeTab, setActiveTab] = useState<Tab>('dashboard');
-  const [stats, setStats] = useState<AdminStats | null>(null);
-  const [users, setUsers] = useState<UserRow[]>([]);
-  const [turmas, setTurmas] = useState<string[]>([]);
+  const [tab, setTab] = useState<Tab>('resumo');
+  const [stats, setStats] = useState<any>(null);
+  const [users, setUsers] = useState<any[]>([]);
+  const [reports, setReports] = useState<any[]>([]);
   const [search, setSearch] = useState('');
-  const [roleFilter, setRoleFilter] = useState('all');
-  const [turmaFilter, setTurmaFilter] = useState('all');
-  const [loading, setLoading] = useState(true);
-  const [actionLoading, setActionLoading] = useState<number | null>(null);
-  const [message, setMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
+  const [msg, setMsg] = useState('');
+  const [busy, setBusy] = useState<string | null>(null);
 
-  useEffect(() => {
-    loadStats();
-    loadTurmas();
-  }, []);
+  const load = useCallback(async () => {
+    const [s, u, r] = await Promise.all([getAdminStats(), getUsers(search), getReports()]);
+    setStats(s); setUsers(u); setReports(r);
+  }, [search]);
+  useEffect(() => { load().catch(() => {}); }, [load]);
 
-  const loadStats = async () => {
-    try {
-      const data = await getAdminStats();
-      setStats(data);
-    } catch { /* ignore */ }
+  const act = async (id: string, fn: () => Promise<any>, ok: string) => {
+    setBusy(id);
+    try { await fn(); setMsg(ok); await load(); }
+    catch (e: any) { setMsg(e.message || 'Erro.'); }
+    setBusy(null); setTimeout(() => setMsg(''), 3500);
   };
 
-  const loadTurmas = async () => {
-    try {
-      const data = await getTurmasList();
-      setTurmas(data);
-    } catch { /* ignore */ }
-  };
+  const pending = users.filter((u) => u.status === 'pendente');
+  const members = users.filter((u) => u.status !== 'pendente');
+  const openReports = reports.filter((r) => r.status === 'aberta');
 
-  const loadUsers = useCallback(async () => {
-    setLoading(true);
-    try {
-      const data = await getUsers(search, roleFilter, turmaFilter);
-      setUsers(data);
-    } catch { /* ignore */ }
-    setLoading(false);
-  }, [search, roleFilter, turmaFilter]);
+  const userCard = (u: any, showApprove: boolean) => (
+    <div key={u.id} className="bg-surface-card border border-surface-border rounded-3xl p-5">
+      <div className="flex flex-wrap items-start gap-4 justify-between">
+        <div className="min-w-0">
+          <div className="flex items-center gap-2 flex-wrap">
+            <span className="text-white font-bold">{u.nome || '(sem nome)'}</span>
+            <RoleBadge role={u.role} turma={u.turma} />
+            <span className="text-[10px] font-bold uppercase text-slate-500">{STATUS_LABELS[u.status as keyof typeof STATUS_LABELS]}</span>
+          </div>
+          <div className="text-slate-500 text-sm mt-1 break-all">{u.email}</div>
+          <div className="text-slate-500 text-xs mt-1">
+            {u.turma ? `Turma ${u.turma}` : 'Sem turma'}
+            {u.semestre_atual ? ` • ${u.semestre_atual}º semestre` : ''}
+            {u.ano_formatura ? ` • Formatura ${u.ano_formatura}` : ''}
+          </div>
+        </div>
+        <div className="flex flex-wrap gap-2 items-center">
+          <label className="sr-only" htmlFor={`role-${u.id}`}>Papel de {u.nome}</label>
+          <select id={`role-${u.id}`} defaultValue={u.role} disabled={busy === u.id}
+            className="h-11 bg-surface-dark border border-surface-border text-slate-50 rounded-lg px-2 text-sm"
+            onChange={(e) => act(u.id, () => updateUserAccess(u.id, { role: e.target.value as any }), 'Papel atualizado.')}>
+            <option value="aluno">Aluno</option>
+            <option value="ex_aluno">Ex-aluno</option>
+            <option value="professor">Professor</option>
+          </select>
+          <label className="sr-only" htmlFor={`turma-${u.id}`}>Turma de {u.nome}</label>
+          <input id={`turma-${u.id}`} defaultValue={u.turma || ''} placeholder="Turma"
+            className="h-11 w-24 bg-surface-dark border border-surface-border text-slate-50 rounded-lg px-2 text-sm"
+            onBlur={(e) => { if (e.target.value !== (u.turma || '')) act(u.id, () => updateUserAccess(u.id, { turma: e.target.value.trim() || null }), 'Turma atualizada.'); }} />
+          {showApprove && (
+            <button disabled={busy === u.id}
+              className="min-h-[44px] px-4 rounded-xl bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 font-bold text-sm"
+              onClick={() => act(u.id, () => updateUserAccess(u.id, { status: 'aprovado' }), `${u.nome} aprovado(a).`)}>
+              Aprovar
+            </button>
+          )}
+          {u.status === 'aprovado' && (
+            <button disabled={busy === u.id}
+              className="min-h-[44px] px-4 rounded-xl bg-red-500/10 text-red-400 border border-red-500/30 font-bold text-sm"
+              onClick={() => { if (confirm(`Bloquear ${u.nome}?`)) act(u.id, () => updateUserAccess(u.id, { status: 'bloqueado' }), 'Conta bloqueada.'); }}>
+              Bloquear
+            </button>
+          )}
+          {u.status === 'bloqueado' && (
+            <button disabled={busy === u.id}
+              className="min-h-[44px] px-4 rounded-xl bg-brand-600/20 text-brand-400 border border-brand-500/30 font-bold text-sm"
+              onClick={() => act(u.id, () => updateUserAccess(u.id, { status: 'aprovado' }), 'Conta reativada.')}>
+              Reativar
+            </button>
+          )}
+        </div>
+      </div>
+    </div>
+  );
 
-  useEffect(() => {
-    if (activeTab === 'users') {
-      loadUsers();
-    }
-  }, [activeTab, loadUsers]);
-
-  const handleRoleChange = async (userId: number, newRole: string) => {
-    setActionLoading(userId);
-    try {
-      await updateUserRole(userId, newRole);
-      setMessage({ type: 'success', text: 'Cargo atualizado com sucesso!' });
-      loadUsers();
-      loadStats();
-    } catch (e: any) {
-      setMessage({ type: 'error', text: e.message || 'Erro ao atualizar cargo' });
-    }
-    setActionLoading(null);
-    setTimeout(() => setMessage(null), 3000);
-  };
-
-  const handleResetPassword = async (userId: number, userName: string) => {
-    if (!confirm(`Resetar a senha de ${userName}? A nova senha será: Senai@2026`)) return;
-    setActionLoading(userId);
-    try {
-      await resetUserPassword(userId);
-      setMessage({ type: 'success', text: `Senha de ${userName} resetada!` });
-      loadUsers();
-    } catch (e: any) {
-      setMessage({ type: 'error', text: e.message || 'Erro ao resetar senha' });
-    }
-    setActionLoading(null);
-    setTimeout(() => setMessage(null), 3000);
-  };
-
-  const tabs = [
-    { key: 'dashboard' as Tab, label: 'Dashboard', icon: 'dashboard' },
-    { key: 'users' as Tab, label: 'Usuários', icon: 'group' },
-  ];
+  const statCards = stats ? [
+    { label: 'Aguardando aprovação', val: stats.pending, icon: 'hourglass_top', tab: 'pendentes' as Tab },
+    { label: 'Alunos aprovados', val: stats.totalStudents, icon: 'school', tab: 'membros' as Tab },
+    { label: 'Ex-alunos', val: stats.totalAlumni, icon: 'workspace_premium', tab: 'membros' as Tab },
+    { label: 'Professores', val: stats.totalProfessors, icon: 'admin_panel_settings', tab: 'membros' as Tab },
+    { label: 'Denúncias abertas', val: stats.openReports, icon: 'flag', tab: 'denuncias' as Tab },
+    { label: 'Materiais', val: stats.totalMaterials, icon: 'menu_book', tab: 'resumo' as Tab },
+    { label: 'Tópicos / respostas', val: `${stats.totalTopics} / ${stats.totalReplies}`, icon: 'forum', tab: 'resumo' as Tab },
+    { label: 'Posts / comentários', val: `${stats.totalPosts} / ${stats.totalComments}`, icon: 'photo_camera', tab: 'resumo' as Tab },
+  ] : [];
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-[#282A36]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        {/* Header */}
-        <div className="mb-8">
-          <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white flex items-center gap-3">
-            <Icon name="admin_panel_settings" className="text-amber-500 text-4xl" />
-            Painel Administrativo
-          </h1>
-          <p className="text-slate-500 dark:text-slate-400 mt-1">Gerencie usuários, turmas e monitore a atividade do portal.</p>
-        </div>
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <h1 className="text-3xl font-extrabold text-white flex items-center gap-3 font-display">
+        <Icon name="admin_panel_settings" className="text-amber-500 text-4xl" /> Painel do professor
+      </h1>
+      <p className="text-slate-400 mt-2 mb-8">Aprove cadastros, defina papel e turma, revise denúncias. Material e cronograma você cadastra nas páginas deles.</p>
+      {msg && <div role="status" className="mb-6 px-4 py-3 rounded-xl bg-brand-600/15 border border-brand-500/30 text-brand-300 text-sm font-medium">{msg}</div>}
 
-        {/* Toast Message */}
-        {message && (
-          <div className={`mb-4 px-4 py-3 rounded-lg text-sm font-medium ${message.type === 'success' ? 'bg-accent-green/20 text-accent-green border border-accent-green/30' : 'bg-accent-red/20 text-accent-red border border-accent-red/30'}`}>
-            {message.text}
-          </div>
-        )}
+      <div className="flex gap-2 flex-wrap mb-8" role="tablist" aria-label="Seções do painel">
+        {([
+          { key: 'resumo', label: 'Resumo' },
+          { key: 'pendentes', label: `Pendentes${pending.length ? ` (${pending.length})` : ''}` },
+          { key: 'membros', label: 'Membros' },
+          { key: 'denuncias', label: `Denúncias${openReports.length ? ` (${openReports.length})` : ''}` },
+        ] as { key: Tab; label: string }[]).map((t) => (
+          <button key={t.key} role="tab" aria-selected={tab === t.key} onClick={() => setTab(t.key)}
+            className={`min-h-[44px] px-5 rounded-xl font-bold text-sm ${tab === t.key ? 'bg-brand-600 text-white' : 'bg-surface-card border border-surface-border text-slate-300'}`}>
+            {t.label}
+          </button>
+        ))}
+        <Link href="/resources/create" className="min-h-[44px] inline-flex items-center px-5 rounded-xl font-bold text-sm bg-surface-card border border-surface-border text-slate-300">
+          + Material
+        </Link>
+        <Link href="/cronograma" className="min-h-[44px] inline-flex items-center px-5 rounded-xl font-bold text-sm bg-surface-card border border-surface-border text-slate-300">
+          + Cronograma
+        </Link>
+      </div>
 
-        {/* Tabs */}
-        <div className="flex gap-1 mb-6 bg-white dark:bg-surface-card rounded-xl p-1 border border-slate-200 dark:border-surface-border w-fit">
-          {tabs.map(tab => (
-            <button
-              key={tab.key}
-              onClick={() => setActiveTab(tab.key)}
-              className={`flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold transition-all ${
-                activeTab === tab.key
-                  ? 'bg-brand-500 text-white shadow-lg shadow-brand-500/25'
-                  : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-surface-border'
-              }`}
-            >
-              <Icon name={tab.icon} className="text-lg" />
-              {tab.label}
+      {tab === 'resumo' && (
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          {statCards.map((s) => (
+            <button key={s.label} onClick={() => setTab(s.tab)} className="text-left bg-surface-card border border-surface-border rounded-3xl p-5 hover:border-brand-500/40">
+              <Icon name={s.icon} className="text-brand-500 text-3xl mb-3" />
+              <div className="text-3xl font-extrabold text-white font-display">{s.val}</div>
+              <div className="text-slate-500 text-sm mt-1">{s.label}</div>
             </button>
           ))}
-        </div>
-
-        {/* Dashboard Tab */}
-        {activeTab === 'dashboard' && (
-          <DashboardTab stats={stats} />
-        )}
-
-        {/* Users Tab */}
-        {activeTab === 'users' && (
-          <UsersTab
-            users={users}
-            turmas={turmas}
-            search={search}
-            setSearch={setSearch}
-            roleFilter={roleFilter}
-            setRoleFilter={setRoleFilter}
-            turmaFilter={turmaFilter}
-            setTurmaFilter={setTurmaFilter}
-            loading={loading}
-            actionLoading={actionLoading}
-            onRoleChange={handleRoleChange}
-            onResetPassword={handleResetPassword}
-          />
-        )}
-      </div>
-    </div>
-  );
-}
-
-/* ============== DASHBOARD TAB ============== */
-function DashboardTab({ stats }: { stats: AdminStats | null }) {
-  if (!stats) {
-    return (
-      <div className="flex items-center justify-center py-20">
-        <div className="animate-spin h-8 w-8 border-4 border-brand-500 border-t-transparent rounded-full"></div>
-      </div>
-    );
-  }
-
-  const statCards = [
-    { label: 'Total de Usuários', value: stats.totalUsers, icon: 'people', color: 'text-accent-blue', bg: 'bg-accent-blue/10' },
-    { label: 'Alunos', value: stats.totalStudents, icon: 'school', color: 'text-brand-500', bg: 'bg-brand-500/10' },
-    { label: 'Professores', value: stats.totalAdmins, icon: 'admin_panel_settings', color: 'text-amber-500', bg: 'bg-amber-500/10' },
-    { label: 'Veteranos', value: stats.totalVeterans, icon: 'military_tech', color: 'text-accent-orange', bg: 'bg-accent-orange/10' },
-    { label: 'Senha Pendente', value: stats.pendingPasswords, icon: 'lock_reset', color: 'text-accent-red', bg: 'bg-accent-red/10' },
-  ];
-
-  const activityCards = [
-    { label: 'Tópicos no Fórum', value: stats.totalTopics, icon: 'forum', color: 'text-accent-green' },
-    { label: 'Respostas', value: stats.totalReplies, icon: 'reply_all', color: 'text-accent-blue' },
-    { label: 'Posts DevLife', value: stats.totalPosts, icon: 'photo_camera', color: 'text-brand-500' },
-    { label: 'Comentários', value: stats.totalComments, icon: 'comment', color: 'text-accent-yellow' },
-  ];
-
-  return (
-    <div className="space-y-6">
-      {/* User Stats */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
-        {statCards.map(card => (
-          <div key={card.label} className="bg-white dark:bg-surface-card border border-slate-200 dark:border-surface-border rounded-xl p-4">
-            <div className={`${card.bg} w-10 h-10 rounded-lg flex items-center justify-center mb-3`}>
-              <Icon name={card.icon} className={`${card.color} text-xl`} />
-            </div>
-            <p className="text-2xl font-extrabold text-slate-900 dark:text-white">{card.value}</p>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">{card.label}</p>
-          </div>
-        ))}
-      </div>
-
-      {/* Activity Stats */}
-      <div>
-        <h2 className="text-lg font-bold text-slate-900 dark:text-white mb-3 flex items-center gap-2">
-          <Icon name="trending_up" className="text-accent-green" />
-          Atividade do Portal
-        </h2>
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          {activityCards.map(card => (
-            <div key={card.label} className="bg-white dark:bg-surface-card border border-slate-200 dark:border-surface-border rounded-xl p-4 flex items-center gap-4">
-              <Icon name={card.icon} className={`${card.color} text-3xl`} />
-              <div>
-                <p className="text-xl font-extrabold text-slate-900 dark:text-white">{card.value}</p>
-                <p className="text-xs text-slate-500 dark:text-slate-400">{card.label}</p>
+          {stats?.turmas?.length > 0 && (
+            <div className="col-span-2 lg:col-span-4 bg-surface-card border border-surface-border rounded-3xl p-5">
+              <h2 className="text-white font-bold mb-3">Alunos por turma</h2>
+              <div className="flex flex-wrap gap-2">
+                {stats.turmas.map((t: any) => (
+                  <span key={t.turma} className="px-3 py-1 rounded-full bg-surface-dark border border-surface-border text-slate-300 text-sm font-bold">
+                    {t.turma}: {t.count}
+                  </span>
+                ))}
               </div>
             </div>
-          ))}
-        </div>
-      </div>
-
-      {/* Turmas Breakdown */}
-      {stats.turmas.length > 0 && (
-        <div>
-          <h2 className="text-lg font-bold text-slate-900 dark:text-white mb-3 flex items-center gap-2">
-            <Icon name="class" className="text-brand-500" />
-            Alunos por Turma
-          </h2>
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
-            {stats.turmas.map(t => (
-              <div key={t.turma} className="bg-white dark:bg-surface-card border border-slate-200 dark:border-surface-border rounded-xl p-4 flex items-center justify-between">
-                <span className="text-sm font-semibold text-slate-700 dark:text-slate-300">{t.turma}</span>
-                <span className="text-lg font-extrabold text-brand-500">{t.count}</span>
-              </div>
-            ))}
-          </div>
+          )}
         </div>
       )}
-    </div>
-  );
-}
 
-/* ============== USERS TAB ============== */
-function UsersTab({
-  users, turmas, search, setSearch, roleFilter, setRoleFilter,
-  turmaFilter, setTurmaFilter, loading, actionLoading,
-  onRoleChange, onResetPassword,
-}: {
-  users: UserRow[];
-  turmas: string[];
-  search: string;
-  setSearch: (v: string) => void;
-  roleFilter: string;
-  setRoleFilter: (v: string) => void;
-  turmaFilter: string;
-  setTurmaFilter: (v: string) => void;
-  loading: boolean;
-  actionLoading: number | null;
-  onRoleChange: (id: number, role: string) => void;
-  onResetPassword: (id: number, name: string) => void;
-}) {
-  return (
-    <div className="space-y-4">
-      {/* Filters */}
-      <div className="flex flex-wrap gap-3 items-center">
-        <div className="relative flex-1 min-w-[200px] max-w-md">
-          <Icon name="search" className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-lg" />
-          <input
-            type="text"
-            value={search}
-            onChange={e => setSearch(e.target.value)}
-            placeholder="Buscar por nome ou matrícula..."
-            className="w-full pl-10 pr-4 py-2.5 rounded-lg bg-white dark:bg-surface-card border border-slate-200 dark:border-surface-border text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500/50 focus:border-brand-500"
-          />
+      {(tab === 'pendentes' || tab === 'membros') && (
+        <div className="space-y-4">
+          <div>
+            <label htmlFor="busca" className="sr-only">Buscar por nome</label>
+            <input id="busca" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Buscar por nome…"
+              className="w-full max-w-md h-11 bg-surface-dark border border-surface-border text-slate-50 rounded-xl px-4" />
+          </div>
+          {(tab === 'pendentes' ? pending : members).length === 0 ? (
+            <div className="border border-dashed border-surface-border rounded-3xl p-10 text-center text-slate-400">
+              {tab === 'pendentes' ? 'Nenhum cadastro aguardando. 🎉' : 'Nenhum membro encontrado.'}
+            </div>
+          ) : (tab === 'pendentes' ? pending : members).map((u) => userCard(u, tab === 'pendentes'))}
         </div>
-        <select
-          value={roleFilter}
-          onChange={e => setRoleFilter(e.target.value)}
-          className="px-3 py-2.5 rounded-lg bg-white dark:bg-surface-card border border-slate-200 dark:border-surface-border text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500/50"
-        >
-          <option value="all">Todos os cargos</option>
-          <option value="student">Alunos</option>
-          <option value="veteran">Veteranos</option>
-          <option value="admin">Professores</option>
-        </select>
-        <select
-          value={turmaFilter}
-          onChange={e => setTurmaFilter(e.target.value)}
-          className="px-3 py-2.5 rounded-lg bg-white dark:bg-surface-card border border-slate-200 dark:border-surface-border text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500/50"
-        >
-          <option value="all">Todas as turmas</option>
-          {turmas.map(t => (
-            <option key={t} value={t}>{t}</option>
-          ))}
-        </select>
-        <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">
-          {users.length} resultado{users.length !== 1 ? 's' : ''}
-        </span>
-      </div>
+      )}
 
-      {/* Table */}
-      <div className="bg-white dark:bg-surface-card border border-slate-200 dark:border-surface-border rounded-xl overflow-hidden">
-        {loading ? (
-          <div className="flex items-center justify-center py-16">
-            <div className="animate-spin h-8 w-8 border-4 border-brand-500 border-t-transparent rounded-full"></div>
-          </div>
-        ) : users.length === 0 ? (
-          <div className="text-center py-16 text-slate-500 dark:text-slate-400">
-            <Icon name="search_off" className="text-4xl mb-2 block" />
-            <p>Nenhum usuário encontrado.</p>
-          </div>
-        ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full text-sm">
-              <thead>
-                <tr className="border-b border-slate-200 dark:border-surface-border bg-slate-50 dark:bg-[#1E1F29]">
-                  <th className="text-left px-4 py-3 text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Nome</th>
-                  <th className="text-left px-4 py-3 text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Matrícula</th>
-                  <th className="text-left px-4 py-3 text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Turma</th>
-                  <th className="text-left px-4 py-3 text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Cargo</th>
-                  <th className="text-left px-4 py-3 text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Senha</th>
-                  <th className="text-right px-4 py-3 text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Ações</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-200 dark:divide-surface-border">
-                {users.map(user => (
-                  <tr key={user.id} className="hover:bg-slate-50 dark:hover:bg-surface-border/30 transition-colors">
-                    <td className="px-4 py-3">
-                      <div className="flex items-center gap-3">
-                        <div className="h-8 w-8 rounded-full bg-brand-600 flex items-center justify-center text-white text-xs font-bold shrink-0">
-                          {user.name.charAt(0)}
-                        </div>
-                        <span className="font-medium text-slate-900 dark:text-white truncate max-w-[200px]">{user.name}</span>
-                      </div>
-                    </td>
-                    <td className="px-4 py-3 text-slate-600 dark:text-slate-300 font-mono text-xs">{user.matricula}</td>
-                    <td className="px-4 py-3 text-slate-600 dark:text-slate-300">{user.turma}</td>
-                    <td className="px-4 py-3">
-                      <select
-                        value={user.role}
-                        onChange={e => onRoleChange(user.id, e.target.value)}
-                        disabled={actionLoading === user.id}
-                        className={`text-xs font-bold px-2 py-1 rounded-full border cursor-pointer focus:outline-none focus:ring-2 focus:ring-brand-500/50 bg-transparent ${ROLE_COLORS[user.role as keyof typeof ROLE_COLORS] || ROLE_COLORS.student}`}
-                      >
-                        <option value="student">Aluno</option>
-                        <option value="veteran">Veterano</option>
-                        <option value="admin">Professor</option>
-                      </select>
-                    </td>
-                    <td className="px-4 py-3">
-                      {user.mustChangePassword ? (
-                        <span className="text-xs text-amber-500 font-medium flex items-center gap-1">
-                          <Icon name="warning" className="text-sm" /> Pendente
-                        </span>
-                      ) : (
-                        <span className="text-xs text-accent-green font-medium flex items-center gap-1">
-                          <Icon name="check_circle" className="text-sm" /> Alterada
-                        </span>
-                      )}
-                    </td>
-                    <td className="px-4 py-3 text-right">
-                      <button
-                        onClick={() => onResetPassword(user.id, user.name)}
-                        disabled={actionLoading === user.id}
-                        className="text-xs text-slate-500 dark:text-slate-400 hover:text-accent-red transition-colors disabled:opacity-50 flex items-center gap-1 ml-auto"
-                        title="Resetar senha"
-                      >
-                        <Icon name="lock_reset" className="text-base" />
-                        Resetar
-                      </button>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )}
-      </div>
+      {tab === 'denuncias' && (
+        <div className="space-y-4">
+          {reports.length === 0 ? (
+            <div className="border border-dashed border-surface-border rounded-3xl p-10 text-center text-slate-400">Nenhuma denúncia.</div>
+          ) : reports.map((r) => (
+            <div key={r.id} className="bg-surface-card border border-surface-border rounded-3xl p-5 flex flex-wrap gap-4 items-start justify-between">
+              <div>
+                <div className="text-white font-bold">
+                  {r.target_type === 'post' ? 'Post da Rede Dev' : r.target_type === 'comment' ? 'Comentário' : r.target_type === 'topic' ? 'Tópico do fórum' : 'Resposta do fórum'}
+                  <span className={`ml-2 text-[10px] font-bold uppercase ${r.status === 'aberta' ? 'text-red-400' : 'text-emerald-400'}`}>{r.status}</span>
+                </div>
+                <p className="text-slate-400 text-sm mt-1">{r.reason}</p>
+                <p className="text-slate-500 text-xs mt-1">Denunciado por {r.reporter_name} • {new Date(r.created_at).toLocaleString('pt-BR')}</p>
+              </div>
+              {r.status === 'aberta' && (
+                <button disabled={busy === r.id}
+                  className="min-h-[44px] px-4 rounded-xl bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 font-bold text-sm"
+                  onClick={() => act(r.id, () => resolveReport(r.id), 'Denúncia resolvida.')}>
+                  Marcar resolvida
+                </button>
+              )}
+            </div>
+          ))}
+          <p className="text-slate-500 text-sm">Para apagar o conteúdo denunciado, abra o post/tópico e use a moderação na própria página.</p>
+        </div>
+      )}
     </div>
   );
 }

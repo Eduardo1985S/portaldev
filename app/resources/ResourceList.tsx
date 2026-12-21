@@ -3,7 +3,7 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import Link from 'next/link';
 import { Icon } from '../../components/Icon';
-import { MOCK_RESOURCES, RESOURCE_CATEGORIES } from '../../constants';
+import { RESOURCE_CATEGORIES } from '../../constants';
 import { getDbResources } from '@/app/actions/resourceActions';
 
 interface ResourceListProps {
@@ -20,10 +20,10 @@ export default function ResourceList({ userRole }: ResourceListProps) {
     getDbResources().then(setDbResources);
   }, []);
 
-  const isAdmin = userRole === 'admin';
+  const isAdmin = userRole === 'professor';
 
   const allResources = useMemo(() => {
-    return [...dbResources, ...MOCK_RESOURCES];
+    return dbResources;
   }, [dbResources]);
 
   const filteredResources = useMemo(() => {

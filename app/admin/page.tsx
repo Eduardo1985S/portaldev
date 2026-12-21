@@ -5,7 +5,7 @@ import AdminPanel from './AdminPanel';
 export default async function AdminPage() {
   const session = await getSession();
 
-  if (!session?.user || session.user.role !== 'admin') {
+  if (!session?.user || session.user.role !== 'professor') {
     redirect('/');
   }
 

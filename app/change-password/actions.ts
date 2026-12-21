@@ -1,21 +1,12 @@
 "use server";
-
-import { changePassword, getSession } from '@/lib/auth';
 import { redirect } from 'next/navigation';
+import { createClient } from '@/lib/supabase/server';
 
 export async function updatePasswordAction(newPassword: string) {
-  const session = await getSession();
-  
-  if (!session || !session.user) {
-    return { error: 'Sessão expirada. Faça login novamente.' };
-  }
-
-  try {
-    await changePassword(session.user.matricula, newPassword);
-  } catch (err) {
-    return { error: 'Ocorreu um erro ao atualizar a senha.' };
-  }
-
-  // Redireciona para home (dashboard) após sucesso
-  redirect('/');
+  if (newPassword.length < 8) return { error: 'A senha precisa ter pelo menos 8 caracteres.' };
+  const supabase = await createClient();
+  if (!supabase) return { error: 'Portal ainda não configurado.' };
+  const { error } = await supabase.auth.updateUser({ password: newPassword });
+  if (error) return { error: 'Não foi possível trocar a senha. Entre de novo e tente outra vez.' };
+  redirect('/profile');
 }

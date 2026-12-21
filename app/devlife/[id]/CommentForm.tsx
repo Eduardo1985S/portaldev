@@ -6,7 +6,7 @@ import { createDevlifeComment } from '@/app/actions/devlifeActions';
 
 const { TextArea } = Input;
 
-export default function CommentForm({ postId }: { postId: number }) {
+export default function CommentForm({ postId }: { postId: string }) {
   const [loading, setLoading] = useState(false);
   const [content, setContent] = useState('');
 

@@ -5,7 +5,7 @@ import { Icon } from '@/components/Icon';
 import { toggleDevlifeLike } from '@/app/actions/devlifeActions';
 import { message } from 'antd';
 
-export default function ToggleLikeButton({ postId, isLiked, likesCount }: { postId: number, isLiked: boolean, likesCount: number }) {
+export default function ToggleLikeButton({ postId, isLiked, likesCount }: { postId: string, isLiked: boolean, likesCount: number }) {
   const [isPending, startTransition] = useTransition();
 
   const handleToggle = () => {

@@ -1,56 +1,68 @@
-import db from './db';
-import bcrypt from 'bcryptjs';
-import { encrypt, decrypt, getSession } from './session';
-import { cookies } from 'next/headers';
+import { redirect } from 'next/navigation';
+import { createClient } from '@/lib/supabase/server';
+import { isSupabaseConfigured } from '@/lib/supabase/config';
+import { normalizeRole, type UserRole, type UserStatus } from '@/lib/roles';
 
-export async function login(matricula: string, pass: string) {
-  const user = db.prepare('SELECT * FROM users WHERE matricula = ?').get(matricula) as any;
+export interface Profile {
+  id: string;
+  nome: string;
+  email: string;
+  role: UserRole;
+  status: UserStatus;
+  turma: string | null;
+  semestre_atual: number | null;
+  ano_formatura: number | null;
+  github: string | null;
+  linkedin: string | null;
+  bio: string | null;
+  avatar_url: string | null;
+  created_at?: string;
+}
+
+/** Usuário logado + perfil. null se sem sessão ou sem Supabase configurado. */
+export async function getCurrentProfile(): Promise<Profile | null> {
+  if (!isSupabaseConfigured) return null;
+  const supabase = await createClient();
+  if (!supabase) return null;
+  const { data: { user } } = await supabase.auth.getUser();
   if (!user) return null;
-  
-  const passwordsMatch = bcrypt.compareSync(pass, user.password);
-  if (!passwordsMatch) return null;
+  const { data } = await supabase.from('profiles').select('*').eq('id', user.id).single();
+  if (!data) return null;
+  return { ...data, role: normalizeRole(data.role), email: data.email || user.email || '' } as Profile;
+}
 
-  // Create the session payload
-  const sessionUser = {
-    id: user.id,
-    matricula: user.matricula,
-    name: user.name,
-    turma: user.turma,
-    role: user.role,
-    mustChangePassword: user.mustChangePassword === 1,
-    github: user.github || '',
-    avatar: user.github ? `https://github.com/${user.github}.png` : '',
+/** Compat com o código antigo: { user: { id, name, role, turma, avatar, ... } } */
+export async function getSession() {
+  const profile = await getCurrentProfile();
+  if (!profile) return null;
+  return {
+    user: {
+      id: profile.id,
+      name: profile.nome,
+      email: profile.email,
+      role: profile.role,
+      status: profile.status,
+      turma: profile.turma || '',
+      semestre_atual: profile.semestre_atual,
+      ano_formatura: profile.ano_formatura,
+      github: profile.github || '',
+      avatar: profile.avatar_url || (profile.github ? `https://github.com/${profile.github}.png` : ''),
+      mustChangePassword: false,
+    },
   };
-
-  const expires = new Date(Date.now() + 24 * 60 * 60 * 1000); // 1 day
-  const session = await encrypt({ user: sessionUser, expires });
-
-  // Save the session in a cookie
-  const cookieStore = await cookies();
-  cookieStore.set('session', session, { expires, httpOnly: true, path: '/' });
-  
-  return sessionUser;
 }
 
-export async function logout() {
-  const cookieStore = await cookies();
-  cookieStore.set('session', '', { expires: new Date(0), path: '/' });
+/** Exige conta aprovada; pendente vai para /aguardando, sem login para /login. */
+export async function requireApproved(): Promise<Profile> {
+  if (!isSupabaseConfigured) redirect('/configuracao');
+  const profile = await getCurrentProfile();
+  if (!profile) redirect('/login');
+  if (profile.status !== 'aprovado') redirect('/aguardando');
+  return profile;
 }
 
-export { getSession }; // just export proxy so existing code keeps working
-
-export async function changePassword(matricula: string, newPasswordStr: string) {
-  const hash = bcrypt.hashSync(newPasswordStr, 10);
-  db.prepare('UPDATE users SET password = ?, mustChangePassword = 0 WHERE matricula = ?').run(hash, matricula);
-  
-  // Re-fetch and update session
-  const cookieStore = await cookies();
-  const sessionValue = cookieStore.get('session')?.value;
-  if (sessionValue) {
-      const payload = await decrypt(sessionValue);
-      payload.user.mustChangePassword = false;
-      
-      const session = await encrypt({ user: payload.user, expires: payload.expires });
-      cookieStore.set('session', session, { expires: new Date(payload.expires as string), httpOnly: true, path: '/' });
-  }
+export async function requireProfessor(): Promise<Profile> {
+  const profile = await requireApproved();
+  if (profile.role !== 'professor') redirect('/');
+  return profile;
 }

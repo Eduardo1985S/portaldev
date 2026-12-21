@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { Button, Input, Select } from 'antd';
 import { createTopic } from '@/app/actions/forumActions';
+import { CURRICULUM_DATA } from '../../../constants';
 
 const { TextArea } = Input;
 
@@ -45,6 +46,16 @@ export default function CreateTopicForm() {
         </div>
       </div>
       
+      <div>
+        <label htmlFor="subject_id" className="block text-sm font-bold text-slate-300 mb-2 uppercase tracking-wide">Disciplina (opcional)</label>
+        <select id="subject_id" name="subject_id" className="w-full h-11 bg-surface-dark border border-surface-border text-slate-50 rounded-lg px-3 outline-none">
+          <option value="">Geral / outra</option>
+          {CURRICULUM_DATA.flatMap((m) => m.subjects).map((sub) => (
+            <option key={sub.id} value={sub.id}>{sub.name}</option>
+          ))}
+        </select>
+      </div>
+
       <div>
         <label className="block text-sm font-bold text-slate-300 mb-2 uppercase tracking-wide">Tags / Tecnologias (Opcional)</label>
         <Input 

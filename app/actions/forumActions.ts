@@ -1,171 +1,145 @@
 "use server";
-
-import db from '@/lib/db';
-import { getSession } from '@/lib/session';
 import { redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
-import { isModerator } from '@/lib/roles';
+import { createClient } from '@/lib/supabase/server';
+import { requireApproved } from '@/lib/auth';
+import { attachAuthors } from '@/lib/authors';
+
+const TOPIC_SELECT = '*, replies_count:forum_replies(count)';
+
+function mapTopic(t: any) {
+  if (!t) return null;
+  return {
+    ...t,
+    author_name: t.author?.nome || 'Membro',
+    author_role: t.author?.role || 'aluno',
+    author_turma: t.author?.turma || '',
+    replies: t.replies_count?.[0]?.count ?? 0,
+    is_resolved: Boolean(t.is_resolved),
+  };
+}
 
 export async function createTopic(data: FormData) {
-  const session = await getSession();
-  if (!session?.user) throw new Error("Não autorizado");
-
-  const title = data.get('title') as string;
-  const content = data.get('content') as string;
-  const category = data.get('category') as string || 'Geral';
-  const tags = data.get('tags') as string || '';
-
-  if (!title || !content) {
-    throw new Error("Título e conteúdo são obrigatórios.");
-  }
-
-  db.prepare(`
-    INSERT INTO topics (title, content, category, author_id, tags)
-    VALUES (?, ?, ?, ?, ?)
-  `).run(title, content, category, session.user.id, tags);
-
-  revalidatePath('/');
-  revalidatePath('/forum');
-  redirect('/forum');
+  const profile = await requireApproved();
+  const supabase = await createClient();
+  const title = String(data.get('title') || '').trim();
+  const content = String(data.get('content') || '').trim();
+  const category = String(data.get('category') || 'Geral').trim();
+  const tags = String(data.get('tags') || '').trim();
+  const subjectId = String(data.get('subject_id') || '').trim() || null;
+  if (!title || !content) throw new Error('Título e conteúdo são obrigatórios.');
+  const { data: topic, error } = await supabase!.from('forum_topics')
+    .insert({ author_id: profile.id, title, content, category, tags, subject_id: subjectId })
+    .select('id').single();
+  if (error) throw new Error('Não foi possível criar o tópico.');
+  revalidatePath('/'); revalidatePath('/forum');
+  redirect(`/forum/${topic.id}`);
 }
 
 export async function getTopics() {
-  return db.prepare(`
-    SELECT t.*, u.name as author_name, u.matricula as author_matricula
-    FROM topics t
-    JOIN users u ON t.author_id = u.id
-    ORDER BY t.created_at DESC
-  `).all();
+  await requireApproved();
+  const supabase = await createClient();
+  const { data } = await supabase!.from('forum_topics').select(TOPIC_SELECT)
+    .order('pinned', { ascending: false }).order('created_at', { ascending: false }).limit(100);
+  return (await attachAuthors(supabase, data || [])).map(mapTopic);
 }
 
 export async function getLatestTopics(limit = 3) {
-  return db.prepare(`
-    SELECT t.*, u.name as author_name, u.matricula as author_matricula
-    FROM topics t
-    JOIN users u ON t.author_id = u.id
-    ORDER BY t.created_at DESC
-    LIMIT ?
-  `).all(limit);
+  const topics = await getTopics();
+  return topics.slice(0, limit);
 }
 
-export async function getTopicById(id: number) {
-  return db.prepare(`
-    SELECT t.*, u.name as author_name, u.matricula as author_matricula
-    FROM topics t
-    JOIN users u ON t.author_id = u.id
-    WHERE t.id = ?
-  `).get(id);
+export async function getTopicById(id: string) {
+  await requireApproved();
+  const supabase = await createClient();
+  const { data } = await supabase!.from('forum_topics').select(TOPIC_SELECT).eq('id', id).single();
+  if (data) await supabase!.rpc('increment_topic_views', { topic_id: id });
+  return data ? mapTopic((await attachAuthors(supabase, [data]))[0]) : null;
 }
 
-export async function getRepliesByTopicId(topicId: number) {
-  return db.prepare(`
-    SELECT r.*, u.name as author_name
-    FROM replies r
-    JOIN users u ON r.author_id = u.id
-    WHERE r.topic_id = ?
-    ORDER BY r.created_at ASC
-  `).all(topicId);
+export async function getRepliesByTopicId(topicId: string) {
+  await requireApproved();
+  const supabase = await createClient();
+  const { data } = await supabase!.from('forum_replies').select('*')
+    .eq('topic_id', topicId).order('is_solution', { ascending: false }).order('created_at');
+  return (await attachAuthors(supabase, data || [])).map((r: any) => ({
+    ...r, author_name: r.author?.nome || 'Membro', author_role: r.author?.role || 'aluno',
+    author_turma: r.author?.turma || '', is_solution: Boolean(r.is_solution),
+  }));
 }
 
-export async function createReply(topicId: number, content: string) {
-  const session = await getSession();
-  if (!session?.user) throw new Error("Apenas usuários logados podem responder.");
-
-  const topic = db.prepare('SELECT author_id FROM topics WHERE id = ?').get(topicId) as any;
-  if (!topic) throw new Error("Tópico não encontrado.");
-
-  if (topic.author_id === session.user.id) {
-    throw new Error("Você não pode responder ao seu próprio tópico.");
-  }
-
-  if (!content || content.trim().length === 0) {
-    throw new Error("A resposta não pode estar vazia.");
-  }
-
-  const insert = db.transaction(() => {
-    db.prepare(`
-      INSERT INTO replies (topic_id, author_id, content) 
-      VALUES (?, ?, ?)
-    `).run(topicId, session.user.id, content);
-
-    db.prepare(`
-      UPDATE topics SET replies = replies + 1 WHERE id = ?
-    `).run(topicId);
-  });
-
-  insert();
-
-  revalidatePath(`/forum/${topicId}`);
-  revalidatePath('/forum');
-  revalidatePath('/');
+export async function createReply(topicId: string, content: string) {
+  const profile = await requireApproved();
+  if (!content.trim()) throw new Error('Escreva sua resposta.');
+  const supabase = await createClient();
+  const { error } = await supabase!.from('forum_replies')
+    .insert({ topic_id: topicId, author_id: profile.id, content: content.trim() });
+  if (error) throw new Error('Não foi possível responder.');
+  revalidatePath(`/forum/${topicId}`); revalidatePath('/forum'); revalidatePath('/');
 }
 
-export async function resolveTopic(topicId: number) {
-  const session = await getSession();
-  if (!session?.user) throw new Error("Não autorizado.");
-
-  const topic = db.prepare('SELECT author_id FROM topics WHERE id = ?').get(topicId) as any;
-  if (!topic) throw new Error("Tópico não encontrado.");
-
-  if (topic.author_id !== session.user.id && !isModerator(session.user.role)) {
-    throw new Error("Apenas o autor, veteranos ou professores podem marcar como resolvido.");
-  }
-
-  db.prepare('UPDATE topics SET is_resolved = 1 WHERE id = ?').run(topicId);
-
-  revalidatePath(`/forum/${topicId}`);
-  revalidatePath('/forum');
-  revalidatePath('/');
+export async function markSolution(replyId: string, topicId: string) {
+  await requireApproved();
+  const supabase = await createClient();
+  const { error } = await supabase!.rpc('mark_solution', { reply_id: replyId });
+  if (error) throw new Error('Só quem abriu a dúvida ou o professor pode marcar a solução.');
+  revalidatePath(`/forum/${topicId}`); revalidatePath('/forum');
 }
 
-export async function editTopic(topicId: number, data: FormData) {
-  const session = await getSession();
-  if (!session?.user) throw new Error("Não autorizado.");
-
-  const topic = db.prepare('SELECT author_id FROM topics WHERE id = ?').get(topicId) as any;
-  if (!topic) throw new Error("Tópico não encontrado.");
-
-  if (topic.author_id !== session.user.id && !isModerator(session.user.role)) {
-    throw new Error("Apenas o autor, veteranos ou professores podem editar este tópico.");
+export async function resolveTopic(topicId: string) {
+  const profile = await requireApproved();
+  const supabase = await createClient();
+  const { data: topic } = await supabase!.from('forum_topics').select('author_id').eq('id', topicId).single();
+  if (!topic || (topic.author_id !== profile.id && profile.role !== 'professor')) {
+    throw new Error('Só quem abriu a dúvida ou o professor pode resolver.');
   }
+  await supabase!.from('forum_topics').update({ is_resolved: true }).eq('id', topicId);
+  revalidatePath(`/forum/${topicId}`); revalidatePath('/forum'); revalidatePath('/');
+}
 
-  const title = data.get('title') as string;
-  const content = data.get('content') as string;
-  const category = data.get('category') as string || 'Geral';
-  const tags = data.get('tags') as string || '';
-
-  if (!title || !content) {
-    throw new Error("Título e conteúdo são obrigatórios.");
-  }
-
-  db.prepare(`
-    UPDATE topics 
-    SET title = ?, content = ?, category = ?, tags = ?
-    WHERE id = ?
-  `).run(title, content, category, tags, topicId);
-
-  revalidatePath(`/forum/${topicId}`);
-  revalidatePath('/forum');
-  revalidatePath('/');
+export async function editTopic(topicId: string, data: FormData) {
+  await requireApproved();
+  const supabase = await createClient();
+  const { error } = await supabase!.from('forum_topics').update({
+    title: String(data.get('title') || '').trim(),
+    content: String(data.get('content') || '').trim(),
+    category: String(data.get('category') || 'Geral').trim(),
+    tags: String(data.get('tags') || '').trim(),
+  }).eq('id', topicId);
+  if (error) throw new Error('Não foi possível editar. Só o autor ou o professor edita.');
+  revalidatePath(`/forum/${topicId}`); revalidatePath('/forum');
   redirect(`/forum/${topicId}`);
 }
 
-export async function editReply(replyId: number, topicId: number, content: string) {
-  const session = await getSession();
-  if (!session?.user) throw new Error("Não autorizado.");
-
-  const reply = db.prepare('SELECT author_id FROM replies WHERE id = ?').get(replyId) as any;
-  if (!reply) throw new Error("Resposta não encontrada.");
-
-  if (reply.author_id !== session.user.id && !isModerator(session.user.role)) {
-    throw new Error("Apenas o autor, veteranos ou professores podem editar esta resposta.");
-  }
-
-  if (!content || content.trim().length === 0) {
-    throw new Error("A resposta não pode estar vazia.");
-  }
-
-  db.prepare('UPDATE replies SET content = ? WHERE id = ?').run(content, replyId);
-
+export async function editReply(replyId: string, topicId: string, content: string) {
+  await requireApproved();
+  const supabase = await createClient();
+  const { error } = await supabase!.from('forum_replies').update({ content: content.trim() }).eq('id', replyId);
+  if (error) throw new Error('Não foi possível editar a resposta.');
   revalidatePath(`/forum/${topicId}`);
+}
+
+export async function deleteTopic(topicId: string) {
+  await requireApproved();
+  const supabase = await createClient();
+  const { error } = await supabase!.from('forum_topics').delete().eq('id', topicId);
+  if (error) throw new Error('Não foi possível apagar o tópico.');
+  revalidatePath('/forum'); revalidatePath('/');
+  redirect('/forum');
+}
+
+export async function deleteReply(replyId: string, topicId: string) {
+  await requireApproved();
+  const supabase = await createClient();
+  const { error } = await supabase!.from('forum_replies').delete().eq('id', replyId);
+  if (error) throw new Error('Não foi possível apagar a resposta.');
+  revalidatePath(`/forum/${topicId}`);
+}
+
+export async function togglePinTopic(topicId: string, pinned: boolean) {
+  const profile = await requireApproved();
+  if (profile.role !== 'professor') throw new Error('Só o professor fixa tópicos.');
+  const supabase = await createClient();
+  await supabase!.from('forum_topics').update({ pinned }).eq('id', topicId);
+  revalidatePath('/forum'); revalidatePath(`/forum/${topicId}`);
 }

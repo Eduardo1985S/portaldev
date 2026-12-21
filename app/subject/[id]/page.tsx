@@ -1,12 +1,15 @@
 "use client";
 
-import React, { use } from 'react';
+import React, { use, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { Icon } from '../../../components/Icon';
-import { CURRICULUM_DATA, MOCK_RESOURCES, WEEKS_PER_TERM } from '../../../constants';
+import { CURRICULUM_DATA, WEEKS_PER_TERM } from '../../../constants';
+import { getDbResources } from '@/app/actions/resourceActions';
 
 export default function SubjectDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
+  const [materials, setMaterials] = useState<any[]>([]);
+  useEffect(() => { getDbResources().then((all) => setMaterials(all.filter((m: any) => m.category === id))).catch(() => {}); }, [id]);
   
   // Busca a matéria em todos os módulos
   let subject: any = null;
@@ -66,17 +69,21 @@ export default function SubjectDetailPage({ params }: { params: Promise<{ id: st
               <Icon name="auto_awesome" className="text-brand-500" />
               Recursos de Apoio
             </h3>
+            {materials.length === 0 ? (
+              <div className="bg-surface-card border border-dashed border-surface-border rounded-2xl p-8 text-center text-slate-400">
+                Nenhum material publicado nesta disciplina ainda. Peça ao professor em sala — quando ele cadastrar, aparece aqui.
+              </div>
+            ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-               {MOCK_RESOURCES.map(res => (
-                 <Link href={`/resource/${res.id}`} key={res.id} className="bg-surface-card border border-surface-border rounded-2xl overflow-hidden group hover:border-brand-500/40 transition-all">
-                    <img src={res.thumbnail} className="h-40 w-full object-cover group-hover:scale-105 transition-transform" alt="" />
-                    <div className="p-4">
+               {materials.map(res => (
+                 <Link href={`/resource/${res.id}`} key={res.id} className="bg-surface-card border border-surface-border rounded-2xl overflow-hidden group hover:border-brand-500/40 transition-all p-5">
                       <h4 className="text-white font-bold group-hover:text-brand-400 transition-colors">{res.title}</h4>
-                      <span className="text-[10px] text-slate-500 font-bold uppercase mt-1 block">{res.type}</span>
-                    </div>
+                      <p className="text-slate-400 text-sm mt-1 line-clamp-2">{res.description}</p>
+                      <span className="text-[10px] text-slate-500 font-bold uppercase mt-2 block">{res.type}{res.duration ? ` • ${res.duration}` : ''}</span>
                  </Link>
                ))}
             </div>
+            )}
           </section>
         </div>
 
@@ -123,10 +130,10 @@ export default function SubjectDetailPage({ params }: { params: Promise<{ id: st
                </div>
             </div>
 
-            <button className="w-full py-4 bg-brand-600 hover:bg-brand-500 text-white font-bold rounded-2xl transition-all shadow-lg shadow-brand-600/20 flex items-center justify-center gap-2">
-              <Icon name="rocket_launch" />
-              Iniciar Módulo
-            </button>
+            <Link href="/forum" className="w-full py-4 bg-brand-600 hover:bg-brand-500 text-white font-bold rounded-2xl transition-all shadow-lg shadow-brand-600/20 flex items-center justify-center gap-2 min-h-[44px]">
+              <Icon name="forum" />
+              Tirar dúvida no fórum
+            </Link>
 
             <div className="p-4 bg-brand-500/5 border border-brand-500/10 rounded-2xl text-center">
                <p className="text-xs text-slate-400 leading-relaxed italic">

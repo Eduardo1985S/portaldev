@@ -2,21 +2,20 @@ import React from 'react';
 import Link from 'next/link';
 import { notFound, redirect } from 'next/navigation';
 import { getTopicById } from '@/app/actions/forumActions';
-import { getSession } from '@/lib/session';
+import { getSession } from '@/lib/auth';
 import { Icon } from '@/components/Icon';
 import EditTopicForm from './EditTopicForm';
 
 export default async function EditTopicPage({ params }: { params: Promise<{ id: string }> }) {
   const resolvedParams = await params;
-  const topicId = parseInt(resolvedParams.id, 10);
+  const topicId = resolvedParams.id;
   
-  if (isNaN(topicId)) notFound();
 
   const topic = await getTopicById(topicId) as any;
   if (!topic) notFound();
 
   const session = await getSession();
-  const isAdmin = session?.user?.role === 'admin';
+  const isAdmin = session?.user?.role === 'professor';
   const isAuthor = session?.user?.id === topic.author_id;
 
   if (!isAdmin && !isAuthor) {

@@ -1,122 +1,93 @@
-'use server';
+"use server";
+import { revalidatePath } from 'next/cache';
+import { createClient } from '@/lib/supabase/server';
+import { requireProfessor } from '@/lib/auth';
+import { attachAuthors } from '@/lib/authors';
+import type { UserRole, UserStatus } from '@/lib/roles';
 
-import { getSession } from '@/lib/auth';
-import db from '@/lib/db';
-
-function assertAdmin() {
-  // This is called inside server actions that already have the session
-  // We'll verify in each action
+async function count(supabase: any, table: string, filter?: (q: any) => any) {
+  let q = supabase.from(table).select('id', { count: 'exact', head: true });
+  if (filter) q = filter(q);
+  const { count: c } = await q;
+  return c || 0;
 }
 
 export async function getAdminStats() {
-  const session = await getSession();
-  if (!session?.user || session.user.role !== 'admin') {
-    throw new Error('Acesso negado');
-  }
-
-  const totalUsers = (db.prepare('SELECT COUNT(*) as count FROM users').get() as any).count;
-  const totalStudents = (db.prepare("SELECT COUNT(*) as count FROM users WHERE role = 'student'").get() as any).count;
-  const totalAdmins = (db.prepare("SELECT COUNT(*) as count FROM users WHERE role = 'admin'").get() as any).count;
-  const totalVeterans = (db.prepare("SELECT COUNT(*) as count FROM users WHERE role = 'veteran'").get() as any).count;
-  const pendingPasswords = (db.prepare('SELECT COUNT(*) as count FROM users WHERE mustChangePassword = 1').get() as any).count;
-
-  const totalTopics = (db.prepare('SELECT COUNT(*) as count FROM topics').get() as any).count;
-  const totalReplies = (db.prepare('SELECT COUNT(*) as count FROM replies').get() as any).count;
-  const totalPosts = (db.prepare('SELECT COUNT(*) as count FROM devlife_posts').get() as any).count;
-  const totalComments = (db.prepare('SELECT COUNT(*) as count FROM devlife_comments').get() as any).count;
-
-  // Turmas breakdown
-  const turmas = db.prepare("SELECT turma, COUNT(*) as count FROM users WHERE role = 'student' GROUP BY turma ORDER BY turma").all() as any[];
-
+  await requireProfessor();
+  const supabase = await createClient();
+  const [totalUsers, totalStudents, totalAlumni, totalProfessors, pending, totalTopics, totalReplies, totalPosts, totalComments, openReports, totalMaterials] =
+    await Promise.all([
+      count(supabase, 'profiles'),
+      count(supabase, 'profiles', (q) => q.eq('role', 'aluno').eq('status', 'aprovado')),
+      count(supabase, 'profiles', (q) => q.eq('role', 'ex_aluno').eq('status', 'aprovado')),
+      count(supabase, 'profiles', (q) => q.eq('role', 'professor')),
+      count(supabase, 'profiles', (q) => q.eq('status', 'pendente')),
+      count(supabase, 'forum_topics'), count(supabase, 'forum_replies'),
+      count(supabase, 'devlife_posts'), count(supabase, 'devlife_comments'),
+      count(supabase, 'reports', (q) => q.eq('status', 'aberta')),
+      count(supabase, 'materials'),
+    ]);
+  const { data: turmasRaw } = await supabase!.from('profiles')
+    .select('turma').eq('role', 'aluno').eq('status', 'aprovado').not('turma', 'is', null);
+  const turmaMap = new Map<string, number>();
+  (turmasRaw || []).forEach((r: any) => turmaMap.set(r.turma, (turmaMap.get(r.turma) || 0) + 1));
   return {
-    totalUsers,
-    totalStudents,
-    totalAdmins,
-    totalVeterans,
-    pendingPasswords,
-    totalTopics,
-    totalReplies,
-    totalPosts,
-    totalComments,
-    turmas,
+    totalUsers, totalStudents, totalAlumni, totalProfessors, pending,
+    pendingPasswords: pending, totalTopics, totalReplies, totalPosts, totalComments,
+    openReports, totalMaterials,
+    turmas: [...turmaMap.entries()].map(([turma, c]) => ({ turma, count: c })).sort((a, b) => a.turma.localeCompare(b.turma)),
   };
 }
 
 export async function getUsers(search?: string, roleFilter?: string, turmaFilter?: string) {
-  const session = await getSession();
-  if (!session?.user || session.user.role !== 'admin') {
-    throw new Error('Acesso negado');
-  }
-
-  let query = 'SELECT id, matricula, name, turma, role, mustChangePassword FROM users WHERE 1=1';
-  const params: any[] = [];
-
-  if (search && search.trim()) {
-    query += ' AND (name LIKE ? OR matricula LIKE ?)';
-    const term = `%${search.trim()}%`;
-    params.push(term, term);
-  }
-
-  if (roleFilter && roleFilter !== 'all') {
-    query += ' AND role = ?';
-    params.push(roleFilter);
-  }
-
-  if (turmaFilter && turmaFilter !== 'all') {
-    query += ' AND turma = ?';
-    params.push(turmaFilter);
-  }
-
-  query += ' ORDER BY name ASC';
-
-  return db.prepare(query).all(...params) as {
-    id: number;
-    matricula: string;
-    name: string;
-    turma: string;
-    role: string;
-    mustChangePassword: number;
-  }[];
+  await requireProfessor();
+  const supabase = await createClient();
+  let q = supabase!.from('profiles').select('*').order('status').order('nome').limit(300);
+  if (roleFilter && roleFilter !== 'all') q = q.eq('role', roleFilter);
+  if (turmaFilter && turmaFilter !== 'all') q = q.eq('turma', turmaFilter);
+  if (search?.trim()) q = q.ilike('nome', `%${search.trim()}%`);
+  const { data } = await q;
+  return (data || []).map((u: any) => ({ ...u, name: u.nome }));
 }
 
-export async function updateUserRole(userId: number, newRole: string) {
-  const session = await getSession();
-  if (!session?.user || session.user.role !== 'admin') {
-    throw new Error('Acesso negado');
-  }
-
-  if (!['student', 'veteran', 'admin'].includes(newRole)) {
-    throw new Error('Role inválida');
-  }
-
-  // Prevent admin from changing their own role
-  if (session.user.id === userId) {
-    throw new Error('Você não pode alterar seu próprio cargo');
-  }
-
-  db.prepare('UPDATE users SET role = ? WHERE id = ?').run(newRole, userId);
+export async function updateUserAccess(userId: string, patch: {
+  role?: UserRole; status?: UserStatus; turma?: string | null;
+  semestre_atual?: number | null; ano_formatura?: number | null;
+}) {
+  await requireProfessor();
+  const supabase = await createClient();
+  const { error } = await supabase!.from('profiles').update(patch).eq('id', userId);
+  if (error) throw new Error('Não foi possível atualizar o acesso.');
+  revalidatePath('/admin');
   return { success: true };
 }
 
-export async function resetUserPassword(userId: number) {
-  const session = await getSession();
-  if (!session?.user || session.user.role !== 'admin') {
-    throw new Error('Acesso negado');
-  }
+export async function updateUserRole(userId: string, newRole: string) {
+  return updateUserAccess(userId, { role: newRole as UserRole });
+}
 
-  const bcrypt = require('bcryptjs');
-  const defaultPassword = await bcrypt.hash('Senai@2026', 10);
+export async function getReports() {
+  await requireProfessor();
+  const supabase = await createClient();
+  const { data } = await supabase!.from('reports').select('*')
+    .order('status').order('created_at', { ascending: false }).limit(100);
+  const rows = await attachAuthors(supabase, data || [], 'reporter_id');
+  return rows.map((r: any) => ({ ...r, reporter_name: r.author?.nome || 'Membro' }));
+}
 
-  db.prepare('UPDATE users SET password = ?, mustChangePassword = 1 WHERE id = ?').run(defaultPassword, userId);
+export async function resolveReport(reportId: string) {
+  const profile = await requireProfessor();
+  const supabase = await createClient();
+  const { error } = await supabase!.from('reports')
+    .update({ status: 'resolvida', resolved_by: profile.id }).eq('id', reportId);
+  if (error) throw new Error('Não foi possível resolver a denúncia.');
+  revalidatePath('/admin');
   return { success: true };
 }
 
 export async function getTurmasList() {
-  const session = await getSession();
-  if (!session?.user || session.user.role !== 'admin') {
-    throw new Error('Acesso negado');
-  }
-
-  const turmas = db.prepare('SELECT DISTINCT turma FROM users ORDER BY turma').all() as { turma: string }[];
-  return turmas.map(t => t.turma);
+  await requireProfessor();
+  const supabase = await createClient();
+  const { data } = await supabase!.from('profiles').select('turma').not('turma', 'is', null);
+  return [...new Set((data || []).map((r: any) => r.turma))].sort();
 }

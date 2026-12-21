@@ -6,7 +6,7 @@ import { createReply } from '@/app/actions/forumActions';
 
 const { TextArea } = Input;
 
-export default function ReplyForm({ topicId }: { topicId: number }) {
+export default function ReplyForm({ topicId }: { topicId: string }) {
   const [loading, setLoading] = useState(false);
   const [content, setContent] = useState('');
 

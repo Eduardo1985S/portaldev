@@ -55,8 +55,12 @@ export const Navbar: React.FC<NavbarProps> = ({ user }) => {
               <span className={`absolute -bottom-1 left-0 h-0.5 bg-accent-blue transition-all ${isActive('/forum') ? 'w-full' : 'w-0 group-hover:w-full'}`}></span>
             </Link>
             <Link href="/curriculum" className={`text-sm font-semibold transition-colors relative group ${isActive('/curriculum') ? 'text-slate-900 dark:text-white' : 'text-slate-500 hover:text-accent-blue'}`}>
-              Grade
+              Plano de curso
               <span className={`absolute -bottom-1 left-0 h-0.5 bg-accent-blue transition-all ${isActive('/curriculum') ? 'w-full' : 'w-0 group-hover:w-full'}`}></span>
+            </Link>
+            <Link href="/cronograma" className={`text-sm font-semibold transition-colors relative group ${isActive('/cronograma') ? 'text-slate-900 dark:text-white' : 'text-slate-500 hover:text-accent-blue'}`}>
+              Cronograma
+              <span className={`absolute -bottom-1 left-0 h-0.5 bg-accent-blue transition-all ${isActive('/cronograma') ? 'w-full' : 'w-0 group-hover:w-full'}`}></span>
             </Link>
           </nav>
 
@@ -68,11 +72,12 @@ export const Navbar: React.FC<NavbarProps> = ({ user }) => {
                 menu={{ 
                   items: [
                     { key: '1', label: <div className="font-bold">{user.name}</div>, disabled: true },
-                    { key: '2', label: 'Matrícula: ' + user.matricula, disabled: true },
-                    { key: 'role', label: <span className={`text-xs font-bold px-2 py-0.5 rounded-full border ${ROLE_COLORS[user.role as keyof typeof ROLE_COLORS] || ROLE_COLORS.student}`}>{ROLE_LABELS[user.role as keyof typeof ROLE_LABELS] || 'Aluno'}</span>, disabled: true },
+                    { key: '2', label: user.turma ? 'Turma: ' + user.turma : user.email, disabled: true },
+                    { key: 'role', label: <span className={`text-xs font-bold px-2 py-0.5 rounded-full border ${ROLE_COLORS[user.role as keyof typeof ROLE_COLORS] || ROLE_COLORS.aluno}`}>{ROLE_LABELS[user.role as keyof typeof ROLE_LABELS] || 'Aluno'}</span>, disabled: true },
                     { type: 'divider' },
+                    { key: 'dashboard', label: 'Meu painel', icon: <Icon name="dashboard" className="text-brand-500"/>, onClick: () => window.location.href = '/dashboard' },
                     { key: 'profile', label: 'Meu Perfil', icon: <Icon name="person" className="text-brand-500"/>, onClick: () => window.location.href = '/profile' },
-                    ...(user.role === 'admin' ? [{ key: 'admin', label: 'Painel Admin', icon: <Icon name="admin_panel_settings" className="text-amber-500"/>, onClick: () => window.location.href = '/admin' }] : []),
+                    ...(user.role === 'professor' ? [{ key: 'admin', label: 'Painel Admin', icon: <Icon name="admin_panel_settings" className="text-amber-500"/>, onClick: () => window.location.href = '/admin' }] : []),
                     { key: '3', label: 'Sair / Logout', icon: <Icon name="logout" className="text-red-500"/>, onClick: () => logoutAction() }
                   ] 
                 }} 
@@ -107,6 +112,26 @@ export const Navbar: React.FC<NavbarProps> = ({ user }) => {
           </div>
         </div>
       </div>
+
+      {user && (
+        <nav aria-label="Navegação principal" className="md:hidden fixed bottom-0 inset-x-0 z-50 glass-nav border-t border-surface-border">
+          <div className="grid grid-cols-5">
+            {[
+              { href: '/', icon: 'home', label: 'Início' },
+              { href: '/devlife', icon: 'photo_camera', label: 'Rede Dev' },
+              { href: '/forum', icon: 'forum', label: 'Fórum' },
+              { href: '/resources', icon: 'menu_book', label: 'Material' },
+              { href: '/cronograma', icon: 'calendar_month', label: 'Datas' },
+            ].map((item) => (
+              <Link key={item.href} href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}
+                className={`flex flex-col items-center justify-center gap-0.5 min-h-[56px] text-[10px] font-bold ${isActive(item.href) ? 'text-brand-400' : 'text-slate-400'}`}>
+                <Icon name={item.icon} className="text-[22px]" fill={isActive(item.href)} />
+                {item.label}
+              </Link>
+            ))}
+          </div>
+        </nav>
+      )}
     </header>
   );
 };

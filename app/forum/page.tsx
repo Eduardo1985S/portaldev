@@ -55,7 +55,7 @@ export default async function ForumPage() {
                   </div>
                   
                   <h3 className="text-white text-xl font-bold mb-2 group-hover:text-brand-400 transition-colors flex items-center gap-2">
-                    {topic.is_resolved === 1 && (
+                    {topic.is_resolved && (
                       <span title="Dúvida Resolvida" className="text-emerald-500">
                         <Icon name="check_circle" />
                       </span>

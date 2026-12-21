@@ -41,7 +41,7 @@ export default async function DevLifePage() {
                   <img src={post.image_url} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" alt="" />
                   <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-6">
                     <div className="flex flex-col items-center text-white gap-1">
-                      <Icon name="favorite" className={`text-2xl ${post.is_liked_by_me ? 'text-brand-500' : 'text-white'}`} fill={post.is_liked_by_me === 1} />
+                      <Icon name="favorite" className={`text-2xl ${post.is_liked_by_me ? 'text-brand-500' : 'text-white'}`} fill={post.is_liked_by_me} />
                       <span className="text-xs font-black">{post.likes_count}</span>
                     </div>
                     <div className="flex flex-col items-center text-white gap-1">

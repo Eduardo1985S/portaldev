@@ -3,7 +3,7 @@
 import React, { use, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { Icon } from '../../../components/Icon';
-import { MOCK_RESOURCES, RESOURCE_CATEGORIES } from '../../../constants';
+import { RESOURCE_CATEGORIES } from '../../../constants';
 import { getResourceById } from '../../actions/resourceActions';
 
 function getCategoryName(categoryId: string) {
@@ -46,18 +46,8 @@ export default function ResourceDetailPage({ params }: { params: Promise<{ id: s
 
   useEffect(() => {
     async function loadResource() {
-      if (id.startsWith('db-')) {
-        const dbId = id.replace('db-', '');
-        const res = await getResourceById(dbId);
-        if (res) {
-          setResource(res);
-        }
-      } else {
-        const mock = MOCK_RESOURCES.find(r => r.id === id);
-        if (mock) {
-          setResource(mock);
-        }
-      }
+      const res = await getResourceById(id.replace(/^db-/, ''));
+      if (res) setResource(res);
       setLoading(false);
     }
     loadResource();

@@ -10,52 +10,53 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Dracula Theme Palette Integration
+        // Paleta estilo Rocketseat (só cores, sem marca/logo)
         brand: {
-          50: '#F2EAFF',
-          100: '#E0D0FC',
-          200: '#CEA6F9',
-          300: '#BD93F9',
-          400: '#BD93F9',
-          500: '#BD93F9', // Dracula Purple (Primary)
-          600: '#9571D1',
-          700: '#795DA3',
-          800: '#5D467A',
-          900: '#46325C',
-          950: '#2A1A5E',
+          50: '#F4EFFF',
+          100: '#E9DEFF',
+          200: '#D3BEFF',
+          300: '#B794FF',
+          400: '#996DFF', // roxo claro: texto/destaque sobre fundo escuro e hover
+          500: '#8257E5', // roxo primário
+          600: '#7C4DDB', // primário escuro (botões)
+          700: '#6F3FD4',
+          800: '#5B2CB4',
+          900: '#3D1E7A',
+          950: '#241047',
         },
         surface: {
-          dark: '#282A36', // Dracula Background
-          card: '#1E1F29', // User Requested Card BG (Darker)
-          border: '#44475A', // Dracula Selection/Comment
-          hover: '#44475A'
+          dark: '#121214', // fundo da página
+          card: '#202024', // cards/superfícies
+          border: '#29292E', // bordas
+          hover: '#29292E'
         },
         accent: {
-          blue: '#8BE9FD',   // Cyan
-          green: '#50FA7B',  // Green
-          purple: '#FF79C6', // Pink (Dracula Pink)
-          red: '#FF5555',    // Red
-          yellow: '#F1FA8C', // Yellow
-          orange: '#FFB86C', // Orange
+          blue: '#996DFF',
+          green: '#04D361', // sucesso/destaque
+          purple: '#8257E5',
+          red: '#E83F5B',   // erro
+          yellow: '#FBA94C',
+          orange: '#FD951F',
         },
-        // Override standard Tailwind palettes to match Dracula
+        // Cinzas neutros da paleta (texto #E1E1E6 / secundário #A8A8B3)
         slate: {
-          50: '#F8F8F2', // Dracula Foreground
-          100: '#F8F8F2',
-          200: '#E2E4E9',
-          300: '#D6D6D6',
-          400: '#9EA6C0',
-          500: '#6272A4', // Dracula Comment
-          600: '#53608A',
-          700: '#434D6F',
-          800: '#2F364E',
-          900: '#191A21',
-          950: '#101116',
+          50: '#F5F5F7',
+          100: '#E1E1E6',
+          200: '#C4C4CC',
+          300: '#A8A8B3',
+          400: '#A8A8B3',
+          500: '#8D8D99',
+          600: '#7C7C8A',
+          700: '#323238',
+          800: '#29292E',
+          900: '#202024',
+          950: '#121214',
         },
-        emerald: { 400: '#50FA7B', 500: '#50FA7B' }, // Success
-        red: { 400: '#FF5555', 500: '#FF5555' },     // Error
-        amber: { 400: '#FFB86C', 500: '#FFB86C' },   // Warning
-        blue: { 400: '#8BE9FD', 500: '#8BE9FD' },    // Info
+        emerald: { 400: '#04D361', 500: '#04D361' }, // Success
+        red: { 400: '#E83F5B', 500: '#E83F5B' },     // Error
+        amber: { 400: '#FBA94C', 500: '#FBA94C' },   // Warning
+        blue: { 400: '#996DFF', 500: '#8257E5' },    // Info/destaque
+        purple: { 400: '#996DFF', 500: '#8257E5' },
       },
       fontFamily: {
         display: ["Plus Jakarta Sans", "sans-serif"],
