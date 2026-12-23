@@ -70,7 +70,56 @@ export async function updateUserAccess(userId: string, patch: {
   const { error } = await supabase!.from('profiles').update(patch).eq('id', userId);
   if (error) throw new Error('Não foi possível atualizar o acesso.');
   revalidatePath('/admin');
+  revalidatePath('/profile');
   return { success: true };
+}
+
+/** Solicitações de cadastro pendentes, para a lista no perfil do professor. */
+export async function getPendingRequests() {
+  await requireProfessor();
+  const supabase = await createClient();
+  const { data, error } = await supabase!.from('profiles')
+    .select('id, nome, email, role, tipo_pretendido, turma, semestre_atual, ano_formatura, github, avatar_url, created_at')
+    .eq('status', 'pendente')
+    .order('created_at', { ascending: true })
+    .limit(300);
+  if (error) throw new Error('Não foi possível carregar as solicitações.');
+  return data || [];
+}
+
+/** Aprovação em massa: cada item com seu tipo final. Valida tudo antes de
+ *  gravar; ninguém aprova a si mesmo; só perfis ainda pendentes entram. */
+export async function approvePendingUsers(items: { userId: string; role: UserRole }[]) {
+  const professor = await requireProfessor();
+  if (!Array.isArray(items) || items.length === 0) {
+    throw new Error('Selecione ao menos uma solicitação.');
+  }
+  if (items.length > 300) throw new Error('Muitas solicitações de uma vez.');
+  const seen = new Set<string>();
+  for (const item of items) {
+    if (!item?.userId || seen.has(item.userId)) throw new Error('Solicitação inválida.');
+    seen.add(item.userId);
+    if (!['professor', 'aluno', 'ex_aluno'].includes(item.role)) {
+      throw new Error('Tipo inválido.');
+    }
+    if (item.userId === professor.id) {
+      throw new Error('Você não pode aprovar o próprio cadastro.');
+    }
+  }
+  const supabase = await createClient();
+  let approved = 0;
+  for (const item of items) {
+    const { data, error } = await supabase!.from('profiles')
+      .update({ role: item.role, status: 'aprovado' })
+      .eq('id', item.userId)
+      .eq('status', 'pendente')
+      .select('id');
+    if (error) throw new Error('Não foi possível aprovar todas as solicitações.');
+    approved += data?.length || 0;
+  }
+  revalidatePath('/admin');
+  revalidatePath('/profile');
+  return { success: true, approved };
 }
 
 export async function updateUserRole(userId: string, newRole: string) {
