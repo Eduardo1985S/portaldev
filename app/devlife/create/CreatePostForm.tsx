@@ -4,13 +4,15 @@ import { Button, Input, message } from 'antd';
 import { createDevlifePost } from '@/app/actions/devlifeActions';
 import { createClient } from '@/lib/supabase/client';
 import { useRouter } from 'next/navigation';
+import { compressPhoto } from '@/lib/imageCompress';
+import { formatBytes } from '@/lib/format';
 
 const { TextArea } = Input;
-const MAX_BYTES = 5 * 1024 * 1024;
 
 export default function CreatePostForm() {
   const [loading, setLoading] = useState(false);
   const [file, setFile] = useState<File | null>(null);
+  const [photoInfo, setPhotoInfo] = useState('');
   const router = useRouter();
 
   return (
@@ -23,16 +25,18 @@ export default function CreatePostForm() {
       setLoading(true);
       try {
         if (file) {
-          if (file.size > MAX_BYTES) throw new Error('A foto precisa ter no máximo 5 MB.');
-          if (!/^image\/(jpeg|png|webp|gif)$/.test(file.type)) throw new Error('Use imagem JPG, PNG, WebP ou GIF.');
+          // Até 30 MB entram; antes de subir, reduz p/ máx. 1920px e AVIF
+          // (WebP/JPEG se o navegador não codificar AVIF), poupando o banco.
+          const compressed = await compressPhoto(file);
+          setPhotoInfo(`Foto otimizada: ${formatBytes(compressed.originalBytes)} → ${formatBytes(compressed.file.size)} (${compressed.format}, ${compressed.width}×${compressed.height})`);
           const supabase = createClient();
           if (!supabase) throw new Error('Portal ainda não configurado.');
           const { data: { user } } = await supabase.auth.getUser();
           if (!user) throw new Error('Entre de novo para postar.');
-          const ext = file.name.split('.').pop()?.toLowerCase() || 'jpg';
+          const ext = compressed.file.name.split('.').pop()?.toLowerCase() || 'avif';
           const path = `${user.id}/${Date.now()}.${ext}`;
-          const { error } = await supabase.storage.from('devlife').upload(path, file, { contentType: file.type });
-          if (error) throw new Error('Não foi possível enviar a foto.');
+          const { error } = await supabase.storage.from('devlife').upload(path, compressed.file, { contentType: compressed.file.type });
+          if (error) throw new Error('Não foi possível enviar a foto. Se o erro continuar, avise o professor (pode faltar a migração do bucket).');
           imageRef = path;
         }
         const newId = await createDevlifePost(imageRef, caption);
@@ -52,12 +56,13 @@ export default function CreatePostForm() {
       </div>
       <div>
         <label htmlFor="foto" className="block text-sm font-bold text-slate-300 mb-2 uppercase tracking-wide">
-          Foto (opcional, até 5 MB)
+          Foto (opcional, até 30 MB)
         </label>
-        <input id="foto" type="file" accept="image/jpeg,image/png,image/webp,image/gif"
-          onChange={(e) => setFile(e.target.files?.[0] || null)}
+        <input id="foto" type="file" accept="image/*"
+          onChange={(e) => { setFile(e.target.files?.[0] || null); setPhotoInfo(''); }}
           className="block w-full text-sm text-slate-300 file:mr-4 file:min-h-[44px] file:px-4 file:rounded-xl file:border file:border-surface-border file:bg-surface-dark file:text-white file:font-bold" />
-        <p className="text-xs text-slate-500 mt-2">A foto fica só para a comunidade aprovada. Sem foto de outras pessoas sem permissão.</p>
+        <p className="text-xs text-slate-500 mt-2">A foto é reduzida para no máximo 1920 px e convertida para AVIF antes de enviar (WebP/JPEG se o navegador não suportar AVIF), para poupar espaço. Fica só para a comunidade aprovada. Sem foto de outras pessoas sem permissão.</p>
+        {photoInfo && <p className="text-xs text-emerald-400 mt-2">{photoInfo}</p>}
       </div>
       <div>
         <label htmlFor="image_url" className="block text-sm font-bold text-slate-300 mb-2 uppercase tracking-wide">

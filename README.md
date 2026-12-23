@@ -64,7 +64,12 @@ Sem as variáveis, o app mostra a tela "Portal quase pronto" em vez de quebrar.
   atividade** — uso em aula mantém ativo; se pausar nas férias, retome pelo painel.
 - **Vercel Hobby:** 100 GB de transferência/mês; ao estourar, pausa em vez de cobrar.
 - Material pesado (apostilas/slides) fica em **links do Google Drive**, fora
-  dessas cotas. Foto da Rede Dev: até 5 MB, bucket privado, só aprovado vê.
+  dessas cotas. Foto da Rede Dev: o aluno envia até 30 MB; antes de subir, o navegador reduz
+  para no máximo 1920 px no maior lado e converte para AVIF (WebP/JPEG se o
+  navegador não codificar AVIF), então o arquivo guardado é bem menor e poupa
+  o 1 GB de arquivos. Bucket privado, só aprovado vê. Quem já tinha o bucket
+  antigo (5 MB, sem AVIF) roda uma vez `supabase/migracao-fotos-30mb-avif.sql`
+  no SQL Editor.
 
 ## ⚠️ Limpeza obrigatória deste repositório
 

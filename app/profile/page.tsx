@@ -3,6 +3,7 @@ import { redirect } from 'next/navigation';
 import ProfileForm from './ProfileForm';
 import PendingRequests from './PendingRequests';
 import RegisteredUsers from './RegisteredUsers';
+import SupabaseFreeCard from './SupabaseFreeCard';
 
 export default async function ProfilePage() {
   const session = await getSession();
@@ -16,6 +17,7 @@ export default async function ProfilePage() {
       <ProfileForm />
       {isProfessor && <PendingRequests />}
       {isProfessor && <RegisteredUsers currentUserId={session.user.id} />}
+      {isProfessor && <SupabaseFreeCard />}
     </main>
   );
 }

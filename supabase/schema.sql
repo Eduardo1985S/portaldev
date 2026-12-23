@@ -34,7 +34,8 @@
 --
 -- STORAGE (bucket 'devlife', PRIVADO)
 --   Comunidade fechada com adolescentes => bucket privado, limite de 5 MB e
---   só imagens. Leitura só para aprovado; upload só na pasta do próprio uid
+--   só imagens (AVIF/WebP/JPEG/PNG/GIF, até 30 MB). Leitura só para aprovado;
+--   upload só na pasta do próprio uid
 --   (caminho: '<uid>/<arquivo>'); apagar/editar só o dono ou o professor.
 --   Como é privado, guarde em devlife_posts.image_url o CAMINHO do objeto
 --   (não uma URL pública) e gere signed URL na exibição
@@ -825,7 +826,7 @@ on conflict (id) do update set
   ordem = excluded.ordem;
 
 -- ----------------------------------------------------------------------------
--- Storage: bucket privado 'devlife' (5 MB, só imagens).
+-- Storage: bucket privado 'devlife' (30 MB, só imagens, AVIF/WebP/JPEG/PNG/GIF).
 -- Só roda onde o schema storage existe (Supabase); em Postgres puro é pulado.
 -- Convenção de caminho: '<uid>/<arquivo>' (pasta = dono do upload).
 -- ----------------------------------------------------------------------------
@@ -837,12 +838,12 @@ begin
                   where schemaname = 'storage' and tablename = 'objects') then
 
     insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
-    values ('devlife', 'devlife', false, 5242880,
-            array['image/jpeg', 'image/png', 'image/webp', 'image/gif'])
+    values ('devlife', 'devlife', false, 31457280,
+            array['image/avif', 'image/webp', 'image/jpeg', 'image/png', 'image/gif'])
     on conflict (id) do update set
       public = false,
-      file_size_limit = 5242880,
-      allowed_mime_types = array['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
+      file_size_limit = 31457280,
+      allowed_mime_types = array['image/avif', 'image/webp', 'image/jpeg', 'image/png', 'image/gif'];
 
     execute 'drop policy if exists devlife_storage_select on storage.objects';
     execute $p$
