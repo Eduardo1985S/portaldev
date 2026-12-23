@@ -3,6 +3,8 @@ import React, { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
 import { Icon } from '@/components/Icon';
 import { RoleBadge } from '@/components/RoleBadge';
+import Avatar from '@/components/Avatar';
+import { profileAvatarUrl } from '@/lib/github';
 import { ROLE_LABELS, STATUS_LABELS, type UserRole } from '@/lib/roles';
 import { getAdminStats, getUsers, updateUserAccess, getReports, resolveReport } from '@/app/actions/adminActions';
 
@@ -170,7 +172,9 @@ function UserCard({ u, showApprove, busy, act }: {
   return (
     <div className="bg-surface-card border border-surface-border rounded-3xl p-5">
       <div className="flex flex-wrap items-start gap-4 justify-between">
-        <div className="min-w-0">
+        <div className="min-w-0 flex gap-3">
+          <Avatar src={profileAvatarUrl(u)} name={u.nome || 'Membro'} className="size-11 text-base" />
+          <div className="min-w-0">
           <div className="flex items-center gap-2 flex-wrap">
             <span className="text-white font-bold">{u.nome || '(sem nome)'}</span>
             <RoleBadge role={u.role} turma={u.turma} />
@@ -190,6 +194,7 @@ function UserCard({ u, showApprove, busy, act }: {
             {showApprove && corrigido && (
               <span className="text-accent-green font-bold"> → entra como {ROLE_LABELS[tipoFinal]}</span>
             )}
+          </div>
           </div>
         </div>
         <div className="flex flex-wrap gap-2 items-end">

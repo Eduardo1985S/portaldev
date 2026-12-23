@@ -7,6 +7,7 @@ import { getDevlifePosts } from '@/app/actions/devlifeActions';
 import { getSchedule } from '@/app/actions/scheduleActions';
 import { requireApproved } from '@/lib/auth';
 import { formatRelativeTime, formatName } from '@/lib/formatters';
+import Avatar from '@/components/Avatar';
 
 export const dynamic = 'force-dynamic';
 
@@ -70,9 +71,7 @@ export default async function HomePage() {
           ) : latestTopics.map((topic: any) => (
             <Link href={`/forum/${topic.id}`} key={topic.id} className="block mb-3">
               <div className="bg-surface-card/60 border border-surface-border p-4 rounded-2xl flex items-center gap-4 hover:border-brand-500/30 transition-all">
-                <div className="size-10 shrink-0 rounded-full bg-brand-600 flex items-center justify-center text-white text-sm font-bold">
-                  {topic.author_name.charAt(0)}
-                </div>
+                <Avatar src={topic.author_avatar} name={topic.author_name} className="size-10 text-sm" />
                 <div className="flex-1 min-w-0">
                   <h3 className="text-white text-sm font-bold truncate flex items-center gap-1.5">
                     {topic.is_resolved && <Icon name="check_circle" className="text-emerald-500 text-[16px]" />}

@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { getDevlifePosts } from '@/app/actions/devlifeActions';
 import { Icon } from '@/components/Icon';
 import { formatName, formatRelativeTime } from '@/lib/formatters';
+import Avatar from '@/components/Avatar';
 
 export const dynamic = 'force-dynamic';
 
@@ -52,9 +53,7 @@ export default async function DevLifePage() {
                 </div>
                 <div className="p-4 flex-1 flex flex-col justify-between">
                    <div className="flex items-center gap-2 mb-2">
-                      <div className="size-5 rounded-full bg-slate-700 flex items-center justify-center text-white text-[8px] font-bold">
-                        {post.author_name.charAt(0)}
-                      </div>
+                      <Avatar src={post.author_avatar} name={post.author_name} className="size-5 text-[8px]" />
                       <span className="text-[10px] text-white font-bold">{formatName(post.author_name)}</span>
                       <span className="text-[10px] text-slate-500 ml-auto whitespace-nowrap">{formatRelativeTime(post.created_at)}</span>
                    </div>

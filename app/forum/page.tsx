@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { getTopics } from '@/app/actions/forumActions';
 import { Icon } from '@/components/Icon';
 import { formatRelativeTime, formatName } from '@/lib/formatters';
+import Avatar from '@/components/Avatar';
 
 export const dynamic = 'force-dynamic';
 
@@ -78,9 +79,7 @@ export default async function ForumPage() {
                   </p>
                   
                   <div className="flex items-center gap-3">
-                    <div className="size-6 bg-slate-700 rounded-full flex items-center justify-center text-white text-[10px] font-bold">
-                      {topic.author_name.charAt(0)}
-                    </div>
+                    <Avatar src={topic.author_avatar} name={topic.author_name} className="size-6 text-[10px]" />
                     <span className="text-slate-300 text-xs font-medium">Por <strong className="text-white">{formatName(topic.author_name)}</strong></span>
                   </div>
                 </div>

@@ -13,6 +13,7 @@ function mapPost(p: any, myId: string, likedIds: Set<string>) {
     author_name: p.author?.nome || 'Membro',
     author_role: p.author?.role || 'aluno',
     author_turma: p.author?.turma || '',
+    author_avatar: p.author?.avatar || '',
     likes_count: p.likes?.[0]?.count ?? 0,
     comments_count: p.comments?.[0]?.count ?? 0,
     is_liked_by_me: likedIds.has(p.id),
@@ -79,7 +80,7 @@ export async function getDevlifeComments(postId: string) {
   const { data } = await supabase!.from('devlife_comments').select('*')
     .eq('post_id', postId).order('created_at');
   return (await attachAuthors(supabase, data || [])).map((c: any) => ({
-    ...c, author_name: c.author?.nome || 'Membro', author_role: c.author?.role || 'aluno',
+    ...c, author_name: c.author?.nome || 'Membro', author_role: c.author?.role || 'aluno', author_avatar: c.author?.avatar || '',
   }));
 }
 

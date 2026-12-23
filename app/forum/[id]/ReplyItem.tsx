@@ -6,6 +6,7 @@ import { RoleBadge } from '@/components/RoleBadge';
 import { ReportButton } from '@/components/ReportButton';
 import { formatRelativeTime } from '@/lib/formatters';
 import { editReply, deleteReply, markSolution } from '@/app/actions/forumActions';
+import Avatar from '@/components/Avatar';
 
 const { TextArea } = Input;
 
@@ -27,9 +28,7 @@ export default function ReplyItem({ reply, currentUserId, isAdmin, isTopicAuthor
 
   return (
     <div className={`bg-surface-card border p-6 rounded-2xl flex gap-4 sm:gap-6 ${reply.is_solution ? 'border-emerald-500/50' : 'border-surface-border'}`}>
-      <div className="size-10 shrink-0 bg-slate-700 rounded-full flex items-center justify-center text-white font-bold">
-        {reply.author_name.charAt(0)}
-      </div>
+      <Avatar src={reply.author_avatar} name={reply.author_name} className="size-10" />
       <div className="flex-1 min-w-0">
         <div className="flex items-center gap-2 flex-wrap mb-2">
           <span className="text-white font-bold">{reply.author_name}</span>

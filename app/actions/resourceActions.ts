@@ -18,7 +18,7 @@ function mapMaterial(m: any) {
     link: m.url || '',
     thumbnail: '',
     semestre: m.semestre, semana: m.semana,
-    author: { name: m.author?.nome || 'Professor', avatar: m.author?.github ? `https://github.com/${m.author.github}.png` : '', role: 'Professor' },
+    author: { name: m.author?.nome || 'Professor', avatar: m.author?.avatar || '', role: 'Professor' },
     fromDb: true, createdAt: m.created_at,
   };
 }

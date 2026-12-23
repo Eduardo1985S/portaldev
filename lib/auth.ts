@@ -1,3 +1,4 @@
+import { profileAvatarUrl } from '@/lib/github';
 import { redirect } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
 import { isSupabaseConfigured } from '@/lib/supabase/config';
@@ -46,7 +47,7 @@ export async function getSession() {
       semestre_atual: profile.semestre_atual,
       ano_formatura: profile.ano_formatura,
       github: profile.github || '',
-      avatar: profile.avatar_url || (profile.github ? `https://github.com/${profile.github}.png` : ''),
+      avatar: profileAvatarUrl(profile),
       mustChangePassword: false,
     },
   };

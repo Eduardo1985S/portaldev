@@ -2,7 +2,8 @@
 
 import React, { useEffect, useState } from 'react';
 import { Icon } from '@/components/Icon';
-import { getProfile, updateProfile } from '@/app/actions/profileActions';
+import { getProfile, updateProfile, useGithubPhoto } from '@/app/actions/profileActions';
+import { normalizeGithub, githubAvatarUrl } from '@/lib/github';
 import { ROLE_LABELS, ROLE_COLORS } from '@/lib/roles';
 
 export default function ProfileForm() {
@@ -14,6 +15,10 @@ export default function ProfileForm() {
   const [email, setEmail] = useState('');
   const [linkedin, setLinkedin] = useState('');
   const [saved, setSaved] = useState(false);
+  const [avatar, setAvatar] = useState('');
+  const [usingPhoto, setUsingPhoto] = useState(false);
+  const [error, setError] = useState('');
+  const [photoSaved, setPhotoSaved] = useState(false);
 
   useEffect(() => {
     getProfile().then((p) => {
@@ -23,6 +28,7 @@ export default function ProfileForm() {
         setBio(p.bio);
         setEmail(p.email);
         setLinkedin(p.linkedin);
+        setAvatar(p.avatar || '');
       }
       setLoading(false);
     });
@@ -31,21 +37,38 @@ export default function ProfileForm() {
   async function handleSave() {
     setSaving(true);
     setSaved(false);
+    setError('');
     try {
       const result = await updateProfile({ github, bio, linkedin });
       if (result.success) {
-        setProfile((prev: any) => ({
-          ...prev,
-          github: result.github,
-          bio: result.bio,
-          linkedin: result.linkedin,
-          avatar: result.github ? `https://github.com/${result.github}.png` : '',
-        }));
+        setGithub(result.github);
+        setAvatar(result.avatar || '');
+        setProfile((prev: any) => ({ ...prev, github: result.github, bio: result.bio, linkedin: result.linkedin }));
         setSaved(true);
         setTimeout(() => setSaved(false), 3000);
       }
+    } catch (e: any) {
+      setError(e?.message || 'Não foi possível salvar o perfil.');
     } finally {
       setSaving(false);
+    }
+  }
+
+  async function handleUseGithubPhoto() {
+    setUsingPhoto(true);
+    setError('');
+    setPhotoSaved(false);
+    try {
+      const result = await useGithubPhoto(github);
+      setGithub(result.github);
+      setAvatar(result.avatar);
+      setProfile((prev: any) => ({ ...prev, github: result.github }));
+      setPhotoSaved(true);
+      setTimeout(() => setPhotoSaved(false), 4000);
+    } catch (e: any) {
+      setError(e?.message || 'Não foi possível usar a foto do GitHub.');
+    } finally {
+      setUsingPhoto(false);
     }
   }
 
@@ -59,9 +82,8 @@ export default function ProfileForm() {
 
   if (!profile) return null;
 
-  const avatarUrl = github
-    ? `https://github.com/${github}.png`
-    : '';
+  const githubUsername = normalizeGithub(github);
+  const avatarUrl = avatar || (githubUsername ? githubAvatarUrl(githubUsername) : '');
 
   return (
     <div className="space-y-8">
@@ -93,7 +115,7 @@ export default function ProfileForm() {
                   {profile.name.charAt(0)}
                 </div>
               )}
-              {github && (
+              {githubUsername && (
                 <div className="absolute -bottom-1 -right-1 bg-surface-card rounded-full p-1 border border-surface-border">
                   <Icon name="check_circle" className="text-emerald-500 text-lg" fill />
                 </div>
@@ -111,8 +133,8 @@ export default function ProfileForm() {
               </div>
               {/* Links sociais inline */}
               <div className="flex items-center gap-3 mt-2">
-                {github && (
-                  <a href={`https://github.com/${github}`} target="_blank" rel="noopener noreferrer" className="text-slate-400 hover:text-white transition-colors">
+                {githubUsername && (
+                  <a href={`https://github.com/${githubUsername}`} target="_blank" rel="noopener noreferrer" className="text-slate-400 hover:text-white transition-colors">
                     <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
                   </a>
                 )}
@@ -162,37 +184,53 @@ export default function ProfileForm() {
             </svg>
             GitHub
           </label>
-          <div className="relative">
-            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-sm">github.com/</span>
-            <input
-              type="text"
-              value={github}
-              onChange={(e) => setGithub(e.target.value)}
-              placeholder="seu-usuario"
-              className="w-full bg-surface-dark border border-surface-border rounded-xl py-3 pl-28 pr-4 text-white placeholder-slate-600 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 outline-none transition-all"
-            />
-          </div>
-          {github && (
-            <div className="flex items-center gap-3 mt-3 p-3 bg-surface-dark rounded-xl border border-surface-border">
+          <input
+            type="text"
+            value={github}
+            onChange={(e) => setGithub(e.target.value)}
+            placeholder="seu-usuario ou github.com/seu-usuario"
+            autoCapitalize="none"
+            autoCorrect="off"
+            className="w-full bg-surface-dark border border-surface-border rounded-xl py-3 px-4 text-white placeholder-slate-600 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 outline-none transition-all"
+          />
+          <p className="text-xs text-slate-500">Informe só o usuário ou cole a URL do seu GitHub.</p>
+          {githubUsername ? (
+            <div className="flex flex-wrap items-center gap-3 mt-3 p-3 bg-surface-dark rounded-xl border border-surface-border">
               <img
-                src={`https://github.com/${github}.png`}
-                alt="Preview"
+                src={githubAvatarUrl(githubUsername)}
+                alt="Foto do GitHub"
                 className="w-10 h-10 rounded-full object-cover"
                 onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }}
               />
-              <div>
-                <p className="text-sm text-white font-medium">Preview do avatar</p>
+              <div className="min-w-0 flex-1">
+                <p className="text-sm text-white font-medium">Foto do GitHub</p>
                 <a
-                  href={`https://github.com/${github}`}
+                  href={`https://github.com/${githubUsername}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-xs text-brand-500 hover:underline"
+                  className="text-xs text-brand-500 hover:underline break-all"
                 >
-                  github.com/{github}
+                  github.com/{githubUsername}
                 </a>
               </div>
+              <button
+                type="button"
+                onClick={handleUseGithubPhoto}
+                disabled={usingPhoto}
+                className="min-h-[44px] bg-brand-600 hover:bg-brand-500 disabled:opacity-50 text-white text-sm font-bold py-2 px-4 rounded-xl transition-all flex items-center gap-2"
+              >
+                {usingPhoto ? 'Buscando foto...' : 'Usar foto do GitHub'}
+              </button>
+              {photoSaved && (
+                <span className="flex items-center gap-1 text-emerald-500 text-sm font-medium">
+                  <Icon name="check_circle" fill />
+                  Foto do GitHub aplicada ao perfil!
+                </span>
+              )}
             </div>
-          )}
+          ) : github.trim() ? (
+            <p className="text-sm text-red-400">GitHub inválido. Informe só o usuário (ex.: Eduardo1985S) ou a URL github.com/usuario.</p>
+          ) : null}
         </div>
 
         {/* LinkedIn */}
@@ -231,6 +269,10 @@ export default function ProfileForm() {
           />
           <p className="text-xs text-slate-600 text-right">{bio.length}/200</p>
         </div>
+
+        {error && (
+          <p role="alert" className="text-sm text-red-400 bg-red-500/10 border border-red-500/30 rounded-xl px-4 py-3">{error}</p>
+        )}
 
         {/* Bot\u00e3o salvar */}
         <div className="flex items-center gap-4">

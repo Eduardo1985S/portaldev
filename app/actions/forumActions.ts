@@ -14,6 +14,7 @@ function mapTopic(t: any) {
     author_name: t.author?.nome || 'Membro',
     author_role: t.author?.role || 'aluno',
     author_turma: t.author?.turma || '',
+    author_avatar: t.author?.avatar || '',
     replies: t.replies_count?.[0]?.count ?? 0,
     is_resolved: Boolean(t.is_resolved),
   };
@@ -64,7 +65,7 @@ export async function getRepliesByTopicId(topicId: string) {
     .eq('topic_id', topicId).order('is_solution', { ascending: false }).order('created_at');
   return (await attachAuthors(supabase, data || [])).map((r: any) => ({
     ...r, author_name: r.author?.nome || 'Membro', author_role: r.author?.role || 'aluno',
-    author_turma: r.author?.turma || '', is_solution: Boolean(r.is_solution),
+    author_turma: r.author?.turma || '', author_avatar: r.author?.avatar || '', is_solution: Boolean(r.is_solution),
   }));
 }
 

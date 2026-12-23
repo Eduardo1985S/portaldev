@@ -9,6 +9,7 @@ import ReplyItem from './ReplyItem';
 import { formatRelativeTime } from '@/lib/formatters';
 import { RoleBadge } from '@/components/RoleBadge';
 import { ReportButton } from '@/components/ReportButton';
+import Avatar from '@/components/Avatar';
 
 export default async function TopicPage({ params }: { params: Promise<{ id: string }> }) {
   const resolvedParams = await params;
@@ -94,9 +95,7 @@ export default async function TopicPage({ params }: { params: Promise<{ id: stri
         
         {!isAuthor && <div className="flex justify-end"><ReportButton targetType="topic" targetId={topicId} /></div>}
         <div className="flex items-center gap-4 pt-6 border-t border-surface-border">
-          <div className="size-12 bg-slate-700 rounded-full flex items-center justify-center text-white text-lg font-bold">
-            {topic.author_name.charAt(0)}
-          </div>
+          <Avatar src={topic.author_avatar} name={topic.author_name} className="size-12 text-lg" />
           <div>
             <div className="text-slate-300 text-sm">Escrito por</div>
             <div className="text-white font-bold flex items-center gap-2 flex-wrap">{topic.author_name} <RoleBadge role={topic.author_role} turma={topic.author_turma} /></div>
